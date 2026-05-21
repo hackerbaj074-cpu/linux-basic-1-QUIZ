@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +7,9 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
         }
         .code-font {
             font-family: 'Fira Code', monospace;
@@ -25,21 +25,21 @@
                 <div class="bg-cyan-500 text-slate-900 p-2 rounded-lg font-bold text-xl tracking-tight">L</div>
                 <div>
                     <h1 class="font-extrabold text-xl tracking-tight text-white">Linux Basics I</h1>
-                    <p class="text-xs text-slate-400">Interactive Master Practical Quiz (50 Scenarios)</p>
+                    <p class="text-xs text-slate-400">ইন্টারঅ্যাক্টিভ মাস্টার প্র্যাক্টিক্যাল কুইজ (৫০টি সিনারিও)</p>
                 </div>
             </div>
             <!-- Statistics Banner -->
             <div class="flex items-center gap-4 text-sm">
                 <div class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md">
-                    <span class="text-slate-400">Score:</span> 
+                    <span class="text-slate-400">স্কোর (Score):</span> 
                     <span id="score-display" class="font-bold text-cyan-400">0/0</span>
                 </div>
                 <div class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md">
-                    <span class="text-slate-400">Accuracy:</span> 
+                    <span class="text-slate-400">অ্যাকুরেসি (Accuracy):</span> 
                     <span id="accuracy-display" class="font-bold text-purple-400">0%</span>
                 </div>
                 <button id="reset-btn" class="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 border border-rose-500/20 rounded-md transition duration-150 text-xs font-semibold uppercase tracking-wider">
-                    Reset
+                    রিসেট (Reset)
                 </button>
             </div>
         </div>
@@ -52,28 +52,28 @@
         <section class="lg:w-1/4 flex flex-col gap-6">
             <div class="bg-slate-800/50 border border-slate-800 rounded-xl p-5">
                 <h2 class="text-slate-200 font-bold mb-3 flex items-center gap-2 text-sm uppercase tracking-wider text-slate-400">
-                    Progress Tracker
+                    প্রোগ্রেস ট্র্যাকার (Progress Tracker)
                 </h2>
                 <!-- Progress bar -->
                 <div class="w-full bg-slate-700 rounded-full h-2.5 mb-4 overflow-hidden">
                     <div id="progress-bar" class="bg-cyan-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
                 </div>
                 <div class="flex justify-between text-xs text-slate-400 font-semibold">
-                    <span>Answered: <strong id="answered-count" class="text-white">0</strong>/50</span>
-                    <span id="completion-percent">0% Done</span>
+                    <span>উত্তর দেওয়া হয়েছে: <strong id="answered-count" class="text-white">0</strong>/50</span>
+                    <span id="completion-percent">0% সম্পন্ন</span>
                 </div>
             </div>
 
             <!-- Quiz Nav Map -->
             <div class="bg-slate-800/50 border border-slate-800 rounded-xl p-5 flex-grow">
-                <h3 class="text-slate-400 font-bold text-xs uppercase tracking-wider mb-3">Question Map</h3>
+                <h3 class="text-slate-400 font-bold text-xs uppercase tracking-wider mb-3">প্রশ্ন মানচিত্র (Question Map)</h3>
                 <div class="grid grid-cols-5 gap-2 max-h-[300px] overflow-y-auto pr-1" id="question-map">
                     <!-- Numbers populated by JavaScript -->
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-400">
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> Correct</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></span> Incorrect</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded border border-slate-600 inline-block"></span> Unanswered</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> সঠিক (Correct)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></span> ভুল (Incorrect)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded border border-slate-600 inline-block"></span> অনুত্তরিত</span>
                 </div>
             </div>
         </section>
@@ -101,9 +101,9 @@
                             👨‍🏫
                         </div>
                         <div>
-                            <span class="text-xs text-purple-400 font-bold tracking-wider uppercase block">Instructor Prompt</span>
+                            <span class="text-xs text-purple-400 font-bold tracking-wider uppercase block">ইন্সট্রাক্টর প্রম্পট (Instructor Prompt)</span>
                             <div id="classroom-dialogue" class="text-slate-200 mt-1 leading-relaxed text-sm sm:text-base font-medium">
-                                Loading scenario...
+                                সিনারিও লোড হচ্ছে...
                             </div>
                         </div>
                     </div>
@@ -115,11 +115,11 @@
                         <span class="bg-cyan-500/10 text-cyan-400 px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider" id="q-number-badge">
                             Question 01
                         </span>
-                        <h4 class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Practical Task Details</h4>
+                        <h4 class="text-slate-400 text-xs uppercase tracking-wider font-semibold">প্র্যাক্টিক্যাল টাস্ক ডিটেইলস (Task Details)</h4>
                     </div>
 
                     <p id="question-text" class="text-slate-100 font-bold text-base sm:text-lg mb-6 leading-relaxed">
-                        Loading question details...
+                        প্রশ্ন লোড হচ্ছে...
                     </p>
 
                     <!-- Answer Container -->
@@ -142,11 +142,11 @@
                 <!-- Footer Navigation inside Terminal Card -->
                 <div class="bg-slate-900/60 border-t border-slate-800 px-6 py-4 flex justify-between items-center">
                     <button id="prev-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-md font-semibold text-sm transition disabled:opacity-40 disabled:hover:bg-slate-800">
-                        &larr; Prev
+                        &larr; পূর্ববর্তী (Prev)
                     </button>
                     <span class="text-xs text-slate-500 font-mono" id="footer-count">Question 1 of 50</span>
                     <button id="next-btn" class="bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2 rounded-md font-semibold text-sm transition">
-                        Next &rarr;
+                        পরবর্তী (Next) &rarr;
                     </button>
                 </div>
             </div>
@@ -159,8 +159,8 @@
         <div class="bg-slate-900 border border-slate-800 rounded-xl max-w-2xl w-full p-6 shadow-2xl flex flex-col max-h-[85vh]">
             <div class="flex justify-between items-start mb-4">
                 <div>
-                    <h3 class="text-xl font-extrabold text-white">Quiz Performance Summary</h3>
-                    <p class="text-xs text-slate-400 mt-1">Check out your overall performance scorecard!</p>
+                    <h3 class="text-xl font-extrabold text-white">কুইজ পারফরম্যান্স সামারি (Performance Summary)</h3>
+                    <p class="text-xs text-slate-400 mt-1">আপনার সার্বিক পারফরম্যান্স স্কোরকার্ডটি দেখে নিন!</p>
                 </div>
                 <button id="close-modal" class="text-slate-400 hover:text-white transition text-xl font-bold">&times;</button>
             </div>
@@ -168,34 +168,34 @@
             <div class="grid grid-cols-3 gap-4 my-6 text-center">
                 <div class="bg-slate-800/40 p-4 rounded-lg border border-slate-800">
                     <div class="text-3xl font-extrabold text-cyan-400" id="modal-correct">0</div>
-                    <div class="text-xs text-slate-400 uppercase tracking-widest mt-1">Correct Answers</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest mt-1">সঠিক উত্তর</div>
                 </div>
                 <div class="bg-slate-800/40 p-4 rounded-lg border border-slate-800">
                     <div class="text-3xl font-extrabold text-rose-400" id="modal-incorrect">0</div>
-                    <div class="text-xs text-slate-400 uppercase tracking-widest mt-1">Incorrect Answers</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest mt-1">ভুল উত্তর</div>
                 </div>
                 <div class="bg-slate-800/40 p-4 rounded-lg border border-slate-800">
                     <div class="text-3xl font-extrabold text-purple-400" id="modal-accuracy">0%</div>
-                    <div class="text-xs text-slate-400 uppercase tracking-widest mt-1">Accuracy</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest mt-1">অ্যাকুরেসি (Accuracy)</div>
                 </div>
             </div>
 
             <div class="overflow-y-auto pr-1 text-sm text-slate-300 space-y-4 flex-grow mb-6">
-                <h4 class="font-bold text-white border-b border-slate-800 pb-2">Final Evaluation:</h4>
+                <h4 class="font-bold text-white border-b border-slate-800 pb-2">চূড়ান্ত মূল্যায়ন:</h4>
                 <p id="recap-commentary"></p>
                 <div id="topic-feedback" class="space-y-2"></div>
             </div>
 
             <div class="flex justify-end gap-3">
-                <button id="modal-reset" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-md font-semibold text-sm transition">Restart Quiz</button>
-                <button id="modal-close-btn" class="bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2 rounded-md font-semibold text-sm transition">Review Answers</button>
+                <button id="modal-reset" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-md font-semibold text-sm transition">আবার শুরু করুন</button>
+                <button id="modal-close-btn" class="bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2 rounded-md font-semibold text-sm transition">উত্তরগুলো রিভিউ করুন</button>
             </div>
         </div>
     </div>
 
     <!-- Footer of Page -->
     <footer class="border-t border-slate-800 bg-slate-950 py-6 text-center text-xs text-slate-500">
-        <p>Interactive Linux Basics I Sandbox Quiz. Designed for Pen-Testers, Administrators, and Security Analysts.</p>
+        <p>ইন্টারঅ্যাক্টিভ Linux Basics I স্যান্ডবক্স কুইজ। Penetration Testers, System Administrators এবং Security Analysts-দের জন্য বিশেষভাবে প্রস্তুতকৃত।</p>
     </footer>
 
     <!-- Quiz JS Logic -->
@@ -205,168 +205,168 @@
             {
                 id: 1,
                 topic: "INTRODUCTION TO LINUX",
-                dialogue: "Teacher: \"Let's start with basic kernel architecture. In our lesson, we highlighted two design types: microkernels and monolithic kernels. If we examine the Linux kernel specifically, which architecture does it deploy and how does it execute service calls?\"",
-                question: "Select the correct architectural explanation of the Linux kernel as discussed in your reading materials.",
+                dialogue: "Teacher: \"আসুন বেসিক kernel architecture দিয়ে শুরু করি। আমাদের লেসনে আমরা দুটি ডিজাইন টাইপ হাইলাইট করেছি: microkernels এবং monolithic kernels। আমরা যদি নির্দিষ্টভাবে Linux kernel পরীক্ষা করি, তবে এটি কোন architecture ব্যবহার করে এবং কীভাবে service calls এক্সিকিউট করে?\"",
+                question: "পড়ার উপাদান অনুসারে Linux kernel-এর সঠিক architectural ব্যাখ্যাটি নির্বাচন করুন।",
                 options: [
                     {
-                        text: "It uses a monolithic design where all services (memory, processes, device interaction) run as a single process in one shared kernel address space.",
+                        text: "এটি একটি monolithic design ব্যবহার করে যেখানে সমস্ত service (memory, processes, device interaction) একটি একক process হিসেবে একটি shared kernel address space-এ রান করে।",
                         isCorrect: true,
-                        rationale: "The Linux kernel is a monolithic architecture running in a single address space, enabling services to invoke internal functions directly and run as a unified static binary file."
+                        rationale: "Linux kernel হলো একটি monolithic architecture যা একটি একক address space-এ রান করে, যার ফলে service-গুলো সরাসরি internal functions ইনভোক করতে পারে এবং একটি unified static binary file হিসেবে রান করতে পারে।"
                     },
                     {
-                        text: "It employs a microkernel architecture where services are split into isolated servers, running separately in kernel-space and user-space.",
+                        text: "এটি একটি microkernel architecture ব্যবহার করে যেখানে service-গুলোকে আলাদা আলাদা server-এ বিভক্ত করা হয়, যা আলাদাভাবে kernel-space এবং user-space-এ রান করে।",
                         isCorrect: false,
-                        rationale: "The microkernel layout is utilized by systems like Minix or Hurd, whereas Linus Torvalds specifically designed Linux with a monolithic architecture to deviate from Minix's structure."
+                        rationale: "Microkernel আর্কিটেকচার Minix বা Hurd-এর মতো সিস্টেমে ব্যবহৃত হয়। Linus Torvalds বিশেষভাবে Linux-কে monolithic architecture দিয়ে ডিজাইন করেছিলেন যাতে Minix-এর স্ট্রাকচার থেকে আলাদা করা যায়।"
                     },
                     {
-                        text: "It relies on GNU Hurd's design pattern where servers operate by exchanging messages through Inter-Process Communication (IPC).",
+                        text: "এটি GNU Hurd-এর ডিজাইন প্যাটার্নের ওপর নির্ভর করে যেখানে server-গুলো Inter-Process Communication (IPC)-এর মাধ্যমে মেসেজ আদান-প্রদান করে কাজ করে।",
                         isCorrect: false,
-                        rationale: "GNU Hurd utilizes a microkernel design; although the GNU project chose Linux, the Linux kernel itself does not deploy Hurd's microkernel message-passing IPC architecture."
+                        rationale: "GNU Hurd একটি microkernel ডিজাইনের ওপর ভিত্তি করে তৈরি। যদিও GNU প্রজেক্ট Linux-কে তাদের কার্নেল হিসেবে বেছে নিয়েছিল, কিন্তু Linux kernel নিজে Hurd-এর microkernel message-passing IPC আর্কিটেকচার ব্যবহার করে না।"
                     },
                     {
-                        text: "It operates purely as a virtual machine kernel containing no built-in drivers or task scheduling systems.",
+                        text: "এটি পুরোপুরি একটি virtual machine kernel হিসেবে কাজ করে যেখানে কোনো বিল্ট-ইন ড্রাইভার বা টাস্ক সিডিউলিং সিস্টেম থাকে না।",
                         isCorrect: false,
-                        rationale: "The Linux kernel manages peripheral devices, processor communication, scheduling, and interrupt requests. It is not a virtual machine skeleton."
+                        rationale: "Linux kernel পেরিফেরাল ডিভাইস, প্রসেসর কমিউনিকেশন, সিডিউলিং এবং ইন্টারাপ্ট রিকোয়েস্ট ম্যানেজ করে। এটি কোনো ফাঁকা virtual machine skeleton নয়।"
                     }
                 ]
             },
             {
                 id: 2,
                 topic: "INTRODUCTION TO LINUX",
-                dialogue: "Teacher: \"Suppose a software developer approaches you and says, 'I run raw Linux as my desktop operating system.' In the context of our syllabus, why is this statement technically inaccurate?\"",
-                question: "Explain the functional difference between the 'Linux kernel' and a 'Linux distribution.'",
+                dialogue: "Teacher: \"ধরে নিন একজন সফটওয়্যার ডেভেলপার আপনাকে এসে বলল, 'আমি আমার ডেস্কটপে র (raw) Linux অপারেটিং সিস্টেম ব্যবহার করি।' আমাদের সিলেবাসের আলোকে এই কথাটি টেকনিক্যালি কেন ভুল?\"",
+                question: "'Linux kernel' এবং 'Linux distribution'-এর মধ্যে কার্যকরী পার্থক্য ব্যাখ্যা করুন।",
                 options: [
                     {
-                        text: "Linux is merely a kernel that manages communication with hardware. A distribution is the complete, integrated operating system combining this kernel with system utilities, packages, and tools.",
+                        text: "Linux মূলত একটি kernel যা হার্ডওয়্যারের সাথে কমিউনিকেশন পরিচালনা করে। অন্যদিকে, একটি distribution হলো একটি সম্পূর্ণ অপারেটিং সিস্টেম যা এই kernel-এর সাথে বিভিন্ন system utilities, packages এবং tools-কে একত্রিত করে তৈরি করা হয়।",
                         isCorrect: true,
-                        rationale: "The reading materials clarify that Linux is just a kernel (like an engine), while a distribution is the integrated car containing system packages, diagnostic utilities, and functional programs."
+                        rationale: "পড়ার উপাদান অনুযায়ী Linux কেবলই একটি kernel (যেমন গাড়ির ইঞ্জিন), আর distribution হলো একটি সম্পূর্ণ গাড়ি যা প্রয়োজনীয় সফটওয়্যার প্যাকেজ এবং ডায়াগনস্টিক ইউটিলিটি ধারণ করে।"
                     },
                     {
-                        text: "The kernel handles user command parsing exclusively, while a distribution contains the hardware drivers and memory modules.",
+                        text: "Kernel একচেটিয়াভাবে ব্যবহারকারীর কমান্ড পার্স করে, অন্যদিকে distribution হার্ডওয়্যার ড্রাইভার এবং মেমোরি মডিউল ধারণ করে।",
                         isCorrect: false,
-                        rationale: "It is exactly the reverse. The kernel manages processor scheduling, RAM allocation, and device drivers, while the distribution supplies software applications and interpreters."
+                        rationale: "প্রকৃতপক্ষে বিষয়টি উল্টো। Kernel প্রসেসর সিডিউলিং, RAM অ্যালোকেশন এবং ডিভাইস ড্রাইভার ম্যানেজ করে, আর distribution সফটওয়্যার অ্যাপ্লিকেশন এবং ইন্টারপ্রেটার সরবরাহ করে।"
                     },
                     {
-                        text: "The term distribution refers only to non-commercial versions, whereas Linux refers to enterprise-grade server software.",
+                        text: "Distribution শব্দটি কেবল নন-কমার্শিয়াল সংস্করণগুলোকে বোঝায়, আর Linux বলতে এন্টারপ্রাইজ-গ্রেডের সার্ভার সফটওয়্যারকে বোঝায়।",
                         isCorrect: false,
-                        rationale: "Distributions can be commercial (Red Hat/SUSE) or non-commercial (Debian/Kali). They exist in both capacities depending on design targets."
+                        rationale: "Distribution কমার্শিয়াল (Red Hat/SUSE) বা নন-কমার্শিয়াল (Debian/Kali) যেকোনোটিই হতে পারে। ব্যবহারের উদ্দেশ্যের ওপর ভিত্তি করে এগুলো তৈরি হয়।"
                     },
                     {
-                        text: "A distribution is a customized hypervisor layer, while Linux is the underlying physical hardware layer.",
+                        text: "একটি distribution হলো একটি কাস্টমাইজড hypervisor লেয়ার, আর Linux হলো তার নিচের ফিজিক্যাল হার্ডওয়্যার লেয়ার।",
                         isCorrect: false,
-                        rationale: "Neither are hardware layers; both are operating system software components."
+                        rationale: "কোনোটিই হার্ডওয়্যার লেয়ার নয়; দুটিই মূলত অপারেটিং সিস্টেমের সফটওয়্যার উপাদান।"
                     }
                 ]
             },
             {
                 id: 3,
                 topic: "INTRODUCTION TO LINUX",
-                dialogue: "Teacher: \"I want you to spin up a penetration testing assessment. OffSec publishes a specialized, highly acclaimed distribution for security assessments. What distribution is this, what base distribution is it derived from, and what makes it distinct?\"",
-                question: "Identify the distribution details for Kali Linux according to the course documentation.",
+                dialogue: "Teacher: \"আমি চাই আপনি একটি penetration testing অ্যাসেসমেন্ট শুরু করুন। OffSec সিকিউরিটি অ্যাসেসমেন্টের জন্য একটি বিশেষায়িত এবং অত্যন্ত জনপ্রিয় distribution প্রকাশ করে। এটি কোন distribution, এটি কোন base distribution থেকে তৈরি এবং এটি কেন আলাদা?\"",
+                question: "কোর্সের ডকুমেন্টেশন অনুযায়ী Kali Linux-এর সঠিক বিবরণটি চিহ্নিত করুন।",
                 options: [
                     {
-                        text: "It is a Debian-based distribution maintained by OffSec, customized with integrated, regularly updated software suites tailored for security assessments, forensic audits, and reverse engineering.",
+                        text: "এটি একটি Debian-based distribution যা OffSec দ্বারা পরিচালিত ও রক্ষণাবেক্ষণ করা হয়। এটি বিভিন্ন ইনফরমেশন সিকিউরিটি টাস্ক যেমন penetration testing, security research এবং reverse engineering-এর জন্য প্রয়োজনীয় টুলে সজ্জিত।",
                         isCorrect: true,
-                        rationale: "Kali Linux is a Debian-based OS built by OffSec since early 2013, packed with specific penetration testing utility frameworks."
+                        rationale: "Kali Linux হলো ২০১৩ সালের প্রথম দিকে OffSec দ্বারা তৈরি একটি Debian-based অপারেটিং সিস্টেম, যা বিভিন্ন সিকিউরিটি টেস্টিং এবং অডিটিং টুলের সমন্বয়ে গঠিত।"
                     },
                     {
-                        text: "It is an Ubuntu-based system designed strictly for running basic corporate office suites.",
+                        text: "এটি একটি Ubuntu-based সিস্টেম যা মূলত সাধারণ করপোরেট অফিস অ্যাপ্লিকেশন চালানোর জন্য ডিজাইন করা হয়েছে।",
                         isCorrect: false,
-                        rationale: "While Ubuntu is popular, Kali is Debian-based and optimized strictly for information security tasks, not general office tasks."
+                        rationale: "Ubuntu জনপ্রিয় হলেও Kali হলো Debian-based এবং এটি কঠোরভাবে ইনফরমেশন সিকিউরিটি কাজের জন্য অপ্টিমাইজড, সাধারণ অফিসের কাজের জন্য নয়।"
                     },
                     {
-                        text: "It is a non-commercial Gentoo distribution optimized for embedded firmware compiling.",
+                        text: "এটি একটি নন-কমার্শিয়াল Gentoo distribution যা এমবেডেড ফার্মওয়্যার কম্পাইল করার জন্য বিশেষভাবে অপ্টিমাইজড।",
                         isCorrect: false,
-                        rationale: "Kali Linux is derived from Debian rather than Gentoo, and focusing on firmware compiling is not its main security objective."
+                        rationale: "Kali Linux মূলত Debian থেকে উদ্ভূত, Gentoo থেকে নয়। আর ফার্মওয়্যার কম্পাইলিং এর মূল সিকিউরিটি অবজেক্টিভ নয়।"
                     },
                     {
-                        text: "It is a proprietary distribution derived from Android to check wireless security only.",
+                        text: "এটি একটি প্রোপাইটরি (proprietary) ডিস্ট্রিবিউশন যা কেবল ওয়্যারলেস সিকিউরিটি চেক করার জন্য Android থেকে তৈরি করা হয়েছে।",
                         isCorrect: false,
-                        rationale: "Kali is open-source, derived from Debian, and designed for full-spectrum infosec disciplines, not just wireless auditing."
+                        rationale: "Kali সম্পূর্ণ ওপেন-সোর্স, Debian-based এবং এটি ফুল-স্পেকট্রাম ইনফরমেশন সিকিউরিটি কাজের জন্য তৈরি, শুধু ওয়্যারলেস অডিটিংয়ের জন্য নয়।"
                     }
                 ]
             },
             {
                 id: 4,
                 topic: "INTRODUCTION TO LINUX",
-                dialogue: "Teacher: \"Let's review GNU history. When the GNU project was looking for a functional kernel to package alongside their compilers, editors, and shell utilities in the early 1990s, what was their original kernel design plan, and what choice did they make?\"",
-                question: "Select the historical outcome that resulted in the 'GNU/Linux' terminology.",
+                dialogue: "Teacher: \"আসুন GNU হিস্টোরি রিভিউ করি। ১৯৯০-এর দশকের শুরুতে যখন GNU প্রজেক্ট তাদের কম্পাইলার, এডিটর ও শেল ইউটিলিটিগুলোর সাথে ব্যবহারের জন্য একটি কার্যকরী কার্নেল খুঁজছিল, তখন তাদের আসল কার্নেল ডিজাইন প্ল্যান কী ছিল এবং পরবর্তীতে তারা কী সিদ্ধান্ত নিয়েছিল?\"",
+                question: "নিচের কোন ঐতিহাসিক ঘটনার কারণে 'GNU/Linux' নামকরণ হয়েছিল?",
                 options: [
                     {
-                        text: "They planned to use a microkernel named Hurd, but because Linux reached a stable, production-ready state much faster, they integrated the GNU software suites with Torvalds' kernel.",
+                        text: "তারা Hurd নামের একটি microkernel ব্যবহারের পরিকল্পনা করেছিল, কিন্তু Linux অনেক দ্রুত একটি স্থিতিশীল ও প্রোডাকশন-রেডি অবস্থায় পৌঁছানোর কারণে তারা GNU সফটওয়্যার স্যুটকে Torvalds-এর কার্নেলের সাথে ইন্টিগ্রেট করে দেয়।",
                         isCorrect: true,
-                        rationale: "GNU was designing Hurd on a microkernel base, but integrated Linux as the functional kernel when it became stable earlier than expected."
+                        rationale: "GNU মূলত microkernel বেসের ওপর Hurd ডিজাইন করার কাজ করছিল, কিন্তু Linux কার্নেল আগেই স্টেবল হয়ে যাওয়ায় তারা এটিকে নিজেদের সিস্টেমের সাথে যুক্ত করে নেয়।"
                     },
                     {
-                        text: "They decided to immediately write their own monolithic engine to mimic Windows NT.",
+                        text: "তারা Windows NT-কে অনুকরণ করতে সঙ্গে সঙ্গে নিজস্ব একটি monolithic engine লেখার সিদ্ধান্ত নেয়।",
                         isCorrect: false,
-                        rationale: "GNU did not design monolithic engines mimicking NT; they planned Hurd on a microkernel model, then adopted the monolithic Linux kernel instead."
+                        rationale: "GNU কখনো NT-কে অনুকরণ করে মনোলিথিক ইঞ্জিন ডিজাইন করেনি; তারা Hurd-কে মাইক্রোকার্নেল মডেলে ডিজাইন করার পরিকল্পনা করেছিল এবং পরে লিনাক্স কার্নেল গ্রহণ করে।"
                     },
                     {
-                        text: "They imported Minix directly without licensing terms, which led to a legal challenge.",
+                        text: "তারা লাইসেন্স ছাড়াই সরাসরি Minix ইমপোর্ট করে ফেলেছিল, যার ফলে একটি বড় আইনি জটিলতা তৈরি হয়।",
                         isCorrect: false,
-                        rationale: "Linus Torvalds experimented with Minix, but wrote his own original code. GNU did not import Minix into their core system."
+                        rationale: "Linus Torvalds মূলত Minix নিয়ে পরীক্ষা-নিরীক্ষা করলেও পরে সম্পূর্ণ নতুন কোড লেখেন। GNU তাদের কোরে সরাসরি Minix ইমপোর্ট করেনি।"
                     },
                     {
-                        text: "They integrated standard BSD kernels with the Linux API, removing Torvalds' system entirely.",
+                        text: "তারা BSD kernel-কে লিনাক্স API-এর সাথে যুক্ত করে এবং Torvalds-এর সিস্টেমকে সম্পূর্ণ সরিয়ে দেয়।",
                         isCorrect: false,
-                        rationale: "BSD is a separate family. GNU/Linux relies squarely on the integrated Linux kernel and GNU system utilities."
+                        rationale: "BSD একটি আলাদা ফ্যামিলি। GNU/Linux মূলত লিনাক্স কার্নেল এবং GNU সিস্টেম ইউটিলিটির সমন্বয়ে গঠিত।"
                     }
                 ]
             },
             {
                 id: 5,
                 topic: "INTRODUCTION TO LINUX",
-                dialogue: "Teacher: \"You are evaluating security dependencies. Why do penetration testing tools and professional security suites heavily target Linux platforms instead of other consumer desktop operating systems?\"",
-                question: "Identify the primary reason for Linux's dominance in penetration testing tool support.",
+                dialogue: "Teacher: \"আপনি সিকিউরিটি ডিপেন্ডেন্সি নিয়ে কাজ করছেন। সাধারণ ডেস্কটপ অপারেটিং সিস্টেমের চেয়ে কেন penetration testing এবং প্রফেশনাল সিকিউরিটি টুলগুলো লিনাক্স প্ল্যাটফর্মকে বেশি টার্গেট করে?\"",
+                question: "Penetration testing টুলের ক্ষেত্রে লিনাক্সের আধিপত্যের মূল কারণটি চিহ্নিত করুন।",
                 options: [
                     {
-                        text: "Because Linux is open-source, highly customizable, stable, and permits deep networking/kernel control, saving analysts from porting issues and complex operating system dependencies.",
+                        text: "যেহেতু Linux ওপেন-সোর্স, অত্যন্ত কাস্টমাইজযোগ্য, স্থিতিশীল এবং নেটওয়ার্কিং/কার্নেল লেভেলে গভীর কন্ট্রোল প্রদান করে, তাই এটি অ্যানালিস্টদের পোর্টিং সমস্যা এবং জটিল অপারেটিং সিস্টেম ডিপেন্ডেন্সি থেকে রক্ষা করে।",
                         isCorrect: true,
-                        rationale: "Pen-testers require precise direct control of operating system internals, raw sockets, and configurations. Linux's stability and open source nature accommodate this perfectly."
+                        rationale: "পেন-টেস্টারদের অপারেটিং সিস্টেমের ইন্টারনাল, র সকেট এবং কনফিগারেশনের ওপর সরাসরি ও নিখুঁত নিয়ন্ত্রণ প্রয়োজন। লিনাক্সের স্ট্যাবিলিটি ও ওপেন সোর্স স্বভাব এটিকে চমৎকারভাবে সাপোর্ট করে।"
                     },
                     {
-                        text: "Because Windows systems are incapable of compiling open-source programs or running command line interfaces.",
+                        text: "কারণ উইন্ডোজ সিস্টেম কোনো ওপেন-সোর্স প্রোগ্রাম কম্পাইল করতে বা কমান্ড লাইন ইন্টারফেস রান করতে পারে না।",
                         isCorrect: false,
-                        rationale: "Windows can run command-line shells and compile programs, but lacks native accessibility and integration for many custom low-level security tools."
+                        rationale: "উইন্ডোজ কমান্ড-লাইন শেল রান করতে এবং প্রোগ্রাম কম্পাইল করতে পারে, তবে এতে লিনাক্সের মতো অনেক কাস্টম লো-লেভেল সিকিউরিটি টুলের নেটিভ অ্যাক্সেস ও ইন্টিগ্রেশন পাওয়া যায় না।"
                     },
                     {
-                        text: "Because Linux represents over 95% of the consumer household desktop market share.",
+                        text: "কারণ সাধারণ মানুষের ব্যক্তিগত ব্যবহারের ডেস্কটপ মার্কেটের ৯৫%-এর বেশি লিনাক্স দখল করে আছে।",
                         isCorrect: false,
-                        rationale: "The reading material specifically states that Linux has a relatively small desktop market share compared to servers and other systems."
+                        rationale: "পড়ার উপাদানগুলোতে স্পষ্টভাবে উল্লেখ করা হয়েছে যে সাধারণ ডেস্কটপ মার্কেট শেয়ারে লিনাক্সের অংশ অত্যন্ত কম।"
                     },
                     {
-                        text: "Because Linux prevents anyone from seeing its source code, making tools fully secret.",
+                        text: "কারণ লিনাক্স কাউকেই তার সোর্স কোড দেখতে দেয় না, যার ফলে এর টুলগুলো সম্পূর্ণ গোপন থাকে।",
                         isCorrect: false,
-                        rationale: "This is incorrect. Linux is famous for being open-source, which explicitly allows developers to audit and alter kernel mechanisms."
+                        rationale: "এটি ভুল তথ্য। লিনাক্স ওপেন-সোর্স হিসেবে পরিচিত, যা ডেভেলপারদের সরাসরি কার্নেলের ইন্টারনাল মেকানিজম দেখতে এবং পরিবর্তন করতে সাহায্য করে।"
                     }
                 ]
             },
             {
                 id: 6,
                 topic: "INTRODUCTION TO LINUX",
-                dialogue: "Teacher: \"If a critical server daemon fails on a microkernel operating system versus a monolithic operating system, what is the impact? Use the technical descriptions from our lesson to answer.\"",
-                question: "Compare the fault-tolerance models of microkernels and monolithic kernels.",
+                dialogue: "Teacher: \"যদি কোনো গুরুত্বপূর্ণ সার্ভার ডেমন (daemon) একটি microkernel অপারেটিং সিস্টেমে ক্র্যাশ করে বনাম একটি monolithic অপারেটিং সিস্টেমে ক্র্যাশ করে, তবে তার প্রভাব কী হবে? লেসনের প্রযুক্তিগত ব্যাখ্যার আলোকেই উত্তর দিন।\"",
+                question: "Microkernels এবং Monolithic kernels-এর ফল্ট-টলারেন্স (fault-tolerance) মডেল তুলনা করুন।",
                 options: [
                     {
-                        text: "In a microkernel, failing services running as independent user-space/kernel-space processes won't necessarily crash the whole system. In a monolithic system, since everything shares a single address space, a failure is more likely to crash the kernel.",
+                        text: "Microkernel-এ কোনো সার্ভিস ফেইল করলে (যেগুলো আলাদা user-space/kernel-space প্রসেস হিসেবে চলে) তা পুরো সিস্টেমকে ক্র্যাশ করে না। তবে Monolithic সিস্টেমে যেহেতু সবকিছু একটি একক address space শেয়ার করে, তাই একটি সার্ভিস ফেইল করলে পুরো কার্নেল ক্র্যাশ হওয়ার সম্ভাবনা থাকে।",
                         isCorrect: true,
-                        rationale: "Because monolithic kernels run all services in a single static memory space, a failure in a driver or core system module can immediately crash the entire kernel."
+                        rationale: "যেহেতু মনোলিথিক কার্নেল একটি একক মেমোরি স্পেসে চলে, তাই যেকোনো ড্রাইভার বা সিস্টেমে বড় কোনো ত্রুটি দেখা দিলে তা পুরো অপারেটিং সিস্টেমকে ক্র্যাশ করাতে পারে।"
                     },
                     {
-                        text: "Monolithic kernels never experience service crashes because they contain no dynamic code.",
+                        text: "Monolithic কার্নেলে কখনো সার্ভিস ক্র্যাশ হয় না কারণ এতে কোনো ডাইনামিক কোড থাকে না।",
                         isCorrect: false,
-                        rationale: "Monolithic kernels execute millions of lines of dynamic operational code and are prone to bugs or system-wide crashes if severe faults occur."
+                        rationale: "মনোলিথিক কার্নেল লক্ষ লক্ষ লাইনের ডাইনামিক কোড রান করে এবং ড্রাইভার বা মডিউলে বাগ থাকলে এটি সম্পূর্ণ ক্র্যাশ করতে পারে।"
                     },
                     {
-                        text: "Microkernels require full computer reboots for any minor software crash since IPC operations cannot recover.",
+                        text: "Microkernel-এ যেকোনো ছোট সফটওয়্যার ক্র্যাশের জন্য পুরো কম্পিউটার রিবুট করতে হয় কারণ IPC রিকভার করতে পারে না।",
                         isCorrect: false,
-                        rationale: "The opposite is true. Microkernel servers can crash and be restarted by the process manager independently without interrupting the system core."
+                        rationale: "বাস্তবে এর বিপরীতটি সত্যি। মাইক্রোকার্নেলের ক্ষেত্রে কার্নেল কোরকে ব্যাহত না করেই ক্র্যাশ হওয়া প্রসেসকে আলাদাভাবে রিস্টার্ট করা সম্ভব।"
                     },
                     {
-                        text: "Monolithic systems run entirely in isolated user-space sandbox threads to shield files.",
+                        text: "Monolithic সিস্টেমগুলো ফাইল সুরক্ষিত রাখতে সম্পূর্ণ আলাদা user-space স্যান্ডবক্স থ্রেডে কাজ করে।",
                         isCorrect: false,
-                        rationale: "Monolithic systems run central system functions and drivers natively in the highly-privileged kernel address space, not user sandboxes."
+                        rationale: "মনোলিথিক সিস্টেম তার মূল ফাংশন ও ড্রাইভারগুলো সরাসরি হাই-প্রিভিলেজড kernel address space-এ রান করায়, ইউজার স্যান্ডবক্সে নয়।"
                     }
                 ]
             },
@@ -375,196 +375,196 @@
             {
                 id: 7,
                 topic: "COMMAND LINE BASICS",
-                dialogue: "Teacher: \"You are in the terminal. I want to check which directories and files are immediately inside the current path. I also want to verify my exact current directory location. What are the two commands I need to run?\"",
-                question: "Identify the fundamental commands used to list current items and output current working directory paths.",
+                dialogue: "Teacher: \"আপনি এখন টার্মিনালে আছেন। আমি দেখতে চাই আপনার বর্তমান ডিরেক্টরির ঠিক ভেতরে কী কী ফাইল ও ফোল্ডার আছে। একই সাথে আমি আপনার বর্তমান লোকেশনের সম্পূর্ণ পাথটি ভেরিফাই করতে চাই। কোন দুটি কমান্ড রান করতে হবে?\"",
+                question: "বর্তমান ডিরেক্টরির ভেতরের আইটেম লিস্ট করতে এবং বর্তমান ওয়ার্কিং ডিরেক্টরি পাথ প্রিন্ট করতে কোন কমান্ডগুলো ব্যবহৃত হয়?",
                 options: [
                     {
-                        text: "ls to list the contents; pwd to print the working directory path.",
+                        text: "contents লিস্ট করার জন্য ls এবং বর্তমান ডিরেক্টরি পাথ প্রিন্ট করার জন্য pwd।",
                         isCorrect: true,
-                        rationale: "The ls command prints out the directory's contents, and the pwd (print working directory) command prints the current absolute path of the directory."
+                        rationale: "ls কমান্ড ডিরেক্টরির ভেতরের ফাইল বা ফোল্ডার তালিকাভুক্ত করে এবং pwd (print working directory) কমান্ড কারেন্ট লোকেশনের absolute path প্রিন্ট করে।"
                     },
                     {
-                        text: "list to display contents; cd to show the working directory.",
+                        text: "contents দেখানোর জন্য list এবং ওয়ার্কিং ডিরেক্টরি দেখার জন্য cd।",
                         isCorrect: false,
-                        rationale: "The word list is not a standard built-in command, and running cd without flags actually navigates paths rather than safely outputting the current location."
+                        rationale: "list কোনো স্ট্যান্ডার্ড বিল্ট-ইন কমান্ড নয়, এবং কোনো ফ্ল্যাগ ছাড়া cd রান করলে মূলত হোম ডিরেক্টরিতে নিয়ে যায়, বর্তমান পাথ প্রিন্ট করে না।"
                     },
                     {
-                        text: "show to list contents; print to display paths.",
+                        text: "লিস্ট করার জন্য show এবং পাথ দেখার জন্য print।",
                         isCorrect: false,
-                        rationale: "The commands show and print are not the standard POSIX tools used in the Linux shell terminal environment for these operations."
+                        rationale: "show এবং print কমান্ডগুলো লিনাক্স টার্মিনালে এই ধরনের কাজের জন্য স্ট্যান্ডার্ড POSIX ইউটিলিটি নয়।"
                     },
                     {
-                        text: "dir to output contents; locate to display the system directory.",
+                        text: "contents দেখানোর জন্য dir এবং সিস্টেম ডিরেক্টরি প্রিন্ট করতে locate।",
                         isCorrect: false,
-                        rationale: "While dir works in some shells, ls is the canonical POSIX utility, and locate is used to find files in a database, not report the current directory."
+                        rationale: "যদিও dir কিছু শেলের ক্ষেত্রে কাজ করে, তবে স্ট্যান্ডার্ড POSIX ইউটিলিটি হলো ls। এছাড়া locate মূলত ফাইল খোঁজার ডেটাবেস সার্চ করতে ব্যবহৃত হয়, বর্তমান পাথ দেখাতে নয়।"
                     }
                 ]
             },
             {
                 id: 8,
                 topic: "COMMAND LINE BASICS",
-                dialogue: "Teacher: \"Let's check your path navigation. You are in `/home/kali/Documents` and want to enter a sub-folder inside `Documents` named `drafts`. You run `cd drafts`. From that directory, you want to return to `/home/kali` in a single command. What command do you execute?\"",
-                question: "Select the correct command to navigate up exactly two directories from your relative path.",
+                dialogue: "Teacher: \"আসুন পাথ নেভিগেশন পরীক্ষা করি। আপনি এখন `/home/kali/Documents` ডিরেক্টরিতে আছেন এবং এর ভেতরে থাকা `drafts` নামের একটি সাব-ফোল্ডারে প্রবেশ করতে `cd drafts` রান করলেন। এখন সেই ডিরেক্টরি থেকে সরাসরি `/home/kali` ডিরেক্টরিতে ফেরত আসতে চাইলে একটি মাত্র কমান্ডে কীভাবে আসবেন?\"",
+                question: "বর্তমান রিলেটিভ পাথ থেকে ঠিক দুটি ডিরেক্টরি ওপরে ওঠার সঠিক কমান্ডটি নির্বাচন করুন।",
                 options: [
                     {
                         text: "cd ../..",
                         isCorrect: true,
-                        rationale: "The symbol .. represents the parent directory. Combining them as ../.. instructs the shell to jump up two directories relative to your current path."
+                        rationale: ".. চিহ্নটি মূলত প্যারেন্ট (parent) ডিরেক্টরি নির্দেশ করে। cd ../.. রান করলে কারেন্ট পাথ থেকে দুই লেভেল ওপরে চলে যাওয়া যায়।"
                     },
                     {
                         text: "cd /..",
                         isCorrect: false,
-                        rationale: "This navigates toward the absolute root path's parent, which evaluates back to the system root (/), not your target user folder."
+                        rationale: "এটি সিস্টেমের অ্যাবসোলিউট রুট ডিরেক্টরির প্যারেন্টে যাওয়ার চেষ্টা করে, যা মূলত রুটে (/) নিয়ে যাবে, আপনার কাঙ্ক্ষিত ইউজার ফোল্ডারে নয়।"
                     },
                     {
                         text: "cd ...",
                         isCorrect: false,
-                        rationale: "The shell does not recognize ... as a valid directory mapping. You must divide directory traversal steps using forward slashes."
+                        rationale: "শেল ডিরেক্টরি ট্রাভার্সালে '...' বলে কিছু চেনে না। ডিরেক্টরির লেভেলগুলো স্লাশ (/) দিয়ে বিভক্ত করতে হয়।"
                     },
                     {
                         text: "cd -",
                         isCorrect: false,
-                        rationale: "This command navigates back to the previous working directory, which would take you back into Documents/drafts, not to /home/kali."
+                        rationale: "এই কমান্ডটি ঠিক পূর্বের ওয়ার্কিং ডিরেক্টরিতে ফিরিয়ে নিয়ে যায়, যা আপনাকে পুনরায় Documents/drafts ফোল্ডারে পাঠাবে, /home/kali-তে নয়।"
                     }
                 ]
             },
             {
                 id: 9,
                 topic: "COMMAND LINE BASICS",
-                dialogue: "Teacher: \"You need to quickly return to your current user's home folder without typing out the absolute path `/home/kali`. Show me how to leverage the shell shorthand character for home directories using the `cd` command.\"",
-                question: "What character acts as the shorthand indicator for the user's home directory in modern shells?",
+                dialogue: "Teacher: \"অ্যাবসোলিউট পাথ `/home/kali` টাইপ না করে আপনি দ্রুত বর্তমান ইউজারের হোম ডিরেক্টরিতে ফেরত যেতে চান। `cd` কমান্ডের সাথে হোম ডিরেক্টরির শর্টকাট ক্যারেক্টারটি ব্যবহার করে আমাকে দেখান।\"",
+                question: "আধুনিক শেলের ক্ষেত্রে কোন ক্যারেক্টারটি ইউজারের হোম ডিরেক্টরির শর্টকাট হিসেবে কাজ করে?",
                 options: [
                     {
-                        text: "The tilde symbol (~), run as: cd ~",
+                        text: "Tilde চিহ্ন (~), যেমন: cd ~",
                         isCorrect: true,
-                        rationale: "The tilde (~) symbol is universally resolved by modern command interpreters to represent the path stored in the HOME environment variable."
+                        rationale: "শেল এনভায়রনমেন্টে tilde (~) চিহ্নটি অটোমেটিক্যালি HOME এনভায়রনমেন্ট ভ্যারিয়েবলের পাথে রিসলভ (resolve) হয়।"
                     },
                     {
-                        text: "The percent symbol (%), run as: cd %",
+                        text: "Percent চিহ্ন (%), যেমন: cd %",
                         isCorrect: false,
-                        rationale: "The percent symbol is not a directory shortcut; it is commonly used in administrative contexts or job controls."
+                        rationale: "Percent চিহ্ন ডিরেক্টরি শর্টকাট হিসেবে কাজ করে না; এটি সাধারণত জব কন্ট্রোল বা অ্যাডমিনিস্ট্রেটিভ কাজে ব্যবহৃত হয়।"
                     },
                     {
-                        text: "The forward slash (/), run as: cd /",
+                        text: "Forward slash (/), যেমন: cd /",
                         isCorrect: false,
-                        rationale: "A single forward slash represents the absolute system root directory, not the individual user's home folder."
+                        rationale: "একটি সিঙ্গেল ফরওয়ার্ড স্লাশ সিস্টেমের absolute root ডিরেক্টরি বোঝায়, কোনো ইউজারের হোম ডিরেক্টরি নয়।"
                     },
                     {
-                        text: "The caret symbol (^), run as: cd ^",
+                        text: "Caret চিহ্ন (^), যেমন: cd ^",
                         isCorrect: false,
-                        rationale: "The caret symbol represents regular expression line-starts or command history modifiers, not system directories."
+                        rationale: "Caret চিহ্ন রেগুলার এক্সপ্রেশনের শুরু বোঝাতে বা হিস্টোরি মডিফায়ারে ব্যবহৃত হয়, ডিরেক্টরি নেভিগেশনে নয়।"
                     }
                 ]
             },
             {
                 id: 10,
                 topic: "COMMAND LINE BASICS",
-                dialogue: "Teacher: \"I want you to show me a directory's hidden files (those starting with a dot `.`). In addition, I want to see details like permissions, ownership, and file size. What options should we pass to the `ls` command?\"",
-                question: "Which option string provides long-listing details for all files, including hidden ones?",
+                dialogue: "Teacher: \"আমি চাই আপনি ডিরেক্টরির ভেতরের সমস্ত হিডেন ফাইল (যেগুলো ডট `.` দিয়ে শুরু হয়) দেখান। সাথে সাথে পারমিশন, ওনারশিপ ও ফাইলের সাইজের ডিটেইলসও দেখতে চাই। `ls` কমান্ডের সাথে কোন অপশন ব্যবহার করব?\"",
+                question: "হিডেন ফাইলসহ সমস্ত ফাইলের বিস্তারিত (long-listing format) তথ্য দেখানোর জন্য কোন অপশনটি সঠিক?",
                 options: [
                     {
                         text: "ls -la",
                         isCorrect: true,
-                        rationale: "The -l flag enables the long-listing format (size, permissions, owner), and the -a flag ensures that hidden dot files (including . and ..) are not ignored."
+                        rationale: "-l ফ্ল্যাগ লং-লিস্টিং ফরম্যাট (সাইজ, পারমিশন, ওনার) অ্যাক্টিভেট করে এবং -a ফ্ল্যাগ নিশ্চিত করে যেন হিডেন ডট ফাইলগুলো তালিকায় প্রদর্শিত হয়।"
                     },
                     {
                         text: "ls -1",
                         isCorrect: false,
-                        rationale: "The -1 flag lists files in a single column format, which is useful for script parsing, but it does not reveal hidden files or long-listing details."
+                        rationale: "-1 ফ্ল্যাগ কেবল প্রতিটি ফাইলকে সিঙ্গেল কলামে এক লাইনে দেখায়, এটি হিডেন ফাইল বা ফাইলের বিস্তারিত তথ্য দেখায় না।"
                     },
                     {
                         text: "ls -h",
                         isCorrect: false,
-                        rationale: "The -h flag makes sizes human-readable (K, M, G), but it must be paired with -l to be meaningful and does not show hidden files."
+                        rationale: "-h ফ্ল্যাগ ফাইলের সাইজ হিউম্যান-রিডেবল (K, M, G) ফরম্যাটে দেখায়, তবে এটি লং-লিস্টিং বা হিডেন ফাইল দেখানোর কাজ করে না।"
                     },
                     {
                         text: "ls -d",
                         isCorrect: false,
-                        rationale: "The -d flag forces ls to print directory names themselves rather than listing their contents, which is not what we want."
+                        rationale: "-d ফ্ল্যাগ ডিরেক্টরির ভেতরের ফাইল না দেখিয়ে শুধু ডিরেক্টরির নিজের নাম প্রদর্শন করে।"
                     }
                 ]
             },
             {
                 id: 11,
                 topic: "COMMAND LINE BASICS",
-                dialogue: "Teacher: \"We have several shells available in Linux, such as `sh`, `bash`, `ksh`, and `zsh`. If I tell you that Zsh is an extended Bourne shell, and that Bash is the default login shell for many Linux systems, what key functionality differences exist between them?\"",
-                question: "Select the statement that correctly distinguishes characteristics of various Linux shells.",
+                dialogue: "Teacher: \"আমাদের লিনাক্সে বেশ কিছু শেল রয়েছে, যেমন `sh`, `bash`, `ksh`, এবং `zsh`। আমি যদি বলি Zsh একটি বর্ধিত Bourne shell এবং বেশিরভাগ লিনাক্সে Bash ডিফল্ট লগইন শেল হিসেবে থাকে, তবে এদের মধ্যে মূল কার্যকরী পার্থক্য কী?\"",
+                question: "নিচের কোন উক্তিটি বিভিন্ন লিনাক্স শেলের বৈশিষ্ট্য সঠিকভাবে ব্যাখ্যা করে?",
                 options: [
                     {
-                        text: "Zsh builds upon Bash capabilities with advanced interactive features, and ksh generally handles loop structures more efficiently than Bash.",
+                        text: "Zsh অ্যাডভান্সড ইন্টারেক্টিভ ফিচারের সাহায্যে Bash-এর ক্ষমতাকে আরও বাড়িয়ে দেয় এবং ksh সাধারণত লুপ স্ট্রাকচারগুলোকে Bash-এর চেয়ে ভালোভাবে হ্যান্ডেল করতে পারে।",
                         isCorrect: true,
-                        rationale: "According to the course text, Zsh is an extended Bourne shell with additional improvements, while ksh handles loop syntax better than Bash."
+                        rationale: "কোর্সের টেক্সট অনুযায়ী, Zsh হলো একটি এক্সটেন্ডেড Bourne shell যাতে অতিরিক্ত ফিচার রয়েছে এবং ksh লুপের সিনট্যাক্স সাধারণ Bash-এর চেয়ে চমৎকারভাবে হ্যান্ডেল করতে পারে।"
                     },
                     {
-                        text: "Bourne shell (sh) has more robust scripting and loop features than Zsh and Bash combined.",
+                        text: "Bourne shell (sh)-এ Zsh এবং Bash-এর চেয়ে অনেক শক্তিশালী স্ক্রিপ্টিং এবং লুপ ফিচার রয়েছে।",
                         isCorrect: false,
-                        rationale: "The Bourne shell (sh) is the basic foundation; Zsh, ksh, and Bash were specifically developed to offer enhanced features and better scripting capabilities than sh."
+                        rationale: "Bourne shell (sh) হলো সবচেয়ে বেসিক ফাউন্ডেশন। Zsh, ksh এবং Bash-কে মূলত sh-এর চেয়েও শক্তিশালী ফিচার ও সিনট্যাক্স দেওয়ার জন্য ডেভেলপ করা হয়েছিল।"
                     },
                     {
-                        text: "Bash only runs compiled binary files, while Zsh can only interpret text files.",
+                        text: "Bash কেবল কম্পাইল করা বাইনারি ফাইল রান করতে পারে, আর Zsh শুধু টেক্সট ফাইল ইন্টারপ্রেট করতে পারে।",
                         isCorrect: false,
-                        rationale: "All these shells run executable programs, compile scripts, parse variables, and perform operations in identical system contexts."
+                        rationale: "এই সমস্ত শেলই একই সিস্টেমে এক্সিকিউটেবল বাইনারি রান করতে পারে এবং স্ক্রিপ্ট ইন্টারপ্রেট করতে সক্ষম।"
                     },
                     {
-                        text: "Korn shell (ksh) is exclusively used on Windows systems to emulate Unix.",
+                        text: "Korn shell (ksh) একচেটিয়াভাবে উইন্ডোজ সিস্টেমে ইউনিক্স এমুলেট করার জন্য ব্যবহৃত হয়।",
                         isCorrect: false,
-                        rationale: "Korn shell is a native UNIX/Linux shell environment and is not a Windows-specific emulation framework."
+                        rationale: "Korn shell একটি নেটিভ ইউনিক্স/লিনাক্স শেল এবং এটি কোনো উইন্ডোজ-স্পেসিফিক এমুলেশন ফ্রেমওয়ার্ক নয়।"
                     }
                 ]
             },
             {
                 id: 12,
                 topic: "COMMAND LINE BASICS",
-                dialogue: "Teacher: \"You are sitting at a Linux terminal. Explain the physical difference between an absolute path and a relative path when you try to examine a file like `/etc/passwd`.\"",
-                question: "Which of the following describes the difference in referencing files using absolute versus relative paths?",
+                dialogue: "Teacher: \"আপনি লিনাক্স টার্মিনালে বসে আছেন। কোনো ফাইল যেমন `/etc/passwd` দেখার ক্ষেত্রে absolute path এবং relative path-এর মধ্যে মূল পার্থক্য বুঝিয়ে বলুন।\"",
+                question: "নিচের কোনটি absolute এবং relative path-এর সঠিক পার্থক্য নির্দেশ করে?",
                 options: [
                     {
-                        text: "An absolute path begins at the system root directory (/) and remains identical regardless of your current directory. A relative path is based on your current working directory and changes as you change folders.",
+                        text: "An absolute path সিস্টেমের root ডিরেক্টরি (/) থেকে শুরু হয় এবং আপনার বর্তমান লোকেশন নির্বিশেষে সবসময় একই থাকে। A relative path আপনার বর্তমান ডিরেক্টরির ওপর ভিত্তি করে কাজ করে এবং লোকেশন বদলালে এটিও বদলে যায়।",
                         isCorrect: true,
-                        rationale: "Absolute paths explicitly trace the file starting from the root (/etc/passwd). Relative paths require knowing the current working directory to trace successfully (e.g., ../../etc/passwd)."
+                        rationale: "Absolute path সরাসরি রুট থেকে শুরু করে পাথ ট্র্যাক করে (/etc/passwd)। Relative path-এর ক্ষেত্রে বর্তমান ডিরেক্টরি থেকে ট্র্যাকিং শুরু হয় (যেমন: ../../etc/passwd)।"
                     },
                     {
-                        text: "Absolute paths require using the tilde (~) symbol, while relative paths must start with a drive letter like C:.",
+                        text: "Absolute path-এর ক্ষেত্রে অবশ্যই tilde (~) ব্যবহার করতে হবে এবং relative path-এর ক্ষেত্রে C: এর মতো ড্রাইভ লেটার থাকতে হবে।",
                         isCorrect: false,
-                        rationale: "Drive letters are not used in Linux systems. Both absolute and relative paths trace through the unified root directory structure."
+                        rationale: "লিনাক্স সিস্টেমে কোনো ড্রাইভ লেটার ব্যবহৃত হয় না। এর সমস্ত ফাইল সিঙ্গেল রুট ডিরেক্টরি স্ট্রাকচারের অধীনে থাকে।"
                     },
                     {
-                        text: "Relative paths are used to find remote files on the network, while absolute paths are used for local physical storage.",
+                        text: "Relative path নেটওয়ার্কের রিমোট ফাইল খোঁজার জন্য ব্যবহৃত হয় এবং absolute path লোকাল স্টোরেজের জন্য ব্যবহৃত হয়।",
                         isCorrect: false,
-                        rationale: "Both path types refer to local directories. They differ only in their starting reference points for navigation."
+                        rationale: "উভয় প্রকার পাথই লোকাল ডিরেক্টরি নির্দেশ করতে পারে। এদের পার্থক্য কেবল নেভিগেশন শুরুর রেফারেন্স পয়েন্টে।"
                     },
                     {
-                        text: "An absolute path can only locate directories, while a relative path can only locate files.",
+                        text: "একটি absolute path কেবল ডিরেক্টরি লোকেট করতে পারে, আর relative path শুধু ফাইল লোকেট করতে পারে।",
                         isCorrect: false,
-                        rationale: "Both absolute and relative paths can point to either directories or files. This is a standard filesystem traversal mechanism."
+                        rationale: "উভয় প্রকার পাথই ফাইল এবং ডিরেক্টরি দুই ধরনের অবজেক্টেরই লোকেশন নির্দেশ করতে সক্ষম।"
                     }
                 ]
             },
             {
                 id: 13,
                 topic: "COMMAND LINE BASICS",
-                dialogue: "Teacher: \"Let's review commands to output file content. You have a long configuration file, and you only want to see the last 15 lines of that file to check the latest logs. What utility should you use?\"",
-                question: "Identify the commands that print specific sections of a file.",
+                dialogue: "Teacher: \"ফাইল রিড করার কমান্ডগুলো একটু ঝালিয়ে নেওয়া যাক। আপনার কাছে একটি বিশাল বড় লগ ফাইল আছে, এবং আপনি নতুন কী লগ রাইট হলো তা দেখতে শুধু শেষ ১৫টি লাইন প্রিন্ট করতে চান। কোন ইউটিলিটি ব্যবহার করবেন?\"",
+                question: "ফাইলের নির্দিষ্ট অংশ প্রিন্ট করার জন্য সঠিক কমান্ডটি চিহ্নিত করুন।",
                 options: [
                     {
-                        text: "tail with the parameter -n 15",
+                        text: "tail কমান্ডের সাথে -n 15 অপশন ব্যবহার করে।",
                         isCorrect: true,
-                        rationale: "The tail command is designed to print the last N lines of a target file. The -n flag specifies the line count."
+                        rationale: "tail কমান্ডটি ডিজাইন করা হয়েছে ফাইলের শেষ অংশ প্রিন্ট করার জন্য। -n ১৫ দিয়ে নির্দেশ করা হয় যে আমরা শেষের ১৫টি লাইন দেখতে চাই।"
                     },
                     {
-                        text: "head with the parameter -n 15",
+                        text: "head কমান্ডের সাথে -n 15 অপশন ব্যবহার করে।",
                         isCorrect: false,
-                        rationale: "The head command prints the top (first) N lines of a file, which is the exact opposite of what the scenario requires."
+                        rationale: "head কমান্ডটি ফাইলের শুরুর (টপ) অংশ প্রিন্ট করে, যা আমাদের কাঙ্ক্ষিত ফলাফলের ঠিক বিপরীত।"
                     },
                     {
-                        text: "cat with the parameter -n 15",
+                        text: "cat কমান্ডের সাথে -n 15 অপশন ব্যবহার করে।",
                         isCorrect: false,
-                        rationale: "The cat -n command outputs the entire file's content with line numbers, rather than filtering to just the end of the file."
+                        rationale: "cat -n কমান্ড ফাইলের শুরু থেকে শেষ পর্যন্ত পুরো কনটেন্ট লাইন নাম্বারসহ প্রিন্ট করে ফেলে, যা ফিল্টারিংয়ে সাহায্য করে না।"
                     },
                     {
-                        text: "more with the parameter -F",
+                        text: "more কমান্ডের সাথে -F অপশন ব্যবহার করে।",
                         isCorrect: false,
-                        rationale: "The more utility paginates files from the beginning, and the +F flag is an option for less to monitor files dynamically, not tail lines."
+                        rationale: "more ইউটিলিটি ফাইল পেজ আকারে রিড করে এবং +F অপশনটি মূলত less কমান্ডের সাথে ডাইনামিকালি ফাইল মনিটর করতে ব্যবহৃত হয়।"
                     }
                 ]
             },
@@ -573,168 +573,168 @@
             {
                 id: 14,
                 topic: "MANUALS AND HELP",
-                dialogue: "Teacher: \"You are trying to find structural configuration information about the system's `/etc/passwd` file, but running `man passwd` only shows user account modification flags. How can you find the manual page for the password file format itself?\"",
-                question: "According to the manual organization standards, how do you locate the correct man section for configuration files?",
+                dialogue: "Teacher: \"আপনি সিস্টেমের `/etc/passwd` ফাইলের স্ট্রাকচারাল কনফিগারেশন সংক্রান্ত ম্যানুয়াল দেখতে চান, কিন্তু `man passwd` রান করলে কেবল ইউজার অ্যাকাউন্ট মডিফিকেশনের কমান্ডের তথ্য আসছে। কীভাবে ফাইল ফরম্যাটের ম্যানুয়াল পেজটি বের করবেন?\"",
+                question: "ম্যানুয়াল অর্গানাইজেশন স্ট্যান্ডার্ড অনুযায়ী, কনফিগারেশন ফাইলের সঠিক man section কীভাবে লোকেট করবেন?",
                 options: [
                     {
-                        text: "Run man 5 passwd, because Section 5 contains file formats and configuration definitions.",
+                        text: "man 5 passwd রান করে, কারণ Section 5 মূলত ফাইল ফরম্যাট এবং কনফিগারেশন ফাইলের বর্ণনা ধারণ করে।",
                         isCorrect: true,
-                        rationale: "Section 5 of the manual pages is designated for file formats. Section 1 covers user commands, which is why man passwd default loads Section 1."
+                        rationale: "ম্যানুয়াল পেজের Section 5 ফাইল ফরম্যাট এবং কনফিগারেশন ফাইলের জন্য সংরক্ষিত। default man passwd রান করলে Section 1 (ইউজার কমান্ড) লোড হয়।"
                     },
                     {
-                        text: "Run man 1 passwd, because Section 1 details all root-level user properties.",
+                        text: "man 1 passwd রান করে, কারণ Section 1 সিস্টেমে সমস্ত রুট-লেভেলের ইউজার প্রোপার্টি দেখায়।",
                         isCorrect: false,
-                        rationale: "Section 1 contains user-executable commands, which describes how the command passwd changes passwords, not the format of /etc/passwd."
+                        rationale: "Section 1 কেবল ইউজার-এক্সিকিউটেবল কমান্ডগুলোর বিবরণ ধারণ করে, যা passwd কমান্ডের ব্যবহার শেখায়, ফাইলের স্ট্রাকচার নয়।"
                     },
                     {
-                        text: "Run man -k format, because file formats are exclusively kept in a separate index called formats.",
+                        text: "man -k format রান করে, কারণ ফাইল ফরম্যাটগুলো একচেটিয়াভাবে 'formats' নামক আলাদা ইনডেক্সে থাকে।",
                         isCorrect: false,
-                        rationale: "While man -k can find keyword matches, it does not directly load the specific Section 5 page of the passwd file format itself."
+                        rationale: "man -k কীওয়ার্ড সার্চ করতে পারে ঠিকই, তবে এটি সরাসরি passwd ফাইলের নির্দিষ্ট Section 5 ম্যানুয়াল পেজটি ওপেন করে না।"
                     },
                     {
-                        text: "Run man 8 passwd, because Section 8 contains the administration commands.",
+                        text: "man 8 passwd রান করে, কারণ Section 8 সিস্টেম অ্যাডমিনিস্ট্রেশন কমান্ডগুলো ধারণ করে।",
                         isCorrect: false,
-                        rationale: "Section 8 contains administrative system binaries and commands, not file formats."
+                        rationale: "Section 8 সিস্টেম অ্যাডমিনিস্ট্রেটরদের প্রয়োজনীয় বাইনারি এবং কমান্ডের বিবরণ ধারণ করে, ফাইল ফরম্যাট নয়।"
                     }
                 ]
             },
             {
                 id: 15,
                 topic: "MANUALS AND HELP",
-                dialogue: "Teacher: \"You want to search the manual pages database to find any command related to passwords. You do not remember the exact command name. What keyword search command can you run to scan the manual index?\"",
-                question: "Identify the correct manual keyword search syntax.",
+                dialogue: "Teacher: \"আপনি ম্যানুয়াল ডেটাবেসে পাসওয়ার্ড সংক্রান্ত যেকোনো কমান্ড খুঁজতে চান কিন্তু সঠিক কমান্ডের নামটি আপনার মনে নেই। পুরো ইনডেক্স স্ক্যান করতে কোন কীওয়ার্ড সার্চ কমান্ড রান করবেন?\"",
+                question: "ম্যানুয়াল পেজে কীওয়ার্ড সার্চ করার সঠিক কমান্ড সিনট্যাক্সটি চিহ্নিত করুন।",
                 options: [
                     {
                         text: "man -k passwd",
                         isCorrect: true,
-                        rationale: "The -k option allows users to search the short descriptions and manual names for the specified keyword."
+                        rationale: "man -k (keyword) অপশনটি ম্যানুয়ালের সংক্ষিপ্ত বিবরণ এবং নামগুলোতে কাঙ্ক্ষিত কীওয়ার্ড সার্চ করতে ব্যবহৃত হয়।"
                     },
                     {
                         text: "man --find passwd",
                         isCorrect: false,
-                        rationale: "The --find option is not a standard portable POSIX option for finding manual matches inside the man database."
+                        rationale: "--find অপশনটি স্ট্যান্ডার্ড POSIX ম্যানুয়াল ইউটিলিটির কোনো স্বীকৃত প্যারামিটার নয়।"
                     },
                     {
                         text: "man -s passwd",
                         isCorrect: false,
-                        rationale: "The -s flag is typically used to specify a particular section number, not to perform a keyword search across all sections."
+                        rationale: "-s ফ্ল্যাগ সাধারণত নির্দিষ্ট ম্যানুয়াল সেকশন সিলেক্ট করতে ব্যবহৃত হয়, কীওয়ার্ড সার্চের জন্য নয়।"
                     },
                     {
                         text: "help -k passwd",
                         isCorrect: false,
-                        rationale: "The help command is a shell built-in or utility that does not contain a -k parameter to search man pages."
+                        rationale: "help কমান্ড শেলের ইন্টারনাল ইউটিলিটির হেল্প দেখায়, এটি ম্যানুয়াল ডেটাবেস সার্চ করার কোনো অপশন ধারণ করে না।"
                     }
                 ]
             },
             {
                 id: 16,
                 topic: "MANUALS AND HELP",
-                dialogue: "Teacher: \"You want to perform a keyword search on the manual database, but you want to restrict the result to match the term exactly to prevent substring clutter. What regular expression syntax can we use with `man -k`?\"",
-                question: "How do you narrow down a keyword search using regular expressions in the man command?",
+                dialogue: "Teacher: \"আপনি ম্যানুয়াল ডেটাবেসে একটি কীওয়ার্ড সার্চ করতে চান, কিন্তু সাবস্ট্রিং বা অপ্রাসঙ্গিক মিল এড়াতে চান যাতে রেজাল্টটি একদম নিখুঁতভাবে আপনার টার্মের সাথে মেলে। `man -k`-এর সাথে কোন রেগুলার এক্সপ্রেশন ব্যবহার করবেন?\"",
+                question: "man কমান্ডে রেগুলার এক্সপ্রেশন ব্যবহার করে কীভাবে কীওয়ার্ড সার্চের ফলাফল সুনির্দিষ্ট করা যায়?",
                 options: [
                     {
-                        text: "Enclose the pattern in a caret and dollar sign, like man -k '^passwd$'.",
+                        text: "প্যাটার্নটিকে caret (^) এবং dollar ($) সাইন দিয়ে ঘিরে দিতে হবে, যেমন: man -k '^passwd$'",
                         isCorrect: true,
-                        rationale: "The caret (^) matches the beginning of the line, and the dollar sign ($) matches the end, forcing an exact match and avoiding substring matches."
+                        rationale: "Caret (^) লাইনের শুরু এবং Dollar ($) লাইনের শেষ নির্দেশ করে, যা কেবল সুনির্দিষ্ট ও হুবহু মিলে যাওয়া রেজাল্টই প্রদর্শন করে।"
                     },
                     {
-                        text: "Enclose the pattern in asterisks, like man -k '*passwd*'.",
+                        text: "প্যাটার্নটিকে অ্যাস্টেরিস্ক দিয়ে ঘিরে দিতে হবে, যেমন: man -k '*passwd*'",
                         isCorrect: false,
-                        rationale: "Asterisks in regular expressions match the preceding element zero or more times. They do not force exact line matches."
+                        rationale: "রেগুলার এক্সপ্রেশনে অ্যাস্টেরিস্ক (*) পূর্ববর্তী ক্যারেক্টারের জিরো বা ততোধিক পুনরাবৃত্তি বোঝায়, এটি হুবহু মিল নিশ্চিত করতে পারে না।"
                     },
                     {
-                        text: "Run man -k \\exact passwd",
+                        text: "man -k \\exact passwd রান করে।",
                         isCorrect: false,
-                        rationale: "The parameter \\exact is not a valid flag or regex delimiter for the man utility's search interface."
+                        rationale: "\\exact প্যারামিটারটি লিনাক্স man ইউটিলিটির কোনো বৈধ ফ্ল্যাগ বা রেগুলার এক্সপ্রেশন ডিলিমিটার নয়।"
                     },
                     {
-                        text: "Run man -k [passwd]",
+                        text: "man -k [passwd] রান করে।",
                         isCorrect: false,
-                        rationale: "Square brackets define a character class, which would match any single character 'p', 'a', 's', 'w', or 'd', rather than the exact string."
+                        rationale: "স্কয়ার ব্র্যাকেট [] মূলত ক্যারেক্টার ক্লাস বোঝায়, যা 'p', 'a', 's', 'w' বা 'd'-এর যেকোনো একটি মিললেই দেখাবে, যা পুরো টেক্সট ম্যাচ করবে না।"
                     }
                 ]
             },
             {
                 id: 17,
                 topic: "MANUALS AND HELP",
-                dialogue: "Teacher: \"What manual section represents programming interfaces to the C library?\"",
-                question: "Identify the contents of Section 3 of the system manual.",
+                dialogue: "Teacher: \"ম্যানুয়ালের কোন সেকশনটি C library-র প্রোগ্রামিং ইন্টারফেস এবং ফাংশনগুলোর বিবরণ রিপ্রেজেন্ট করে?\"",
+                question: "সিস্টেম ম্যানুয়ালের Section 3-তে মূলত কী ধরনের কনটেন্ট থাকে?",
                 options: [
                     {
                         text: "Section 3: Library calls (C library functions).",
                         isCorrect: true,
-                        rationale: "Section 3 is defined specifically for C library APIs, while Section 2 is designated for kernel system calls."
+                        rationale: "Section 3 সি লাইব্রেরি এপিআই-এর জন্য সংরক্ষিত, যখন Section 2 কার্নেলের সিস্টেম কলের জন্য নির্ধারিত।"
                     },
                     {
                         text: "Section 3: Games and amusements.",
                         isCorrect: false,
-                        rationale: "According to Table 1 of the reading materials, games and amusements are stored in Section 6."
+                        rationale: "পড়ার টেবিল ও ডিকশনারি অনুযায়ী গেম এবং বিনোদনমূলক প্রোগ্রামগুলো Section 6-এ থাকে।"
                     },
                     {
                         text: "Section 3: Device nodes and drivers.",
                         isCorrect: false,
-                        rationale: "Special files such as device nodes and drivers are documented in Section 4 of the manual pages."
+                        rationale: "স্পেশাল ফাইল, ডিভাইস নোড এবং ড্রাইভার সংক্রান্ত তথ্য ম্যানুয়ালের Section 4-এ থাকে।"
                     },
                     {
                         text: "Section 3: User Commands.",
                         isCorrect: false,
-                        rationale: "User commands reside in Section 1 of the manual pages, which is the default search section."
+                        rationale: "ইউজার কমান্ডগুলো ম্যানুয়ালের Section 1-এ থাকে, যা সাধারণত ডিফল্ট হিসেবে লোড হয়।"
                     }
                 ]
             },
             {
                 id: 18,
                 topic: "MANUALS AND HELP",
-                dialogue: "Teacher: \"If you are working with a system command like `more` and want a quick reference list of its command-line options without reading the entire manual, what flag should you use?\"",
-                question: "Identify the standard flag used to display quick usage/help information for Linux utilities.",
+                dialogue: "Teacher: \"যদি আপনি `more` কমান্ড নিয়ে কাজ করার সময় পুরো ম্যানুয়াল না পড়ে কেবল এর অপশনগুলোর একটি কুইক রেফারেন্স দেখতে চান, তবে কোন ফ্ল্যাগ ব্যবহার করবেন?\"",
+                question: "লিনাক্স ইউটিলিটিগুলোতে কুইক হেল্প বা অপশন লিস্ট দেখানোর স্ট্যান্ডার্ড ফ্ল্যাগ কোনটি?",
                 options: [
                     {
-                        text: "-h or --help",
+                        text: "-h বা --help",
                         isCorrect: true,
-                        rationale: "Many Linux commands support -h or --help to print a concise usage menu directly to standard output."
+                        rationale: "অধিকাংশ লিনাক্স কমান্ডই -h বা --help অপশন সাপোর্ট করে যা টার্মিনালে সরাসরি একটি সংক্ষিপ্ত ব্যবহার নির্দেশিকা প্রিন্ট করে।"
                     },
                     {
-                        text: "-q or --quick",
+                        text: "-q বা --quick",
                         isCorrect: false,
-                        rationale: "While -q sometimes denotes quiet modes in some programs, it is not a standard helper flag for showing command usage summaries."
+                        rationale: "-q সাধারণত কুয়াইট (quiet) মোডের জন্য ব্যবহৃত হয়, এটি হেল্প দেখানোর স্ট্যান্ডার্ড ফ্ল্যাগ নয়।"
                     },
                     {
                         text: "/help",
                         isCorrect: false,
-                        rationale: "The forward-slash flag notation is a Windows command line convention, not a standard Linux option pattern."
+                        rationale: "ফরওয়ার্ড-স্ল্যাশ (/help) নোটেসনটি মূলত উইন্ডোজ বা DOS কমান্ড লাইনের নিয়ম, লিনাক্সের নয়।"
                     },
                     {
                         text: "man --quick",
                         isCorrect: false,
-                        rationale: "The man utility does not accept a --quick flag to print inline help for other system utilities."
+                        rationale: "man ইউটিলিটি অন্য কোনো কমান্ডের কুইক হেল্প দেখানোর জন্য --quick নামের কোনো ফ্ল্যাগ গ্রহণ করে না।"
                     }
                 ]
             },
             {
                 id: 19,
                 topic: "MANUALS AND HELP",
-                dialogue: "Teacher: \"Let's review Section 2 of the manual. If you see a function listed in Section 2, what type of system interface does it document?\"",
-                question: "What contents are housed in Section 2 of the Linux man pages?",
+                dialogue: "Teacher: \"আসুন ম্যানুয়ালের Section 2 নিয়ে আলোচনা করি। আপনি যদি Section 2-তে কোনো ফাংশন তালিকাভুক্ত দেখেন, তবে এটি কী ধরনের সিস্টেম ইন্টারফেসের ডক নির্দেশ করে?\"",
+                question: "ম্যানুয়াল পেজের Section 2-তে কী ধরনের ডকুমেন্টেশন সংরক্ষিত থাকে?",
                 options: [
                     {
                         text: "Programming interfaces for kernel system calls.",
                         isCorrect: true,
-                        rationale: "Section 2 is specifically designated for system calls (direct functions implemented by the Linux kernel, such as open, read, write)."
+                        rationale: "Section 2 মূলত সিস্টেম কলের (kernel system calls) জন্য নির্ধারিত, যেমন: open, read, write ইত্যাদি।"
                     },
                     {
-                        text: "Administrative utilities that only the root user can run.",
+                        text: "অ্যাডমিনিস্ট্রেটিভ ইউটিলিটি যা কেবল রুট ইউজার রান করতে পারে।",
                         isCorrect: false,
-                        rationale: "System administration commands are categorized under Section 8 of the manual pages."
+                        rationale: "সিস্টেম অ্যাডমিনিস্ট্রেশন এবং রুট লেভেল কমান্ডগুলো Section 8-এর অন্তর্ভুক্ত।"
                     },
                     {
-                        text: "File formats and structural system configurations.",
+                        text: "ফাইল ফরম্যাট এবং স্ট্রাকচারাল সিস্টেম কনফিগারেশন ফাইল।",
                         isCorrect: false,
-                        rationale: "File formats and system configuration schemas reside in Section 5 of the manual."
+                        rationale: "ফাইল ফরম্যাট ও কনফিগারেশনের বিবরণ থাকে ম্যানুয়ালের Section 5-এ।"
                     },
                     {
-                        text: "Hardware drivers and kernel modules.",
+                        text: "হার্ডওয়্যার ড্রাইভার এবং কার্নেল মডিউলের তথ্য।",
                         isCorrect: false,
-                        rationale: "Special files, drivers, and device nodes are documented in Section 4 of the manual."
+                        rationale: "বিশেষ ফাইল এবং হার্ডওয়্যার নোডের তথ্য থাকে Section 4-এ।"
                     }
                 ]
             },
@@ -743,168 +743,168 @@
             {
                 id: 20,
                 topic: "THE LINUX FILESYSTEM",
-                dialogue: "Teacher: \"The Filesystem Hierarchy Standard (FHS) is essential for locating system assets. Where does Linux store primary system configuration files, such as network settings and user databases?\"",
-                question: "Identify the directory designed specifically for system configuration files under the FHS.",
+                dialogue: "Teacher: \"সিস্টেমের গুরুত্বপূর্ণ ফাইলগুলো সহজে খুঁজে পাওয়ার জন্য Filesystem Hierarchy Standard (FHS) অত্যন্ত জরুরি। লিনাক্সে সিস্টেমের মূল কনফিগারেশন ফাইলগুলো (যেমন নেটওয়ার্ক সেটিংস, ইউজার ডাটাবেস) কোথায় সংরক্ষিত থাকে?\"",
+                question: "FHS অনুযায়ী সিস্টেমের মূল কনফিগারেশন ফাইলগুলোর জন্য নির্ধারিত ডিরেক্টরি কোনটি?",
                 options: [
                     {
                         text: "/etc/",
                         isCorrect: true,
-                        rationale: "/etc/ is the standard directory designated for host-specific system configuration files, scripts, and user registries."
+                        rationale: "/etc/ হলো সিস্টেমে থাকা হোস্ট-স্পেসিফিক কনফিগারেশন ফাইল ও স্ক্রিপ্ট রাখার স্ট্যান্ডার্ড ডিরেক্টরি।"
                     },
                     {
                         text: "/var/",
                         isCorrect: false,
-                        rationale: "/var/ contains variable data files such as log records, spools, and caches, not configuration files."
+                        rationale: "/var/ মূলত পরিবর্তনশীল ডাটা যেমন লগ ফাইল, স্পুল এবং ক্যাশ জমা রাখে, কনফিগারেশন নয়।"
                     },
                     {
                         text: "/bin/",
                         isCorrect: false,
-                        rationale: "/bin/ contains basic executable programs essential for system operations, not configuration parameters."
+                        rationale: "/bin/ সিস্টেমে থাকা জরুরি এবং বেসিক এক্সিকিউটেবল বাইনারি ধারণ করে, কনফিগারেশন ফাইল নয়।"
                     },
                     {
                         text: "/usr/",
                         isCorrect: false,
-                        rationale: "/usr/ houses user applications, shared assets, libraries, and independent data, not system configurations."
+                        rationale: "/usr/ ইউজার অ্যাপ্লিকেশন, লাইব্রেরি এবং ডেটা ধারণ করে, সিস্টেমের মূল কনফিগারেশন নয়।"
                     }
                 ]
             },
             {
                 id: 21,
                 topic: "THE LINUX FILESYSTEM",
-                dialogue: "Teacher: \"You are running an application that compiles temporary files, but you want to ensure these files do not persist across system reboots. Where should they be written?\"",
-                question: "Which FHS directory is intended for temporary files and is often cleared upon system boot?",
+                dialogue: "Teacher: \"আপনি একটি অ্যাপ্লিকেশন রান করছেন যা কিছু টেম্পোরারি ফাইল জেনারেট করে, কিন্তু আপনি নিশ্চিত করতে চান যেন এই ফাইলগুলো সিস্টেম রিবুট হওয়ার পর আর স্টোরেজে না থাকে। এগুলো কোথায় রাইট করা উচিত?\"",
+                question: "কোন FHS ডিরেক্টরিটি টেম্পোরারি ফাইল রাখার জন্য ব্যবহৃত হয় এবং প্রায়শই বুট হওয়ার সময় ফোল্ডারটি খালি করা হয়?",
                 options: [
                     {
                         text: "/tmp/",
                         isCorrect: true,
-                        rationale: "/tmp/ is the standard directory intended for temporary files, which is frequently emptied during the system boot process."
+                        rationale: "/tmp/ হলো টেম্পোরারি ফাইলের জন্য নির্ধারিত ডিরেক্টরি, যা সিস্টেম চালু হওয়ার সময় সাধারণত খালি করে ফেলা হয়।"
                     },
                     {
                         text: "/var/",
                         isCorrect: false,
-                        rationale: "/var/ stores persistent operational data, logs, and caches that must survive reboots."
+                        rationale: "/var/ ডিরেক্টরি সিস্টেম রিলাইবিলিটি বজায় রাখতে রিবুটের পরও লগ ও অপারেশনাল ডাটা ডিলিট করে না।"
                     },
                     {
                         text: "/opt/",
                         isCorrect: false,
-                        rationale: "/opt/ is designated for installing third-party applications, not temporary file operations."
+                        rationale: "/opt/ থার্ড-পার্টি অ্যাড-অন অ্যাপ্লিকেশন ইনস্টল করার জন্য ব্যবহৃত হয়, টেম্পোরারি ফাইলের জন্য নয়।"
                     },
                     {
                         text: "/mnt/",
                         isCorrect: false,
-                        rationale: "/mnt/ is a temporary mount point for storage devices, not a directory for temporary application files."
+                        rationale: "/mnt/ মূলত কোনো ফাইল সিস্টেমকে টেম্পোরারিলি মাউন্ট করার জায়গা, অ্যাপ্লিকেশনের টেম্প ফাইল রাখার স্থান নয়।"
                     }
                 ]
             },
             {
                 id: 22,
                 topic: "THE LINUX FILESYSTEM",
-                dialogue: "Teacher: \"If you mount an external device, like a USB thumb drive or CD-ROM, where should its mount point be located according to standard FHS guidelines?\"",
-                question: "Identify the standard FHS directory designated for removable media mount points.",
+                dialogue: "Teacher: \"আপনি যদি কোনো রিমুভেবল ডিভাইস যেমন একটি USB ফ্ল্যাশ ড্রাইভ বা CD-ROM মাউন্ট করেন, তবে FHS গাইডলাইন অনুযায়ী তার মাউন্ট পয়েন্ট সাধারণত কোথায় হওয়া উচিত?\"",
+                question: "রিমুভেবল মিডিয়ার মাউন্ট পয়েন্টের জন্য FHS দ্বারা নির্ধারিত ডিরেক্টরি কোনটি?",
                 options: [
                     {
                         text: "/media/",
                         isCorrect: true,
-                        rationale: "/media/ is the standard directory for automatically mounting removable devices (like CD-ROMs or USB keys)."
+                        rationale: "/media/ ডিরেক্টরিটি রিমুভেবল ডিভাইস যেমন CD-ROM বা USB ড্রাইভ অটোমেটিক্যালি মাউন্ট হওয়ার জন্য ব্যবহৃত হয়।"
                     },
                     {
                         text: "/dev/",
                         isCorrect: false,
-                        rationale: "/dev/ contains system hardware device nodes and virtual files, not mount points."
+                        rationale: "/dev/ ডিরেক্টরি হার্ডওয়্যারের ডিভাইস ফাইল বা স্পেশাল ভার্চুয়াল ফাইল ধারণ করে, মাউন্ট পয়েন্ট নয়।"
                     },
                     {
                         text: "/srv/",
                         isCorrect: false,
-                        rationale: "/srv/ is designated for hosting data served by system services (like web or FTP data), not removable storage."
+                        rationale: "/srv/ ডিরেক্টরিটি সিস্টেমে চলমান বিভিন্ন সার্ভিসের ডাটা (যেমন FTP বা Web ডাটা) হোস্ট করার জন্য ব্যবহৃত হয়।"
                     },
                     {
                         text: "/sys/",
                         isCorrect: false,
-                        rationale: "/sys/ is a kernel-specific pseudo-filesystem used to export driver configurations, not mount points."
+                        rationale: "/sys/ হলো একটি ভার্চুয়াল ডিরেক্টরি যা কার্নেল ড্রাইভার কনফিগারেশন এক্সপোর্ট করতে ব্যবহৃত হয়।"
                     }
                 ]
             },
             {
                 id: 23,
                 topic: "THE LINUX FILESYSTEM",
-                dialogue: "Teacher: \"As a penetration tester, where would you locate system logs, print spools, and dynamic service queues?\"",
-                question: "Identify the FHS directory designed for variable data handled by services.",
+                dialogue: "Teacher: \"একজন penetration tester হিসেবে আপনার বিভিন্ন সিস্টেম লগ, প্রিন্ট স্পুল এবং ডাইনামিক সার্ভিস কিউ (queue) পরীক্ষা করতে হবে। এগুলো কোথায় পাবেন?\"",
+                question: "সার্ভিসের ডাইনামিক বা পরিবর্তনশীল ডাটা সংরক্ষণের জন্য FHS-এর নির্দিষ্ট ডিরেক্টরি কোনটি?",
                 options: [
                     {
                         text: "/var/",
                         isCorrect: true,
-                        rationale: "/var/ contains data that constantly changes, including log files (/var/log), mail spools, and package manager caches."
+                        rationale: "/var/ ফোল্ডারে ক্রমাগত পরিবর্তন হতে থাকা ডাটা থাকে, যেমন সিস্টেম লগ (/var/log), মেইল স্পুল এবং প্যাকেজ ম্যানেজার ক্যাশ।"
                     },
                     {
                         text: "/lib/",
                         isCorrect: false,
-                        rationale: "/lib/ contains basic shared libraries and kernel modules required to boot the system, not logs."
+                        rationale: "/lib/ কার্নেল বুট করার জন্য প্রয়োজনীয় লাইব্রেরি এবং মডিউল ধারণ করে, কোনো সার্ভিস লগ নয়।"
                     },
                     {
                         text: "/boot/",
                         isCorrect: false,
-                        rationale: "/boot/ houses static files required to load the Linux kernel during system startup, not service queues."
+                        rationale: "/boot/ ডিরেক্টরি বুট করার জন্য প্রয়োজনীয় ফাইল এবং কার্নেল ইমেজ ধারণ করে, কোনো পরিবর্তনশীল রানটাইম ডাটা নয়।"
                     },
                     {
                         text: "/proc/",
                         isCorrect: false,
-                        rationale: "/proc/ is a virtual directory exported by the kernel containing active processes and runtime parameters."
+                        rationale: "/proc/ হলো কার্নেল দ্বারা চালিত একটি ভার্চুয়াল ডিরেক্টরি যা রানিং প্রসেস এবং সিস্টেম মেমোরির স্ট্যাটাস দেখায়।"
                     }
                 ]
             },
             {
                 id: 24,
                 topic: "THE LINUX FILESYSTEM",
-                dialogue: "Teacher: \"Let's talk about the `/usr/local/` directory. Why does this directory exist separate from `/usr/bin/` or `/bin/`?\"",
-                question: "Explain the purpose of `/usr/local/` under the Filesystem Hierarchy Standard.",
+                dialogue: "Teacher: \"আসুন `/usr/local/` ডিরেক্টরি নিয়ে কথা বলি। কেন এই ডিরেক্টরিটি `/usr/bin/` বা `/bin/` থেকে আলাদাভাবে রাখা হয়েছে?\"",
+                question: "Filesystem Hierarchy Standard অনুযায়ী `/usr/local/` ডিরেক্টরির মূল উদ্দেশ্য কী?",
                 options: [
                     {
-                        text: "It is used by the system administrator to install custom software manually without overwriting files managed by the system package manager.",
+                        text: "এটি সিস্টেম অ্যাডমিনিস্ট্রেটরদের নিজস্ব কোনো কাস্টম সফটওয়্যার ম্যানুয়ালি ইনস্টল করার সুবিধা দেয়, যাতে মেইন প্যাকেজ ম্যানেজারের ফাইল ওভাররাইট না হয়।",
                         isCorrect: true,
-                        rationale: "/usr/local/ allows manual software installations (e.g., source compiles) to coexist safely alongside package-managed software."
+                        rationale: "/usr/local/ ডিরেক্টরি প্যাকেজ ম্যানেজারের সফটওয়্যারের সাথে কোনো প্রকার কনফ্লিক্ট তৈরি না করে সোর্স থেকে কাস্টম কম্পাইল করা সফটওয়্যার সেভ করতে ব্যবহৃত হয়।"
                     },
                     {
-                        text: "It is specifically reserved for hosting localized translations of manual pages.",
+                        text: "এটি একচেটিয়াভাবে ম্যানুয়াল পেজের স্থানীয় অনুবাদগুলো (localized translations) রাখার জন্য সংরক্ষিত।",
                         isCorrect: false,
-                        rationale: "Translational documentation is stored under /usr/share/man/, not /usr/local/."
+                        rationale: "স্থানীয় অনুবাদ বা ডকুমেন্টেশন মূলত /usr/share/man/-এ থাকে, /usr/local/-এ নয়।"
                     },
                     {
-                        text: "It holds volatile runtime configurations that are wiped on every system restart.",
+                        text: "এটি বুট হওয়ার সাথে সাথে মুছে যাওয়া ক্ষণস্থায়ী রানটাইম কনফিগারেশন হোল্ড করে।",
                         isCorrect: false,
-                        rationale: "/usr/local/ contains permanent custom binaries, whereas /run/ holds volatile runtime data."
+                        rationale: "/usr/local/ স্থায়ী ডাটা ধারণ করে, আর ক্ষণস্থায়ী রানটাইম ডাটা থাকে /run/ ডিরেক্টরিতে।"
                     },
                     {
-                        text: "It is restricted to mounting network shares from local file servers.",
+                        text: "এটি কেবল লোকাল ফাইল সার্ভারের নেটওয়ার্ক শেয়ার মাউন্ট করার জন্য সীমাবদ্ধ।",
                         isCorrect: false,
-                        rationale: "Network mounting directories are usually located in /mnt/ or /media/, not /usr/local/."
+                        rationale: "নেটওয়ার্ক মাউন্ট সাধারণত /mnt/ বা /media/-তে করা হয়, /usr/local/-এ নয়।"
                     }
                 ]
             },
             {
                 id: 25,
                 topic: "THE LINUX FILESYSTEM",
-                dialogue: "Teacher: \"If we look under a user's home directory (like `/home/kali`), application configurations are often organized in specific hidden directories. Name a common configuration folder mentioned in our lesson.\"",
-                question: "Identify the hidden user configuration folder explicitly mentioned in the reading material.",
+                dialogue: "Teacher: \"কোনো ইউজারের হোম ডিরেক্টরিতে (যেমন `/home/kali`) অ্যাপ্লিকেশনগুলোর কনফিগারেশন সাধারণত হিডেন আকারে থাকে। আমাদের টেক্সট বুক অনুযায়ী একটি সাধারণ হিডেন কনফিগারেশন ফোল্ডারের নাম বলুন।\"",
+                question: "পড়ার উপাদানগুলোতে ইউজারের হোম ডিরেক্টরির নিচে থাকা কোন হিডেন ফোল্ডারটির কথা বিশেষভাবে উল্লেখ করা হয়েছে?",
                 options: [
                     {
                         text: "~/.ssh/",
                         isCorrect: true,
-                        rationale: "~/.ssh/ is a standard hidden directory inside the home folder used to store SSH client and server configurations."
+                        rationale: "~/.ssh/ হলো একটি স্ট্যান্ডার্ড হিডেন ডিরেক্টরি যা ইউজারের SSH কী এবং ক্লায়েন্ট কনফিগারেশন সেভ রাখতে ব্যবহৃত হয়।"
                     },
                     {
                         text: "~/.config-system/",
                         isCorrect: false,
-                        rationale: "~/.config-system/ is not a standard configuration directory mentioned in the lesson."
+                        rationale: "~/.config-system/ কোনো স্ট্যান্ডার্ড ডিরেক্টরি নয় এবং আমাদের পড়ার সিলেবাসে এটি ছিল না।"
                     },
                     {
                         text: "/etc/user-ssh/",
                         isCorrect: false,
-                        rationale: "User SSH configurations are kept in their respective home directories (~/.ssh/), not in /etc/user-ssh/."
+                        rationale: "ইউজারের ব্যক্তিগত SSH কনফিগারেশন তাদের হোম ডিরেক্টরিতে থাকে, সিস্টেম লেভেলের /etc/-তে নয়।"
                     },
                     {
                         text: "/var/ssh/",
                         isCorrect: false,
-                        rationale: "/var/ssh/ is not a standard directory for individual user configurations."
+                        rationale: "/var/ssh/ ডিরেক্টরি ইউজারের ব্যক্তিগত ক্লায়েন্ট কনফিগারেশন রাখার স্ট্যান্ডার্ড স্থান নয়।"
                     }
                 ]
             },
@@ -913,168 +913,168 @@
             {
                 id: 26,
                 topic: "THE ENVIRONMENT",
-                dialogue: "Teacher: \"Let's verify how to read active environment variables. How do we check the preferred login shell stored by the system for our current user?\"",
-                question: "Which command correctly outputs the active shell variable?",
+                dialogue: "Teacher: \"আসুন একটি পরিবেশক চলক বা environment variable চেক করি। বর্তমানে আমাদের ইউজারের জন্য সিস্টেমের ডিফল্ট বা প্রেফার্ড লগইন শেল কোনটি সিলেক্ট করা আছে, তা আমরা কীভাবে দেখব?\"",
+                question: "নিচের কোন কমান্ডটি বর্তমান ইউজারের ডিফাইনড শেল ভ্যারিয়েবল সঠিক উপায়ে প্রিন্ট করবে?",
                 options: [
                     {
                         text: "echo $SHELL",
                         isCorrect: true,
-                        rationale: "The dollar ($) sign instructs the shell to evaluate the variable named SHELL, and echo prints its value."
+                        rationale: "ভ্যারিয়েবলের নামের পূর্বে Dollar ($) চিহ্ন বসালে শেল তার মান ইভ্যালুয়েট (evaluate) করে এবং echo সেটি স্ক্রিনে প্রিন্ট করে।"
                     },
                     {
                         text: "echo SHELL",
                         isCorrect: false,
-                        rationale: "Without the prefix $, echo treats 'SHELL' as a literal text string and simply prints 'SHELL' to the terminal."
+                        rationale: "ডলার সাইন না থাকায় echo কেবল 'SHELL' কথাটিকে একটি প্লেইন টেক্সট হিসেবে রিড করে টার্মিনালে প্রিন্ট করবে।"
                     },
                     {
                         text: "print SHELL",
                         isCorrect: false,
-                        rationale: "The print command is not a standard portable shell utility for outputting environment variables."
+                        rationale: "print কমান্ডটি লিনাক্স শেলের কোনো স্ট্যান্ডার্ড এনভায়রনমেন্ট ভ্যারিয়েবল ইভ্যালুয়েশন কমান্ড নয়।"
                     },
                     {
                         text: "cat $SHELL",
                         isCorrect: false,
-                        rationale: "Running cat on $SHELL tries to read the shell binary (e.g., /usr/bin/zsh) as a plain text file, which will result in terminal output errors."
+                        rationale: "cat $SHELL রান করলে তা মূলত শেলের বাইনারি ফাইলকে (যেমন /usr/bin/zsh) টেক্সট আকারে রিড করার চেষ্টা করবে এবং স্ক্রিনে বাইনারি এরর মেসেজ দেখাবে।"
                     }
                 ]
             },
             {
                 id: 27,
                 topic: "THE ENVIRONMENT",
-                dialogue: "Teacher: \"You run the command `offsec=123`. Then, you close your terminal window and open a new one. What will be the output when you run `echo $offsec` in the new terminal? Explain why.\"",
-                question: "Describe the behavior and lifetime of local shell variables.",
+                dialogue: "Teacher: \"আপনি টার্মিনালে `offsec=123` কমান্ডটি রান করলেন। এরপর আপনি টার্মিনাল উইন্ডোটি কেটে দিয়ে নতুন আরেকটি টার্মিনাল ওপেন করলেন। এখন যদি আপনি `echo $offsec` রান করেন, তবে আউটপুট কী আসবে এবং কেন?\"",
+                question: "লোকাল শেল ভ্যারিয়েবলের লাইফটাইম বা স্থায়িত্বের আচরণ ব্যাখ্যা করুন।",
                 options: [
                     {
-                        text: "It will print nothing because local variables are local to the current shell process and do not persist across new terminal sessions.",
+                        text: "এটি কিছুই প্রিন্ট করবে না কারণ লোকাল ভ্যারিয়েবল কেবল বর্তমান অ্যাক্টিভ শেল প্রসেসের জন্যই কার্যকর থাকে এবং সেশন বন্ধ করলে তা মুছে যায়।",
                         isCorrect: true,
-                        rationale: "Defining variables as offsec=123 makes them local shell variables. They are not saved to any persistent configuration or environment profiles automatically."
+                        rationale: "offsec=123 দিয়ে ভ্যারিয়েবল ডিক্লেয়ার করলে তা লোকাল মেমোরিতে থাকে। এটি কোনো ফাইলে সেভ না হওয়ায় নতুন শেলের ক্ষেত্রে এর কোনো অস্তিত্ব থাকে না।"
                     },
                     {
-                        text: "It will print 123 because all shell variables are automatically written to /etc/environment.",
+                        text: "এটি 123 প্রিন্ট করবে কারণ সমস্ত ভ্যারিয়েবল অটোমেটিক্যালি /etc/environment ফাইলে লিখে রাখা হয়।",
                         isCorrect: false,
-                        rationale: "Variables are never written to system-wide configuration files like /etc/environment unless explicitly edited by the administrator."
+                        rationale: "/etc/environment ফাইলে কোনো কমান্ড লাইন ভ্যারিয়েবল অটোমেটিক সেভ হয় না, এটি অ্যাডমিনিস্ট্রেটর ছাড়া পরিবর্তন করা যায় না।"
                     },
                     {
-                        text: "It will raise a syntax error because variables must be integers.",
+                        text: "এটি একটি সিনট্যাক্স এরর দেখাবে কারণ ভ্যারিয়েবলের মান কেবল ইন্টিজার হতে পারে না।",
                         isCorrect: false,
-                        rationale: "Variables are treated as strings by default in POSIX shells, and referencing unset variables simply returns empty output without raising syntax errors."
+                        rationale: "শেল ভ্যারিয়েবল ডিফল্টভাবে স্ট্রিং হিসেবে কাজ করে এবং কোনো আনসেট ভ্যারিয়েবল কল করলে শেল কেবল ব্ল্যাঙ্ক আউটপুট দেয়, কোনো এরর দেয় না।"
                     },
                     {
-                        text: "It will print 123 because the variable was exported globally.",
+                        text: "এটি 123 প্রিন্ট করবে কারণ ভ্যারিয়েবলটি গ্লোবালি এক্সপোর্ট করা হয়েছিল।",
                         isCorrect: false,
-                        rationale: "To export a variable globally to child processes, you must run export offsec=123, but even then, it will not persist across entirely new terminal sessions."
+                        rationale: "গ্লোবাল বা চাইল্ড প্রসেসে পাঠানোর জন্য export offsec=123 রান করতে হয়, তবে সেশন বা টার্মিনাল উইন্ডো বন্ধ করলে সেটিও মুছে যাবে।"
                     }
                 ]
             },
             {
                 id: 28,
                 topic: "THE ENVIRONMENT",
-                dialogue: "Teacher: \"You want to find the file where the Zsh shell stores the history of commands executed by your user. What variable holds this path?\"",
-                question: "Identify the environment variable that points to the command history file path.",
+                dialogue: "Teacher: \"আপনি দেখতে চান Zsh শেল আপনার টাইপ করা কমান্ডের হিস্টোরি (history) কোন ফাইলে সেভ করে রাখছে। কোন ভ্যারিয়েবলটি এই ফাইল পাথ ধারণ করে?\"",
+                question: "ইউজারের কমান্ড হিস্টোরি ফাইলের পাথ কোন ভ্যারিয়েবলে স্টোর করা থাকে?",
                 options: [
                     {
                         text: "$HISTFILE",
                         isCorrect: true,
-                        rationale: "The $HISTFILE environment variable stores the path to the history file (~/.zsh_history for Zsh, or ~/.bash_history for Bash)."
+                        rationale: "$HISTFILE এনভায়রনমেন্ট ভ্যারিয়েবলটি হিস্টোরি ফাইলের পাথ নির্দেশ করে (যেমন Zsh-এর জন্য ~/.zsh_history)।"
                     },
                     {
                         text: "$HISTORY",
                         isCorrect: false,
-                        rationale: "$HISTORY is not the standard environment variable used by shells to define the history log file path."
+                        rationale: "$HISTORY নামের কোনো স্ট্যান্ডার্ড ভ্যারিয়েবল লিনাক্স শেলের পাথ ডেস্টিনেশন পয়েন্টার হিসেবে কাজ করে না।"
                     },
                     {
                         text: "$LOGPATH",
                         isCorrect: false,
-                        rationale: "$LOGPATH is not a standard environment variable for tracking command execution logs."
+                        rationale: "$LOGPATH কমান্ড হিস্টোরি ট্র্যাকিংয়ের জন্য কোনো স্ট্যান্ডার্ড ভ্যারিয়েবল নয়।"
                     },
                     {
                         text: "$HISTSIZE",
                         isCorrect: false,
-                        rationale: "$HISTSIZE defines the maximum number of commands to store in memory, not the file path where they are logged."
+                        rationale: "$HISTSIZE মূলত মেমোরিতে সর্বোচ্চ কতটি হিস্টোরি কমান্ড সেভ থাকবে তা নির্ধারণ করে, ফাইল পাথ নয়।"
                     }
                 ]
             },
             {
                 id: 29,
                 topic: "THE ENVIRONMENT",
-                dialogue: "Teacher: \"I want to define a persistent alias named `ll` that executes `ls -la` on every system startup. Where should I write this alias, and how do I apply it immediately?\"",
-                question: "Identify the correct configuration file and command to register a permanent alias in Zsh.",
+                dialogue: "Teacher: \"আমি একটি স্থায়ী alias তৈরি করতে চাই যার নাম হবে `ll` এবং এটি রান করলে মূলত `ls -la` এক্সিকিউট হবে। এটি আমি কোন ফাইলে লিখব এবং কীভাবে সাথে সাথে রিলোড করব?\"",
+                question: "Zsh শেলের জন্য একটি পার্মানেন্ট alias সেট করার সঠিক কনফিগারেশন ফাইল এবং কমান্ডটি চিহ্নিত করুন।",
                 options: [
                     {
-                        text: "Add alias ll='ls -la' to ~/.zshrc, then run source ~/.zshrc.",
+                        text: "alias ll='ls -la' লাইনটি ~/.zshrc ফাইলে যোগ করতে হবে এবং তারপর source ~/.zshrc রান করতে হবে।",
                         isCorrect: true,
-                        rationale: "~/.zshrc is loaded every time a new Zsh session starts. The source command forces the shell to reload the file's settings in the current session."
+                        rationale: "~/.zshrc প্রতিবার নতুন Zsh সেশন চালুর সময় লোড হয়। source কমান্ডটি কম্পিউটার রিবুট না করেই কারেন্ট সেশনে ফাইলটি রিলোড করে।"
                     },
                     {
-                        text: "Add alias ll='ls -la' to /etc/passwd, then restart the computer.",
+                        text: "alias ll='ls -la' লাইনটি /etc/passwd ফাইলে যোগ করে পিসি রিস্টার্ট করতে হবে।",
                         isCorrect: false,
-                        rationale: "/etc/passwd is a structured user registry file. Adding shell script logic like aliases here will break user authentication."
+                        rationale: "/etc/passwd হলো সিস্টেমের ইউজার ডাটাবেস। এখানে স্ক্রিপ্ট বা অ্যালিয়াস লিখলে সিস্টেমের ইউজার অথেনটিকেশন ভেঙে যাবে।"
                     },
                     {
-                        text: "Add alias ll='ls -la' to ~/.zsh_history.",
+                        text: "alias ll='ls -la' লাইনটি ~/.zsh_history ফাইলে যোগ করতে হবে।",
                         isCorrect: false,
-                        rationale: "~/.zsh_history is a plain log file of previously run commands. The shell does not parse it for aliases or active configurations."
+                        rationale: "~/.zsh_history কেবল আপনার চালানো কমান্ডগুলোর লগ। এটি শেল কখনো কনফিগারেশন ফাইল হিসেবে পার্স করে না।"
                     },
                     {
-                        text: "Run alias ll='ls -la' in the command line; it will be saved permanently by default.",
+                        text: "টার্মিনালে সরাসরি alias ll='ls -la' রান করলেই এটি ডিফল্টভাবে পার্মানেন্ট হয়ে যাবে।",
                         isCorrect: false,
-                        rationale: "Running alias directly in the terminal only creates a temporary alias that is lost when the current shell session is closed."
+                        rationale: "টার্মিনালে রান করলে তা সাময়িক alias হিসেবে থাকে, যা সেশন বন্ধের সাথে সাথে হারিয়ে যায়।"
                     }
                 ]
             },
             {
                 id: 30,
                 topic: "THE ENVIRONMENT",
-                dialogue: "Teacher: \"As a penetration tester who has just gained access to a target system, you need to conduct system enumeration. What command can you run to display the kernel name, kernel release, and hardware architecture in a single line?\"",
-                question: "Select the correct command-line tool and option to perform complete kernel and system architecture discovery.",
+                dialogue: "Teacher: \"কোনো টার্গেট সিস্টেমে ইনিশিয়াল অ্যাক্সেস পাওয়ার পর সিস্টেম এনিউমারেশন (system enumeration) অত্যন্ত জরুরি। এক লাইনে কার্নেলের নাম, কার্নেল রিলিজ এবং হার্ডওয়্যার আর্কিটেকচার দেখতে কোন কমান্ড ব্যবহার করবেন?\"",
+                question: "সম্পূর্ণ সিস্টেম আর্কিটেকচার এবং কার্নেল ইনফরমেশন প্রিন্ট করার সঠিক কমান্ডটি নির্বাচন করুন।",
                 options: [
                     {
                         text: "uname -a",
                         isCorrect: true,
-                        rationale: "The -a (all) flag for the uname utility prints all available system information, including kernel name, network node hostname, kernel release, and machine architecture."
+                        rationale: "uname (unix name) কমান্ডের সাথে -a (all) অপশনটি কার্নেলের নাম, রিলিজ ডেট, নেটওয়ার্ক হোস্টনেম এবং প্রসেসর আর্কিটেকচার এক লাইনে প্রিন্ট করে।"
                     },
                     {
                         text: "uname -s",
                         isCorrect: false,
-                        rationale: "The -s option only displays the kernel name (e.g., 'Linux'), which does not provide detailed system release info."
+                        rationale: "uname -s কেবল কার্নেলের নাম (যেমন: 'Linux') প্রিন্ট করে, যা রিলিজ বা আর্কিটেকচারের বিস্তারিত তথ্য দেয় না।"
                     },
                     {
                         text: "cat /etc/issue",
                         isCorrect: false,
-                        rationale: "While /etc/issue contains the basic distribution version, it does not detail specific kernel releases or hardware architectures."
+                        rationale: "/etc/issue ডিস্ট্রিবিউশনের নাম ও বেসিক রিলিজ দেখালেও সুনির্দিষ্ট কার্নেল মডিউল বা আর্কিটেকচার দেখায় না।"
                     },
                     {
                         text: "sysinfo",
                         isCorrect: false,
-                        rationale: "The sysinfo command is not a standard built-in Linux utility for printing kernel release and version details."
+                        rationale: "sysinfo লিনাক্সে এই ধরনের বেসিক কার্নেল তথ্য এক লাইনে দেখার কোনো স্ট্যান্ডার্ড POSIX কমান্ড নয়।"
                     }
                 ]
             },
             {
                 id: 31,
                 topic: "THE ENVIRONMENT",
-                dialogue: "Teacher: \"You attempt to inspect the command history of another user named user2 on the system. You run `cat /home/user2/.zsh_history` but receive a 'Permission denied' error. Why?\"",
-                question: "Explain the security design behind user history isolation in Linux.",
+                dialogue: "Teacher: \"আপনি অন্য একজন ইউজারের হিস্টোরি রিড করতে `cat /home/user2/.zsh_history` রান করার চেষ্টা করলেন, কিন্তু টার্মিনালে 'Permission denied' এরর আসল। এমনটা কেন হলো?\"",
+                question: "লিনাক্সে ইউজার কমান্ড হিস্টোরি আইসোলেশনের পেছনের সিকিউরিটি ডিজাইনটি ব্যাখ্যা করুন।",
                 options: [
                     {
-                        text: "Linux restricts file permissions on sensitive history logs so that users can only read their own .zsh_history files unless granted explicit administrative privileges.",
+                        text: "লিনাক্স ফাইল পারমিশন মেকানিজমের মাধ্যমে হিস্টোরি লগের অ্যাক্সেস সীমাবদ্ধ করে রাখে, যাতে রুট প্রিভিলেজ ছাড়া কোনো সাধারণ ইউজার অন্যের সেনসিটিভ ফাইল রিড করতে না পারে।",
                         isCorrect: true,
-                        rationale: "Because command histories can contain sensitive arguments or keystrokes, standard permissions isolate .zsh_history files to prevent cross-user snooping."
+                        rationale: "কমান্ড হিস্টোরিতে অনেক সময় সেনসিটিভ তথ্য বা পাসওয়ার্ড থাকতে পারে। তাই লিনাক্স ডিফল্টভাবে ফাইল পারমিশন কঠোর রেখে এক ইউজারের হিস্টোরি ফাইল অন্য ইউজার থেকে সুরক্ষিত রাখে।"
                     },
                     {
-                        text: "Because user2 has active encryption flags set on their terminal session.",
+                        text: "কারণ user2 তার টার্মিনালে সেশন এনক্রিপশন ফ্ল্যাগ অন করে রেখেছে।",
                         isCorrect: false,
-                        rationale: "The file is not encrypted; the standard access control list permissions simply prevent unauthorized reading of user files."
+                        rationale: "ফাইলটি এনক্রিপ্ট করা থাকে না; মূলত ফাইল সিস্টেমের স্ট্যান্ডার্ড পারমিশন গাইডলাইন রিড অ্যাক্সেস ব্লক করে।"
                     },
                     {
-                        text: "Because the .zsh_history file is locked while user2 is logged out of the system.",
+                        text: "কারণ user2 লগআউট অবস্থায় থাকলে তার ফাইল সিস্টেম লক হয়ে থাকে।",
                         isCorrect: false,
-                        rationale: "History files are not physically locked when users are logged out. The access restriction is enforced by standard file permissions."
+                        rationale: "ইউজার লগআউট থাকলেও তার হোম ডিরেক্টরির ফাইল লক হয় না; অ্যাক্সেস কন্ট্রোল লিস্টের কারণেই রিড রিকোয়েস্ট ব্লক হয়।"
                     },
                     {
-                        text: "Because the cat utility is blocked from reading hidden files directly.",
+                        text: "কারণ cat ইউটিলিটি সরাসরি হিডেন ফাইল রিড করতে পারে না।",
                         isCorrect: false,
-                        rationale: "The cat utility is perfectly capable of reading hidden files. The issue is due to user privilege boundaries, not file attributes."
+                        rationale: "cat যেকোনো প্লেইন টেক্সট হিডেন ফাইল রিড করতে পারে। এখানে সমস্যাটি মূলত প্রিভিলেজ বা পারমিশনের কারণে ঘটেছে।"
                     }
                 ]
             },
@@ -1083,196 +1083,196 @@
             {
                 id: 32,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"You need to create a new, empty file named `newfile` in your current directory. What command should you use?\"",
-                question: "Identify the primary command used to create an empty file or update timestamps.",
+                dialogue: "Teacher: \"আপনার কারেন্ট ডিরেক্টরিতে `newfile` নামে একটি একদম খালি ফাইল তৈরি করতে হবে। কোন কমান্ড ব্যবহার করবেন?\"",
+                question: "খালি ফাইল তৈরি করতে বা বিদ্যমান ফাইলের টাইমস্ট্যাম্প আপডেট করার প্রাথমিক কমান্ডটি চিহ্নিত করুন।",
                 options: [
                     {
                         text: "touch newfile",
                         isCorrect: true,
-                        rationale: "The touch command creates an empty file if it does not exist, or updates its modification timestamp without modifying its contents if it does."
+                        rationale: "touch কমান্ডটি ফাইল না থাকলে একটি খালি ফাইল তৈরি করে, আর ফাইল থাকলে তার কনটেন্ট অক্ষুণ্ণ রেখে কেবল মডিফিকেশন টাইমস্ট্যাম্প আপডেট করে।"
                     },
                     {
                         text: "mkdir newfile",
                         isCorrect: false,
-                        rationale: "The mkdir command is used to create a directory, not a plain file."
+                        rationale: "mkdir কমান্ড ডিরেক্টরি বা ফোল্ডার তৈরি করতে ব্যবহৃত হয়, কোনো প্লেইন টেক্সট ফাইল নয়।"
                     },
                     {
                         text: "mv newfile",
                         isCorrect: false,
-                        rationale: "The mv command requires both source and target arguments to move or rename files; it cannot create files from scratch."
+                        rationale: "mv কমান্ডের জন্য সোর্স এবং ডেস্টিনেশন উভয় আর্গুমেন্ট প্রয়োজন হয়। এটি খালি ফাইল তৈরি করতে পারে না।"
                     },
                     {
                         text: "new newfile",
                         isCorrect: false,
-                        rationale: "The command new is not a standard POSIX shell utility for creating files."
+                        rationale: "new লিনাক্স শেলের কোনো ফাইল তৈরির স্ট্যান্ডার্ড কমান্ড নয়।"
                     }
                 ]
             },
             {
                 id: 33,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"I want you to rename a file from `offsec.txt` to `offsec123.txt`. How would you accomplish this using standard file management commands?\"",
-                question: "Which command is used to rename files in the Linux command line?",
+                dialogue: "Teacher: \"আমি চাই আপনি একটি ফাইলের নাম `offsec.txt` থেকে পরিবর্তন করে `offsec123.txt` করুন। স্ট্যান্ডার্ড ফাইল ম্যানেজমেন্ট কমান্ড দিয়ে এটি কীভাবে করবেন?\"",
+                question: "লিনাক্স কমান্ড লাইনে ফাইল রিনেম (rename) করার জন্য নিচের কোন কমান্ডটি ব্যবহৃত হয়?",
                 options: [
                     {
                         text: "mv offsec.txt offsec123.txt",
                         isCorrect: true,
-                        rationale: "In Linux, renaming is done by moving a file within the same directory using the mv command."
+                        rationale: "লিনাক্সে ফাইল রিনেম করার আলাদা কোনো কমান্ড নেই; একই ডিরেক্টরির ভেতরে mv কমান্ড দিয়ে এক স্থান থেকে অন্য স্থানে মুভ করার মাধ্যমেই রিনেম করা হয়।"
                     },
                     {
                         text: "rename -f offsec.txt offsec123.txt",
                         isCorrect: false,
-                        rationale: "While some distributions have a rename command, it is used for batch renames using regular expressions, not for simple single-file renaming."
+                        rationale: "rename সাধারণত রেগুলার এক্সপ্রেশন ব্যবহার করে একসাথে অনেক ফাইলের প্যাটার্ন রিনেম করতে ব্যবহৃত হয়, একক ফাইলের সাধারণ রিনেমের জন্য নয়।"
                     },
                     {
                         text: "cp offsec.txt offsec123.txt",
                         isCorrect: false,
-                        rationale: "The cp command creates a copy of the file under the new name, but leaves the original file intact instead of renaming it."
+                        rationale: "এটি ফাইলটিকে কপি করবে ঠিকই, কিন্তু পূর্বের মূল ফাইলটি ডিলিট না করে রেখে দেবে।"
                     },
                     {
                         text: "ln offsec.txt offsec123.txt",
                         isCorrect: false,
-                        rationale: "The ln command creates a hard or soft link, resulting in two file pointers pointing to the same data, not a rename operation."
+                        rationale: "এটি একটি হার্ড লিঙ্ক তৈরি করবে যা একই ডেটা ব্লক নির্দেশ করবে, কিন্তু রিনেম করবে না।"
                     }
                 ]
             },
             {
                 id: 34,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"If you delete a file using the command `rm newfile`, where does it go? Can you retrieve it from a trash folder?\"",
-                question: "Explain the deletion recovery behavior of the `rm` command.",
+                dialogue: "Teacher: \"যদি আপনি টার্মিনালে `rm newfile` কমান্ড ব্যবহার করে কোনো ফাইল ডিলিট করেন, তবে সেটি কোথায় যায়? এটি কি উইন্ডোজের মতো ট্র্যাশ বা রিসাইকেল বিন থেকে রিকভার করা সম্ভব?\"",
+                question: "command-line-এ ব্যবহৃত `rm` কমান্ডের রিকভারি আচরণ ব্যাখ্যা করুন।",
                 options: [
                     {
-                        text: "It is permanently deleted from the filesystem immediately, with no built-in graphical recycling bin or undo option.",
+                        text: "এটি সরাসরি ফাইল সিস্টেম থেকে পার্মানেন্টলি ডিলিট হয়ে যায়। কমান্ড লাইনে ডিলিট করার পর কোনো গ্রাফিক্যাল ট্র্যাশ বিন বা আনডু (undo) করার অপশন থাকে না।",
                         isCorrect: true,
-                        rationale: "The rm command directly unlinks files from the filesystem. There is no intermediate 'Recycle Bin' or 'Trash' when deleting files via the command line."
+                        rationale: "rm কমান্ড সরাসরি ফাইল সিস্টেমের মেটাডাটা লিঙ্ক আনলিঙ্ক করে দেয়। তাই টার্মিনালে ডিলিট করার আগে অত্যন্ত সতর্ক থাকা প্রয়োজন।"
                     },
                     {
-                        text: "It is moved to /tmp/recycle/ for 30 days before being permanently deleted.",
+                        text: "এটি রিকভার করার সুবিধার্থে সাময়িকভাবে /tmp/recycle/ ফোল্ডারে ৩০ দিনের জন্য জমা থাকে।",
                         isCorrect: false,
-                        rationale: "Linux does not have a native background daemon that moves rm targets to /tmp/recycle/."
+                        rationale: "লিনাক্স ব্যাকগ্রাউন্ডে এমন কোনো অটোমেটিক রিসাইকেল মেকানিজম টার্মিনালের জন্য রান করে না।"
                     },
                     {
-                        text: "It is stored in the user's hidden ~/.trash/ folder.",
+                        text: "এটি ইউজারের নিজস্ব হোমের ভেতরে ~/.trash/ নামক একটি হিডেন ফোল্ডারে জমা থাকে।",
                         isCorrect: false,
-                        rationale: "The terminal does not use a ~/.trash/ folder for command-line deletions; files are immediately unlinked."
+                        rationale: "টার্মিনালে rm চালালে কোনো হিডেন ~/.trash/ ফোল্ডারে ফাইলটি যায় না, এটি সরাসরি আনলিঙ্ক হয়ে যায়।"
                     },
                     {
-                        text: "It is marked as read-only and remains visible to all users.",
+                        text: "ফাইলটি কেবল read-only মোডে কনভার্ট হয় এবং সিস্টেমে দৃশ্যমান থাকে।",
                         isCorrect: false,
-                        rationale: "The file is deleted and its directory pointer is removed, making it inaccessible."
+                        rationale: "ফাইলটি সম্পূর্ণ ডিলিট হয়ে যায় এবং সাধারণ ফাইল সিস্টেমে আর দৃশ্যমান থাকে না।"
                     }
                 ]
             },
             {
                 id: 35,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"You want to copy all the content from `hi.txt` into a new file named `bye.txt` while keeping `hi.txt` intact. Show me the command to do this.\"",
-                question: "Identify the correct copy command syntax.",
+                dialogue: "Teacher: \"আপনি `hi.txt` ফাইলের সমস্ত কনটেন্ট কপি করে `bye.txt` নামে একটি নতুন ফাইলে সেভ করতে চান যাতে `hi.txt` ফাইলটি সুরক্ষিত থাকে। কমান্ডটি রান করুন।\"",
+                question: "ফাইল কপি করার জন্য লিনাক্সের সঠিক কমান্ড সিনট্যাক্সটি চিহ্নিত করুন।",
                 options: [
                     {
                         text: "cp hi.txt bye.txt",
                         isCorrect: true,
-                        rationale: "The cp command duplicates the source file (first argument) into the target file (second argument)."
+                        rationale: "cp (copy) কমান্ডটি প্রথম আর্গুমেন্টকে (উৎস) কপি করে দ্বিতীয় আর্গুমেন্টের (গন্তব্য) নামে একটি নতুন ডুপ্লিকেট ফাইল তৈরি করে।"
                     },
                     {
                         text: "mv hi.txt bye.txt",
                         isCorrect: false,
-                        rationale: "The mv command would rename hi.txt to bye.txt, which would remove the original hi.txt."
+                        rationale: "mv কমান্ডটি hi.txt ফাইলটিকে মুভ করে ফেলবে, যার ফলে সোর্স ফাইলটি আর থাকবে না।"
                     },
                     {
                         text: "ln -s hi.txt bye.txt",
                         isCorrect: false,
-                        rationale: "This command creates a symbolic link rather than a physical copy, meaning bye.txt would just be a pointer to hi.txt."
+                        rationale: "এটি কেবল একটি সফট লিঙ্ক তৈরি করবে যা মূল ফাইলের দিকে নির্দেশ করবে, কোনো রিয়েল কপি তৈরি করবে না।"
                     },
                     {
                         text: "clone hi.txt bye.txt",
                         isCorrect: false,
-                        rationale: "The command clone is not a standard Linux filesystem command."
+                        rationale: "clone লিনাক্স ফাইল সিস্টেমের কোনো স্ট্যান্ডার্ড কপি কমান্ড নয়।"
                     }
                 ]
             },
             {
                 id: 36,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"Let's dive into symbolic links. If you create a soft symbolic link using `ln -s original.txt symlink.txt`, and then you edit `original.txt`, what happens to the content of `symlink.txt`?\"",
-                question: "Explain the synchronization behavior of soft symbolic links.",
+                dialogue: "Teacher: \"আসুন symbolic links নিয়ে কাজ করি। আপনি যদি `ln -s original.txt symlink.txt` রান করে একটি soft link তৈরি করেন এবং এরপর মূল `original.txt` ফাইলটি এডিট করেন, তবে `symlink.txt`-এর কনটেন্টে কী পরিবর্তন আসবে?\"",
+                question: "soft link বা symbolic link-এর সিঙ্ক্রোনাইজেশন আচরণ ব্যাখ্যা করুন।",
                 options: [
                     {
-                        text: "The content of symlink.txt reflects the changes immediately, as it is just a shortcut pointing to original.txt.",
+                        text: "symlink.txt-এর কনটেন্টে পরিবর্তনগুলো সাথে সাথে রিফ্লেক্ট হবে, কারণ এটি কেবল মূল ফাইলটিকে নির্দেশকারী একটি শর্টকাট মাত্র।",
                         isCorrect: true,
-                        rationale: "A soft link is a pointer to the original filename. Any access to the soft link is redirected to the original file."
+                        rationale: "Soft link কেবল মূল ফাইলের পাথের একটি রেফারেন্স পয়েন্টার। তাই মূল ফাইল এডিট করলে লিঙ্ক দিয়ে অ্যাক্সেস করলেও আপডেট কনটেন্টই দেখা যাবে।"
                     },
                     {
-                        text: "The link breaks because symlink.txt only stores a static snapshot of the original file.",
+                        text: "লিঙ্কটি সাথে সাথে ভেঙে যাবে কারণ symlink.txt কেবল প্রথমবার তৈরির সময় ফাইলের একটি স্ট্যাটিক স্ন্যাপশট নেয়।",
                         isCorrect: false,
-                        rationale: "Soft links do not store static snapshots; they resolve dynamically to the target path whenever accessed."
+                        rationale: "সফট লিঙ্ক স্ট্যাটিক স্ন্যাপশট নেয় না; এটি রানটাইমে ডাইনামিক্যালি মূল পাথের ফাইলটিকে লোড করে।"
                     },
                     {
-                        text: "You must run the sync command to apply changes from the original file to the link.",
+                        text: "লিঙ্ক ফাইলটি আপডেট করতে হলে ম্যানুয়ালি sync কমান্ড রান করতে হবে।",
                         isCorrect: false,
-                        rationale: "No manual synchronization is required; the link points directly to the original file path."
+                        rationale: "কোনো ম্যানুয়াল সিঙ্কের প্রয়োজন নেই। ফাইল সিস্টেম সরাসরি মূল ডেটা ব্লক রিড করায়।"
                     },
                     {
-                        text: "The original file is locked and cannot be edited while a symbolic link exists.",
+                        text: "সিম্বলিক লিঙ্ক তৈরি করা থাকলে মূল ফাইলটি লক হয়ে যায় এবং আর এডিট করা যায় না।",
                         isCorrect: false,
-                        rationale: "The original file can be edited normally; creating symbolic links does not lock the target file."
+                        rationale: "সিম্বলিক লিঙ্ক মূল ফাইলের ওপর কোনো লক মেকানিজম বা অ্যাক্সেস ব্লকেজ তৈরি করে না।"
                     }
                 ]
             },
             {
                 id: 37,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"Now let's look at hard links. You create a hard link using `ln target.txt hardlink.txt` and then delete `target.txt`. What happens when you read `hardlink.txt`?\"",
-                question: "Explain the filesystem behavior of hard links upon deleting the original file.",
+                dialogue: "Teacher: \"এবার hard links দেখা যাক। আপনি `ln target.txt hardlink.txt` রান করে একটি hard link তৈরি করলেন এবং এরপর মূল `target.txt` ফাইলটি ডিলিট করে দিলেন। এখন যদি আপনি `hardlink.txt` রিড করেন তবে কী দেখতে পাবেন?\"",
+                question: "মূল ফাইল ডিলিট করার পর hard link-এর ফাইল সিস্টেম আচরণ কেমন হয়?",
                 options: [
                     {
-                        text: "You can still read the original contents from hardlink.txt because it points directly to the same data block (inode) as the original file.",
+                        text: "আপনি এখনও hardlink.txt থেকে মূল ডাটা রিড করতে পারবেন কারণ এটি মূল ফাইলের নামের মতো সরাসরি একই ডেটা ব্লক (inode) নির্দেশ করছিল।",
                         isCorrect: true,
-                        rationale: "A hard link is an additional directory entry pointing to the same inode. The data is only deleted once all hard links to that inode are removed."
+                        rationale: "Hard link মূলত ফাইলের একই inode নির্দেশ করে। ফাইল ডিলিট করলেও ইনোডের লিঙ্ক কাউন্ট অন্তত ১ থাকে, যার ফলে ডেটা সুরক্ষিত থাকে।"
                     },
                     {
-                        text: "The link breaks and returns a 'No such file or directory' error.",
+                        text: "লিঙ্কটি ভেঙে যাবে এবং 'No such file or directory' এরর আসবে।",
                         isCorrect: false,
-                        rationale: "This is the behavior of soft links (which point to filenames). Hard links point to raw inodes and remain valid even if the original name is deleted."
+                        rationale: "এটি soft link-এর আচরণ, hard link-এর ক্ষেত্রে ডেটা ব্লক সরাসরি কানেক্টেড থাকায় ফাইল রিড করা যাবে।"
                     },
                     {
-                        text: "The file's contents are replaced with empty null bytes.",
+                        text: "ফাইলের কনটেন্ট অটোমেটিক্যালি নাল (null) বাইট দিয়ে রিপ্লেস হয়ে যাবে।",
                         isCorrect: false,
-                        rationale: "The data remains fully intact on disk because the inode link count is still greater than zero."
+                        rationale: "ডেটা মেমোরিতে সম্পূর্ণ অক্ষুণ্ণ থাকে কারণ ফাইল সিস্টেম কেবল ডিরেক্টরি লিঙ্ক কাউন্ট চেক করে।"
                     },
                     {
-                        text: "The hard link is automatically deleted by the filesystem.",
+                        text: "হার্ড লিঙ্কটি ফাইল সিস্টেম দ্বারা স্বয়ংক্রিয়ভাবে মুছে ফেলা হবে।",
                         isCorrect: false,
-                        rationale: "The hard link remains on disk as a normal file entry; the filesystem does not automatically delete it."
+                        rationale: "হার্ড লিঙ্কটি একটি স্বাধীন ফাইল এন্ট্রি হিসেবে সিস্টেমে থেকে যাবে।"
                     }
                 ]
             },
             {
                 id: 38,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"You want to create a directory named `newdir` and then delete it. What commands should you run? Assume the directory is empty.\"",
-                question: "Identify the commands used to create and delete empty directories.",
+                dialogue: "Teacher: \"আপনি `newdir` নামে একটি ডিরেক্টরি তৈরি করতে চান এবং এরপর সেটি ডিলিট করতে চান। কোন দুটি কমান্ড রান করতে হবে? ধরে নিন ডিরেক্টরিটি একদম খালি।\"",
+                question: "খালি ডিরেক্টরি তৈরি এবং ডিলিট করার স্ট্যান্ডার্ড কমান্ড জোড়াটি চিহ্নিত করুন।",
                 options: [
                     {
-                        text: "mkdir newdir to create; rmdir newdir to remove.",
+                        text: "তৈরি করার জন্য mkdir newdir এবং ডিলিট করার জন্য rmdir newdir।",
                         isCorrect: true,
-                        rationale: "The mkdir command creates a directory, and rmdir removes a directory as long as it contains no files or subfolders."
+                        rationale: "mkdir নতুন ডিরেক্টরি ক্রিয়েট করে এবং rmdir কেবল খালি ডিরেক্টরি মুছে ফেলতে সাহায্য করে।"
                     },
                     {
-                        text: "create newdir to create; delete newdir to remove.",
+                        text: "তৈরি করার জন্য create newdir এবং ডিলিট করার জন্য delete newdir।",
                         isCorrect: false,
-                        rationale: "The commands create and delete are not standard POSIX utilities for directory management."
+                        rationale: "create এবং delete লিনাক্স ফাইল সিস্টেমের কোনো স্ট্যান্ডার্ড POSIX কমান্ড নয়।"
                     },
                     {
-                        text: "mkdir newdir to create; rm newdir to remove.",
+                        text: "তৈরি করার জন্য mkdir newdir এবং ডিলিট করার জন্য rm newdir।",
                         isCorrect: false,
-                        rationale: "By default, rm cannot remove directories unless you pass recursive flags like -r or -R."
+                        rationale: "ডিফল্টভাবে rm কোনো ফ্ল্যাগ ছাড়া ডিরেক্টরি ডিলিট করতে পারে না, এর জন্য -r বা -R ফ্ল্যাগ প্রয়োজন হয়।"
                     },
                     {
-                        text: "touch newdir to create; rmdir newdir to remove.",
+                        text: "তৈরি করার জন্য touch newdir এবং ডিলিট করার জন্য rmdir newdir।",
                         isCorrect: false,
-                        rationale: "The touch command creates a empty flat file, not a directory folder."
+                        rationale: "touch কমান্ড দিয়ে ফোল্ডার নয়, খালি ফাইল তৈরি হয়। যার ফলে rmdir রান করলে তা ফেইল করবে।"
                     }
                 ]
             },
@@ -1281,168 +1281,168 @@
             {
                 id: 39,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"You want to list only the files in your current directory that start with the letter 'a'. How do we leverage the asterisk wildcard to achieve this?\"",
-                question: "Identify the correct wildcard syntax to filter files starting with 'a'.",
+                dialogue: "Teacher: \"আপনি কারেন্ট ডিরেক্টরির কেবল সেই ফাইলগুলো লিস্ট করতে চান যেগুলো ইংরেজি 'a' অক্ষর দিয়ে শুরু হয়েছে। অ্যাসটেরিস্ক (*) ওয়াইল্ডকার্ড ব্যবহার করে এটি কীভাবে করবেন?\"",
+                question: "ইংরেজি 'a' অক্ষর দিয়ে শুরু হওয়া ফাইল ফিল্টার করার সঠিক ওয়াইল্ডকার্ড সিনট্যাক্স কোনটি?",
                 options: [
                     {
                         text: "ls -l a*",
                         isCorrect: true,
-                        rationale: "The asterisk (*) represents zero or more characters. The expression a* matches any filename starting with 'a'."
+                        rationale: "অ্যাসটেরিস্ক (*) মানে হলো শূন্য বা ততোধিক ক্যারেক্টার। তাই a* মানে হলো প্রথমে 'a' থাকবে এবং তারপর যেকোনো কিছু থাকতে পারে।"
                     },
                     {
                         text: "ls -l *a",
                         isCorrect: false,
-                        rationale: "The expression *a matches any filename that ends with the letter 'a', rather than starting with it."
+                        rationale: "*a সিনট্যাক্সটি কেবল সেই ফাইলগুলো লিস্ট করবে যেগুলো 'a' অক্ষর দিয়ে শেষ হয়েছে।"
                     },
                     {
                         text: "ls -l a?",
                         isCorrect: false,
-                        rationale: "The question mark (?) wildcard matches exactly one character, meaning a? would only match two-character filenames starting with 'a'."
+                        rationale: "প্রশ্নবোধক চিহ্ন (?) কেবল একটি নির্দিষ্ট সিঙ্গেল ক্যারেক্টার বোঝায়, তাই এটি কেবল দুই অক্ষরের ফাইল ফিল্টার করবে।"
                     },
                     {
                         text: "ls -l [a]",
                         isCorrect: false,
-                        rationale: "The brackets match only the exact single character 'a', rather than filenames of any length starting with 'a'."
+                        rationale: "ব্র্যাকেট নোটেসন কেবল হুবহু 'a' নামের একক ফাইলের সাথে ম্যাচ করবে, 'a' দিয়ে শুরু হওয়া বড় ফাইল নয়।"
                     }
                 ]
             },
             {
                 id: 40,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"You need to find the location of an executable binary named `sbd`. You want to search only through the directories defined in your `$PATH` environment variable. What command should you use?\"",
-                question: "Which file locating utility searches the directories defined in the user's $PATH variable?",
+                dialogue: "Teacher: \"আপনার একটি এক্সিকিউটেবল বাইনারি ফাইল `sbd`-এর লোকেশন জানা প্রয়োজন। আপনি কেবল আপনার ইউজারের `$PATH` ভ্যারিয়েবলে থাকা ডিরেক্টরিগুলোর মধ্যে এটি সার্চ করতে চান। কোন কমান্ড ব্যবহার করবেন?\"",
+                question: "নিচের কোন ইউটিলিটি ফাইল সার্চ করার জন্য ইউজারের $PATH এনভায়রনমেন্ট ভ্যারিয়েবল ব্যবহার করে?",
                 options: [
                     {
                         text: "which sbd",
                         isCorrect: true,
-                        rationale: "The which command searches the directories listed in the $PATH environment variable and returns the full path of the matching executable."
+                        rationale: "which কমান্ডটি শুধুমাত্র $PATH এনভায়রনমেন্ট ভ্যারিয়েবলে থাকা ডিরেক্টরিগুলো স্ক্যান করে এক্সিকিউটেবল ফাইলের ফুল পাথ রিটার্ন করে।"
                     },
                     {
                         text: "locate sbd",
                         isCorrect: false,
-                        rationale: "The locate command searches a pre-built system database (locate.db) rather than limiting its search to the $PATH variable."
+                        rationale: "locate পুরো সিস্টেমের জন্য তৈরি করা একটি প্রি-বিল্ট ডেটাবেস সার্চ করে, এটি $PATH ভ্যারিয়েবলের ওপর সীমাবদ্ধ নয়।"
                     },
                     {
                         text: "find sbd",
                         isCorrect: false,
-                        rationale: "The find command performs a physical directory traversal search; it does not use the $PATH variable by default."
+                        rationale: "find কমান্ডটি সরাসরি রিয়েল-টাইম ডিরেক্টরি স্ক্যান করে কাজ করে, এটি ডিফল্টভাবে $PATH ভ্যারিয়েবল স্ক্যান করে না।"
                     },
                     {
                         text: "where sbd",
                         isCorrect: false,
-                        rationale: "The command where is not a standard POSIX command for locating executables in the $PATH."
+                        rationale: "where লিনাক্সের কোনো স্ট্যান্ডার্ড এক্সিকিউটেবল পাথ ফাইন্ডার কমান্ড নয়।"
                     }
                 ]
             },
             {
                 id: 41,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"You need to find a file named `whoami.exe` instantly. You want to avoid scanning the entire hard drive because it is too slow. What utility should you use that searches a pre-built index database?\"",
-                question: "Identify the command that searches a pre-built database index for file paths.",
+                dialogue: "Teacher: \"আপনার দ্রুত `whoami.exe` ফাইলটি খুঁজে বের করা প্রয়োজন। আপনি পুরো হার্ডডিস্ক স্ক্যান করা এড়াতে চান কারণ তা অনেক সময়সাপেক্ষ। কোন ইউটিলিটি ব্যবহার করবেন যা ব্যাকগ্রাউন্ডে ইনডেক্স করা ডেটাবেস সার্চ করে কাজ করে?\"",
+                question: "প্রি-বিল্ট ডেটাবেস ইনডেক্স ব্যবহার করে ফাইল খোঁজার দ্রুততম কমান্ড কোনটি?",
                 options: [
                     {
                         text: "locate whoami.exe",
                         isCorrect: true,
-                        rationale: "The locate command searches a local index database (locate.db) for fast results, rather than scanning the live filesystem."
+                        rationale: "locate কমান্ডটি সিস্টেমে থাকা locate.db নামক ডেটাবেস ফাইল সার্চ করে কাজ করায় অত্যন্ত দ্রুত ফলাফল দেয়।"
                     },
                     {
                         text: "find / -name whoami.exe",
                         isCorrect: false,
-                        rationale: "While find works, it performs a live recursive scan of the entire disk, which is much slower than searching locate's indexed database."
+                        rationale: "find রিয়েল-টাইম ডিস্ক ট্রাভার্সাল করায় অনেক বেশি সময় এবং প্রসেসিং পাওয়ার খরচ করে।"
                     },
                     {
                         text: "which whoami.exe",
                         isCorrect: false,
-                        rationale: "The which command only searches the directories listed in the $PATH variable, and would miss files stored in other directories."
+                        rationale: "which কেবল $PATH ডিরেক্টরি সার্চ করে, এবং এটি সিস্টেমের সাধারণ ডেটা ফোল্ডার চেক করে না।"
                     },
                     {
                         text: "query whoami.exe",
                         isCorrect: false,
-                        rationale: "The query command is not a standard built-in Linux utility for locating files."
+                        rationale: "query লিনাক্স ফাইল সিস্টেমে ফাইল খোঁজার কোনো স্ট্যান্ডার্ড কমান্ড নয়।"
                     }
                 ]
             },
             {
                 id: 42,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"You want to search for a file named `offsec.txt` recursively starting from the root directory `/`. You want to search by filename and ensure it is a file type. What is the correct `find` command?\"",
-                question: "Select the correct `find` command syntax for recursive name and type-based searches.",
+                dialogue: "Teacher: \"আপনি রুট ডিরেক্টরি `/` থেকে শুরু করে রিকার্সিভলি (recursively) `offsec.txt` নামের একটি ফাইল সার্চ করতে চান। আপনি নিশ্চিত করতে চান যেন রেজাল্টটি কেবল ফাইল টাইপ হয়। সঠিক `find` কমান্ডটি লিখুন।\"",
+                question: "নাম এবং ফাইলের টাইপ ফিল্টার করে রিকার্সিভ সার্চ করার সঠিক find কমান্ড কোনটি?",
                 options: [
                     {
                         text: "find / -name offsec.txt -type f",
                         isCorrect: true,
-                        rationale: "The find command syntax specifies the starting path (/), followed by search criteria: -name to match the filename, and -type f to restrict results to files."
+                        rationale: "find কমান্ডের প্রথম আর্গুমেন্ট হলো স্টার্টিং পাথ (/), এরপর -name দিয়ে ফাইলের নাম এবং -type f দিয়ে শুধু ফাইল ফিল্টার করা বোঝায়।"
                     },
                     {
                         text: "find -name offsec.txt / -type file",
                         isCorrect: false,
-                        rationale: "The starting path must come immediately after the find command, and the option value for a file is f, not file."
+                        rationale: "পাথ অবশ্যই find কমান্ডের ঠিক পরে থাকতে হবে, এবং ফাইলের জন্য কেবল f ক্যারেক্টার ব্যবহৃত হয়, 'file' কথাটি নয়।"
                     },
                     {
                         text: "find -f / offsec.txt",
                         isCorrect: false,
-                        rationale: "The -f flag is not a valid criteria flag for the find utility's path initialization."
+                        rationale: "-f লিনাক্স find কমান্ডের জন্য কোনো বৈধ পাথ সার্চ আর্গুমেন্ট ফ্ল্যাগ নয়।"
                     },
                     {
                         text: "locate -path / -name offsec.txt",
                         isCorrect: false,
-                        rationale: "The locate command does not use the -name or -type parameters in this format."
+                        rationale: "locate কমান্ডে এইভাবে -name বা -type ফ্ল্যাগ ব্যবহার করে রিকার্সিভ কুয়েরি করা যায় না।"
                     }
                 ]
             },
             {
                 id: 43,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"You want to use `find` to find all files ending in `.jpg` inside the current directory and all of its sub-directories. What is the correct syntax?\"",
-                question: "Identify the correct recursive find command for wildcard extensions.",
+                dialogue: "Teacher: \"আপনি বর্তমান ডিরেক্টরি এবং এর নিচের সমস্ত সাব-ডিরেক্টরিতে থাকা `.jpg` এক্সটেনশনের সব ফাইল খুঁজে বের করতে `find` কমান্ড ব্যবহার করতে চান। সঠিক সিনট্যাক্সটি কেমন হবে?\"",
+                question: "ওয়াইল্ডকার্ড এক্সটেনশন ব্যবহার করে কারেন্ট লোকেশনে রিকার্সিভ সার্চ করার সঠিক find কমান্ডটি সিলেক্ট করুন।",
                 options: [
                     {
                         text: "find . -name \"*.jpg\"",
                         isCorrect: true,
-                        rationale: "The dot (.) represents the current directory, and the pattern must be quoted to prevent the shell from expanding the wildcard before find runs."
+                        rationale: "ডট (.) কারেন্ট ডিরেক্টরি নির্দেশ করে এবং ডাবল কোটেশন \"*.jpg\" ব্যবহার করা আবশ্যক যাতে শেল কমান্ডটি রান করার আগেই ওয়াইল্ডকার্ড এক্সপ্যান্ড না করে ফেলে।"
                     },
                     {
                         text: "find -name *.jpg",
                         isCorrect: false,
-                        rationale: "Without quotes around *.jpg, the shell may expand the wildcard in the current directory before passing it to find, causing syntax errors."
+                        rationale: "কোটেশন ছাড়া *.jpg ব্যবহার করলে কারেন্ট ডিরেক্টরির ফাইল অনুযায়ী শেল আগে থেকেই কোয়েরি পরিবর্তন করে ফেলতে পারে, যা এরর ঘটায়।"
                     },
                     {
                         text: "find / -type jpg",
                         isCorrect: false,
-                        rationale: "The -type option only accepts single character codes (like f for file, d for directory), not file extensions like jpg."
+                        rationale: "-type অপশনটি কেবল f, d বা l-এর মতো সিঙ্গেল ক্যারেক্টার ইনপুট নেয়, ফাইলের এক্সটেনশন নেয় না।"
                     },
                     {
                         text: "locate . \"*.jpg\"",
                         isCorrect: false,
-                        rationale: "The locate command does not accept directory targets and quoted pattern match parameters in this format."
+                        rationale: "locate কমান্ডের প্রথম আর্গুমেন্ট হিসেবে এভাবে পাথ ডট এবং কোটেশন মডিফায়ার একসাথে ব্যবহৃত হয় না।"
                     }
                 ]
             },
             {
                 id: 44,
                 topic: "LINUX FILE MANAGEMENT",
-                dialogue: "Teacher: \"You want to find all `.txt` files owned by the user `kali` that are larger than exactly 1MB in size. Show me the complete `find` command for this.\"",
-                question: "What is the correct find syntax to search by owner, size, and extension?",
+                dialogue: "Teacher: \"আপনি সিস্টেমের এমন সব `.txt` ফাইল খুঁজে বের করতে চান যেগুলোর ওনার (owner) হলো `kali` ইউজার এবং ফাইলের সাইজ ঠিক ১ মেগাবাইটের (1MB) চেয়ে বেশি। সঠিক কমান্ডটি কেমন হবে?\"",
+                question: "ওনার, সাইজ এবং এক্সটেনশন ফিল্টার করে ফাইল সার্চ করার সঠিক find সিনট্যাক্স নির্বাচন করুন।",
                 options: [
                     {
                         text: "find / -user kali -size 1M -type f -name \"*.txt\"",
                         isCorrect: true,
-                        rationale: "The find command allows combining search criteria: -user for owner, -size with 'M' for megabytes, -type f for files, and -name for the extension."
+                        rationale: "find কমান্ডে প্যারামিটারগুলো চেইন করা যায়: -user দিয়ে ওনার, -size দিয়ে মেগাবাইট (M) এবং -name দিয়ে এক্সটেনশন সুনির্দিষ্ট করা যায়।"
                     },
                     {
                         text: "find / -owner kali -size 1MB -name *.txt",
                         isCorrect: false,
-                        rationale: "The correct options are -user (not -owner) and -size 1M (not 1MB). Wildcard patterns should also be quoted."
+                        rationale: "সঠিক ফ্ল্যাগ হলো -user (owner নয়) এবং সাইজের জন্য 1M ব্যবহার করতে হবে, 1MB নয়।"
                     },
                     {
                         text: "find / -user kali -bytes 1000000 -name \"*.txt\"",
                         isCorrect: false,
-                        rationale: "The find command does not use a -bytes option for size filtering; it uses the -size flag."
+                        rationale: "find কমান্ডে সাইজ ফিল্টার করার জন্য -bytes নামের কোনো আলাদা ফ্ল্যাগ নেই, এখানে -size ব্যবহার করতে হবে।"
                     },
                     {
                         text: "locate -user kali -size 1M -name \"*.txt\"",
                         isCorrect: false,
-                        rationale: "The locate command does not support granular live metadata queries like -user or -size."
+                        rationale: "locate ইউটিলিটি মেটাডাটা লেভেলের ওনার বা ফাইল সাইজ ফিল্টারিং কুয়েরি সাপোর্ট করে না।"
                     }
                 ]
             },
@@ -1451,112 +1451,110 @@
             {
                 id: 45,
                 topic: "PIPING AND REDIRECTION",
-                dialogue: "Teacher: \"Let's review the fundamental data streams. Every command running in Linux has three default data streams connected to it. What are they, and what are their file descriptor values?\"",
-                question: "Identify the three standard streams and their corresponding file descriptors.",
+                dialogue: "Teacher: \"আসুন ডাটা স্ট্রিম রিভিশন করি। লিনাক্সে চালিত প্রতিটি কমান্ডের সাথে ডিফল্টভাবে ৩টি ডাটা স্ট্রিম যুক্ত থাকে। এই স্ট্রিমগুলো কী কী এবং এদের ফাইল ডেসক্রিপ্টর (file descriptor) ভ্যালু কত?\"",
+                question: "লিনাক্সের স্ট্যান্ডার্ড ডাটা স্ট্রিম এবং তাদের ফাইল ডেসক্রিপ্টর নম্বরগুলো চিহ্নিত করুন।",
                 options: [
                     {
-                        text: "STDIN (0), STDOUT (1), and STDERR (2).",
+                        text: "STDIN (0), STDOUT (1), এবং STDERR (2)।",
                         isCorrect: true,
-                        rationale: "Standard input (STDIN) is mapped to descriptor 0, standard output (STDOUT) to 1, and standard error (STDERR) to 2."
+                        rationale: "ইনপুটের জন্য স্ট্যান্ডার্ড ইনপুট বা STDIN (0), আউটপুটের জন্য STDOUT (1) এবং এরর মেসেজের জন্য STDERR (2) নির্ধারিত।"
                     },
                     {
-                        text: "INPUT (1), OUTPUT (2), and ERROR (3).",
+                        text: "INPUT (1), OUTPUT (2), এবং ERROR (3)।",
                         isCorrect: false,
-                        rationale: "File descriptors in POSIX systems are zero-indexed, starting with STDIN as 0."
+                        rationale: "ফাইল ডেসক্রিপ্টর সিস্টেম ০ থেকে শুরু হয় (zero-indexed)। তাই STDIN ১ থেকে শুরু হতে পারে না।"
                     },
                     {
-                        text: "STDIN (1), STDOUT (2), and STDERR (3).",
+                        text: "STDIN (1), STDOUT (2), এবং STDERR (3)।",
                         isCorrect: false,
-                        rationale: "This is incorrect. STDIN is mapped to file descriptor 0, not 1."
+                        rationale: "এটি ভুল ম্যাপিং। সঠিক ম্যাপিং অনুযায়ী STDIN হলো ০, STDOUT হলো ১ এবং STDERR হলো ২।"
                     },
                     {
-                        text: "READ (0), WRITE (1), and LOG (2).",
+                        text: "READ (0), WRITE (1), এবং LOG (2)।",
                         isCorrect: false,
-                        rationale: "While these represent stream activities, the standard terms are STDIN, STDOUT, and STDERR."
+                        rationale: "যদিও এগুলো স্ট্রীমের কাজের ধরন বোঝায়, তবে টেকনিক্যাল টার্মগুলো হলো STDIN, STDOUT এবং STDERR।"
                     }
                 ]
             },
             {
                 id: 46,
                 topic: "PIPING AND REDIRECTION",
-                dialogue: "Teacher: \"You run `echo \"hello\" > file.txt`. Then, you run `echo \"world\" > file.txt`. What will be the final contents of `file.txt`?\"",
-                question: "Explain the overwrite behavior of the single redirection operator (>).",
+                dialogue: "Teacher: \"আপনি প্রথমে `echo \"hello\" > file.txt` রান করলেন। এরপর আবার `echo \"world\" > file.txt` রান করলেন। এখন `file.txt` রিড করলে ভেতরে কী লেখা দেখতে পাবেন?\"",
+                question: "সিঙ্গেল রিডাইরেকশন অপারেটর (>)-এর ফাইল ওভাররাইট আচরণ ব্যাখ্যা করুন।",
                 options: [
                     {
-                        text: "Only \"world\", because the > operator overwrites the existing file's contents.",
+                        text: "কেবল \"world\" দেখতে পাবেন, কারণ > অপারেটর ফাইলের আগের সমস্ত লেখা মুছে ফেলে নতুন ডাটা রাইট করে।",
                         isCorrect: true,
-                        rationale: "The single greater-than operator (>) redirects output and truncates (overwrites) the target file if it already exists."
+                        rationale: "সিঙ্গেল মেটাক্যারেক্টার (>) যেকোনো ফাইলে নতুন ডাটা রিডাইরেক্ট করার সময় আগের কনটেন্ট ট্রাঙ্কেট (truncate/overwrite) করে ফেলে।"
                     },
                     {
-                        text: "Both \"hello\" and \"world\", because > automatically appends new lines to the end of files.",
-                        isCorrect: false,
-                        rationale: "The > operator overwrites existing file contents. To append text, you must use the double redirection operator (>>)."
+                        text: "\"hello\" এবং \"world\" উভয় লেখাই থাকবে, কারণ > অটোমেটিক্যালি ফাইলের নিচে নতুন লাইন যোগ করে।"
                     },
                     {
-                        text: "An empty file because running > twice causes a file access conflict.",
+                        text: "ফাইলটি একদম খালি হয়ে যাবে কারণ একই ফাইলে দুইবার রিডাইরেক্ট করলে অ্যাক্সেস এরর ঘটে।",
                         isCorrect: false,
-                        rationale: "The second write succeeds normally, overwriting the previous content without conflict."
+                        rationale: "কোনো এরর ছাড়াই ফাইলটিতে দ্বিতীয় লেখাটি সফলভাবে রাইট হবে এবং আগের লেখাটি হারিয়ে যাবে।"
                     },
                     {
-                        text: "Nothing, because the shell will block the command and raise a 'File exists' error.",
+                        text: "ভেতরে কিছুই থাকবে না কারণ ফাইল অলরেডি এক্সিস্ট করায় শেল কমান্ডটি ব্লক করে দেবে।",
                         isCorrect: false,
-                        rationale: "By default, the shell will overwrite the file without warning unless the 'noclobber' option is explicitly enabled."
+                        rationale: "শেল ডিফল্টভাবে ওভাররাইট ব্লক করে না, যদি না আপনি আলাদাভাবে শেলের 'noclobber' অপশন অন করে রাখেন।"
                     }
                 ]
             },
             {
                 id: 47,
                 topic: "PIPING AND REDIRECTION",
-                dialogue: "Teacher: \"You want to write standard output to a file, but you want to append the new data to the end of the file instead of overwriting it. What operator should you use?\"",
-                question: "Identify the correct append redirection operator.",
+                dialogue: "Teacher: \"আপনি ফাইলের আগের লেখাগুলো না মুছে একদম নিচের লাইনে নতুন ডাটা অ্যাপেন্ড (append) বা যোগ করতে চান। কোন অপারেটর ব্যবহার করবেন?\"",
+                question: "ফাইলে ডাটা অ্যাপেন্ড করার জন্য সঠিক লিনাক্স অপারেটর কোনটি?",
                 options: [
                     {
-                        text: "The double greater-than operator (>>).",
+                        text: "ডাবল গ্রেটার-দ্যান অপারেটর (>>)।",
                         isCorrect: true,
-                        rationale: "The >> operator appends standard output to the end of the specified file, preserving its existing contents."
+                        rationale: ">> অপারেটরটি ফাইলের বর্তমান ডেটা ব্লক অক্ষুণ্ণ রেখে ফাইলের শেষে নতুন আউটপুট লাইন যুক্ত বা অ্যাপেন্ড করে।"
                     },
                     {
-                        text: "The single greater-than operator (>).",
+                        text: "সিঙ্গেল গ্রেটার-দ্যান অপারেটর (>)।",
                         isCorrect: false,
-                        rationale: "The single > operator overwrites the file's contents instead of appending to them."
+                        rationale: "সিঙ্গেল > অপারেটরটি ফাইল ওভাররাইট করে ফেলবে, যা ডাটা সেভ করার বদলে আগের ডাটা ডিলিট করে দেবে।"
                     },
                     {
-                        text: "The pipe operator (|).",
+                        text: "পাইপ অপারেটর (|)।",
                         isCorrect: false,
-                        rationale: "The pipe operator redirects the output of one command to the input of another command, not to a file."
+                        rationale: "পাইপ অপারেটর একটি কমান্ডের আউটপুটকে অন্য কমান্ডের ইনপুট হিসেবে পাঠায়, কোনো ফাইলে ডাটা রাইট করে না।"
                     },
                     {
-                        text: "The less-than operator (<).",
+                        text: "লেস-দ্যান অপারেটর (<)।",
                         isCorrect: false,
-                        rationale: "The less-than operator (<) redirects a file's contents to a command's standard input."
+                        rationale: "লেস-দ্যান অপারেটর ফাইল থেকে ডাটা রিড করে কমান্ডের স্ট্যান্ডার্ড ইনপুটে পাঠায়।"
                     }
                 ]
             },
             {
                 id: 48,
                 topic: "PIPING AND REDIRECTION",
-                dialogue: "Teacher: \"You want to list a non-existent file using `ls -lah missing.txt` and redirect the resulting error message into a file named `errors.txt` so that it doesn't print to your terminal screen. What is the correct syntax?\"",
-                question: "What is the correct operator to redirect standard error (STDERR)?",
+                dialogue: "Teacher: \"আপনি সিস্টেমে নেই এমন একটি ফাইল খুঁজতে `ls -lah missing.txt` রান করলেন এবং যে এরর মেসেজটি আসবে তা স্ক্রিনে না দেখিয়ে সরাসরি `errors.txt` ফাইলে পাঠাতে চান। সঠিক সিনট্যাক্স কী হবে?\"",
+                question: "স্ট্যান্ডার্ড এরর (STDERR) রিডাইরেক্ট করার সঠিক অপারেটর কোনটি?",
                 options: [
                     {
                         text: "ls -lah missing.txt 2> errors.txt",
                         isCorrect: true,
-                        rationale: "Since the file descriptor for STDERR is 2, the 2> operator redirects standard error output to the specified file."
+                        rationale: "STDERR-এর ফাইল ডেসক্রিপ্টর হলো ২। তাই 2> অপারেটরটি কেবল এরর মেসেজগুলোকে ফিল্টার করে নির্দিষ্ট ফাইলে রিডাইরেক্ট করে।"
                     },
                     {
                         text: "ls -lah missing.txt > errors.txt",
                         isCorrect: false,
-                        rationale: "The single > operator only redirects standard output (descriptor 1), so error messages would still print to the terminal."
+                        rationale: "সিঙ্গেল > কেবল STDOUT (ডেসক্রিপ্টর ১) রিডাইরেক্ট করে, তাই এরর মেসেজটি রিডাইরেক্ট না হয়ে সরাসরি স্ক্রিনে ভেসে উঠবে।"
                     },
                     {
                         text: "ls -lah missing.txt error> errors.txt",
                         isCorrect: false,
-                        rationale: "The term 'error>' is not valid shell syntax. You must specify the file descriptor number 2."
+                        rationale: "'error>' লিনাক্স শেলের কোনো বৈধ রিডাইরেকশন অপারেটর সিনট্যাক্স নয়।"
                     },
                     {
                         text: "ls -lah missing.txt 1> errors.txt",
                         isCorrect: false,
-                        rationale: "The 1> operator is equivalent to >, which redirects standard output (STDOUT) rather than standard error (STDERR)."
+                        rationale: "1> মূলত স্ট্যান্ডার্ড আউটপুট (STDOUT) নির্দেশ করে, এটি এরর মেসেজ রিডাইরেক্ট করতে পারবে না।"
                     }
                 ]
             },
@@ -1565,56 +1563,56 @@
             {
                 id: 49,
                 topic: "SEARCH AND TEXT MANIPULATION",
-                dialogue: "Teacher: \"You need to list all files in `/usr/bin` and filter the output to show only lines containing the string 'zip'. What pipeline command should you run?\"",
-                question: "Identify the correct command pipeline using list and search utilities.",
+                dialogue: "Teacher: \"আপনি `/usr/bin` ডিরেক্টরির ফাইলগুলো লিস্ট করতে চান এবং পাইপলাইন ব্যবহার করে কেবল সেই লাইনগুলো ফিল্টার করতে চান যেগুলোতে 'zip' লেখাটি আছে। সঠিক কম্বিনেশন কমান্ড লিখুন।\"",
+                question: "লিস্টিং এবং সার্চিংয়ের পাইপলাইন কম্বিনেশনের সঠিক সিনট্যাক্স কোনটি?",
                 options: [
                     {
                         text: "ls -la /usr/bin | grep zip",
                         isCorrect: true,
-                        rationale: "This pipeline redirects the standard output of ls -la to the standard input of grep, which filters and displays lines matching 'zip'."
+                        rationale: "পাইপ (|) অপারেটরটি ls-এর আউটপুট সরাসরি grep কমান্ডের ইনপুট হিসেবে পাঠিয়ে দেয়, যা 'zip' প্যাটার্নটি ফিল্টার করে স্ক্রিনে দেখায়।"
                     },
                     {
                         text: "grep zip > ls -la /usr/bin",
                         isCorrect: false,
-                        rationale: "This syntax is invalid. The redirection operator > requires a file target on the right side, not a command."
+                        rationale: "এটি একটি ভুল সিনট্যাক্স। গ্রেটার-দ্যান অপারেটরের ডান পাশে সবসময় ফাইল থাকতে হবে, কোনো কমান্ড থাকতে পারবে না।"
                     },
                     {
                         text: "ls -la /usr/bin < grep zip",
                         isCorrect: false,
-                        rationale: "This is incorrect. The < operator redirects file contents to input, which is not how you build a command pipeline."
+                        rationale: "লেস-দ্যান অপারেটর ইনপুট রিডাইরেকশন ফাইল থেকে করে, কমান্ড পাইপলাইন চেইনের জন্য পাইপ (|) ক্যারেক্টার ব্যবহার করতে হবে।"
                     },
                     {
                         text: "find /usr/bin -zip",
                         isCorrect: false,
-                        rationale: "The find command does not have a -zip option for filtering results."
+                        rationale: "find কমান্ডের সাথে সরাসরি এভাবে '-zip' ফ্ল্যাগ ব্যবহার করে ফাইল সার্চ করা যায় না।"
                     }
                 ]
             },
             {
                 id: 50,
                 topic: "SEARCH AND TEXT MANIPULATION",
-                dialogue: "Teacher: \"You are parsing the `/etc/passwd` file and want to extract only the first field (usernames) from each line. The fields are delimited by colons (`:`). What command should you run?\"",
-                question: "Select the correct `cut` command syntax to extract fields using a delimiter.",
+                dialogue: "Teacher: \"আপনি `/etc/passwd` ফাইল থেকে কেবল প্রথম ফিল্ডটি (ইউজারনেম) আলাদা করে দেখতে চান। ফাইলটির ফিল্ডগুলো কোলন (`:`) দিয়ে বিভক্ত করা আছে। কোন টেক্সট ফিল্টারিং কমান্ড ব্যবহার করবেন?\"",
+                question: "নির্দিষ্ট ডিলিমিটার ব্যবহার করে লাইনের নির্দিষ্ট অংশ কেটে নেওয়ার সঠিক cutコマンド কোনটি?",
                 options: [
                     {
                         text: "cut -d \":\" -f 1 /etc/passwd",
                         isCorrect: true,
-                        rationale: "The cut command uses the -d option to specify the delimiter (:) and the -f option to select the field number (1)."
+                        rationale: "cut কমান্ডের -d অপশন দিয়ে ডিলিমিটার (:) এবং -f অপশন দিয়ে প্রথম ফিল্ড (1) কেটে নেওয়া নির্দেশ করে।"
                     },
                     {
                         text: "cut -f \":\" -d 1 /etc/passwd",
                         isCorrect: false,
-                        rationale: "The flags are reversed. The -d flag specifies the delimiter, and the -f flag specifies the field number."
+                        rationale: "অপশন ফ্ল্যাগগুলো উল্টে গেছে। -d দিয়ে ডিলিমিটার এবং -f দিয়ে ফিল্ড নম্বর ডিফাইন করতে হবে।"
                     },
                     {
                         text: "grep \":\" -f 1 /etc/passwd",
                         isCorrect: false,
-                        rationale: "The grep command is used to search for matching patterns, not to split and extract specific fields from lines of text."
+                        rationale: "grep কমান্ড টেক্সট খোঁজার জন্য ব্যবহৃত হয়, এটি কোলন ডিলিমিটার দিয়ে ফিল্ড কাটার কাজ করতে পারে না।"
                     },
                     {
                         text: "split -f 1 -d \":\" /etc/passwd",
                         isCorrect: false,
-                        rationale: "The split command is used to split a large file into smaller files, not to extract fields from lines of text."
+                        rationale: "split কমান্ড মূলত ফাইলকে সাইজ বা লাইনের ভিত্তিতে ছোট ছোট ফাইলে বিভক্ত করতে ব্যবহৃত হয়, ফিল্ড কাটার জন্য নয়।"
                     }
                 ]
             }
@@ -1700,7 +1698,7 @@
         }
 
         function saveCurrentStateBeforeJump() {
-            // Can be used if text state input is saved. Not needed for multiple choice
+            // Unused in standard MCQ
         }
 
         // Load Question Data
@@ -1758,10 +1756,10 @@
             // Disable/Enable Nav Buttons
             prevBtn.disabled = index === 0;
             if (index === quizData.length - 1) {
-                nextBtn.textContent = "Finish Quiz";
+                nextBtn.textContent = "কুইজ শেষ করুন (Finish)";
                 nextBtn.className = "bg-purple-600 hover:bg-purple-500 text-white px-5 py-2 rounded-md font-semibold text-sm transition";
             } else {
-                nextBtn.textContent = "Next →";
+                nextBtn.textContent = "পরবর্তী (Next) →";
                 nextBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2 rounded-md font-semibold text-sm transition";
             }
         }
@@ -1781,7 +1779,6 @@
                     return 'border-rose-500/50 bg-rose-500/10 text-rose-300 ring-1 ring-rose-500/20';
                 }
             } else if (isOptCorrect) {
-                // Show the correct answer if user got it wrong
                 return 'border-emerald-500/30 bg-emerald-500/5 text-emerald-400/80';
             }
             return 'border-slate-800 bg-slate-950/20 text-slate-500 opacity-60';
@@ -1811,15 +1808,14 @@
             }`;
 
             feedbackIconEl.textContent = opt.isCorrect ? '✅' : '❌';
-            feedbackTitleEl.textContent = opt.isCorrect ? 'Correct Practice Execution!' : 'Command Error / Misconception Detected';
+            feedbackTitleEl.textContent = opt.isCorrect ? 'সঠিক প্র্যাক্টিক্যাল এক্সিকিউশন!' : 'কমান্ড এরর / টেকনিক্যাল ভুল সিদ্ধান্ত';
             
-            // Build explanatory lists for why correct / why others incorrect
             let explanationHTML = `
-                <div class="mb-4 text-slate-200">
-                    <strong class="text-white">Your Selection:</strong> ${opt.isCorrect ? 'Correct! ' : 'Incorrect. '} ${opt.rationale}
+                <div class="mb-4 text-slate-200 text-sm">
+                    <strong class="text-white">আপনার নির্বাচন:</strong> ${opt.isCorrect ? 'সঠিক! ' : 'ভুল। '} ${opt.rationale}
                 </div>
                 <div class="pt-3 border-t border-slate-800 space-y-3.5">
-                    <h6 class="text-xs uppercase tracking-wider text-slate-400 font-bold">Comprehensive Review of All Answers:</h6>
+                    <h6 class="text-xs uppercase tracking-wider text-slate-400 font-bold">সকল অপশনের বিস্তারিত রিভিউ (Review of Options):</h6>
             `;
 
             question.options.forEach((item, index) => {
@@ -1848,7 +1844,7 @@
             const progressPercent = Math.round((answeredCount / quizData.length) * 100);
             
             answeredCountEl.textContent = answeredCount;
-            progressPercentEl.textContent = `${progressPercent}% Done`;
+            progressPercentEl.textContent = `${progressPercent}% সম্পন্ন`;
             progressBarEl.style.width = `${progressPercent}%`;
 
             scoreDisplayEl.textContent = `${score}/${answeredCount || 0}`;
@@ -1887,11 +1883,11 @@
             // Setup custom feedback comments based on results
             let comments = '';
             if (accuracy >= 90) {
-                comments = "Excellent work! You have shown superb structural command of the Linux Basics material. You are fully capable of moving onto advanced file management, shell scripting, and penetration testing assessments. You didn't fall for the trick scenario questions!";
+                comments = "অসাধারণ পারফরম্যান্স! আপনি লিনাক্সের বেসিক কমান্ড এবং সিস্টেম স্ট্রাকচারের ওপর দুর্দান্ত দক্ষতা দেখিয়েছেন। আপনি সহজেই পরবর্তী অ্যাডভান্সড মডিউলগুলো শুরু করতে পারেন। কোনো ট্রিক সিনারিওতেই আপনার ভুল হয়নি!";
             } else if (accuracy >= 70) {
-                comments = "Very solid grasp of Linux. You understand standard commands, file location mechanisms, and basic piping redirection structures. Re-read the manual pages section and variables local scopes to iron out minor misconceptions.";
+                comments = "খুবই ভালো স্কোর! আপনি সাধারণ কমান্ড, ফাইল ফাইন্ডিং মেকানিজম এবং রিডাইরেকশন পাইপলাইন চমৎকার বুঝতে পেরেছেন। ছোটখাটো কনফিউশনগুলো কাটাতে ভ্যারিয়েবল লোকাল স্কোপ এবং ম্যানুয়াল পেজ চ্যাপ্টারটি আরেকবার একটু দেখে নিন।";
             } else {
-                comments = "You have completed the assessment, but you may need to study the core foundational mechanisms again. Pay close attention to standard streams (STDIN/OUT/ERR), soft vs hard links, and filesystem structural boundaries.";
+                comments = "আপনি কুইজটি শেষ করেছেন, তবে থিওরি ও প্র্যাক্টিক্যাল ফান্ডামেন্টালগুলো আরেকবার রিভিশন দেওয়া প্রয়োজন। বিশেষ করে Standard Streams (STDIN/OUT/ERR), soft vs hard links এবং ফাইল সিস্টেম হায়ারার্কিতে একটু বেশি মনোযোগ দিন।";
             }
             recapCommentaryEl.textContent = comments;
 
@@ -1907,7 +1903,7 @@
                 }
             });
 
-            let topicHTML = `<h5 class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">Detailed Diagnostics:</h5>`;
+            let topicHTML = `<h5 class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">চ্যাপ্টার-ভিত্তিক বিশ্লেষণ:</h5>`;
             for (const topic in unitResults) {
                 const total = unitResults[topic].total;
                 const correct = unitResults[topic].correct;
@@ -1926,7 +1922,7 @@
 
         // Reset App logic
         resetBtn.addEventListener('click', () => {
-            if (confirm("Are you sure you want to reset your quiz progress? This will clear all answered questions.")) {
+            if (confirm("আপনি কি নিশ্চিত যে আপনার কুইজ প্রোগ্রেস রিসেট করতে চান? এটি আপনার সব উত্তর মুছে ফেলবে।")) {
                 initApp();
             }
         });
