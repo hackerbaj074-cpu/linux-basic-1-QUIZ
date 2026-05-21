@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Basics I - Practical Scenario Interactive Quiz</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-cyan-500 text-slate-900 p-2 rounded-lg font-bold text-xl tracking-tight">L</div>
+                <div>
+                    <h1 class="font-extrabold text-xl tracking-tight text-white">Linux Basics I</h1>
+                    <p class="text-xs text-slate-400">Interactive Master Practical Quiz (50 Scenarios)</p>
+                </div>
+            </div>
+            <!-- Statistics Banner -->
+            <div class="flex items-center gap-4 text-sm">
+                <div class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md">
+                    <span class="text-slate-400">Score:</span> 
+                    <span id="score-display" class="font-bold text-cyan-400">0/0</span>
+                </div>
+                <div class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md">
+                    <span class="text-slate-400">Accuracy:</span> 
+                    <span id="accuracy-display" class="font-bold text-purple-400">0%</span>
+                </div>
+                <button id="reset-btn" class="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 border border-rose-500/20 rounded-md transition duration-150 text-xs font-semibold uppercase tracking-wider">
+                    Reset
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8">
+        
+        <!-- Left Panel: Navigation and Quick Stats -->
+        <section class="lg:w-1/4 flex flex-col gap-6">
+            <div class="bg-slate-800/50 border border-slate-800 rounded-xl p-5">
+                <h2 class="text-slate-200 font-bold mb-3 flex items-center gap-2 text-sm uppercase tracking-wider text-slate-400">
+                    Progress Tracker
+                </h2>
+                <!-- Progress bar -->
+                <div class="w-full bg-slate-700 rounded-full h-2.5 mb-4 overflow-hidden">
+                    <div id="progress-bar" class="bg-cyan-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between text-xs text-slate-400 font-semibold">
+                    <span>Answered: <strong id="answered-count" class="text-white">0</strong>/50</span>
+                    <span id="completion-percent">0% Done</span>
+                </div>
+            </div>
+
+            <!-- Quiz Nav Map -->
+            <div class="bg-slate-800/50 border border-slate-800 rounded-xl p-5 flex-grow">
+                <h3 class="text-slate-400 font-bold text-xs uppercase tracking-wider mb-3">Question Map</h3>
+                <div class="grid grid-cols-5 gap-2 max-h-[300px] overflow-y-auto pr-1" id="question-map">
+                    <!-- Numbers populated by JavaScript -->
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-400">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> Correct</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></span> Incorrect</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded border border-slate-600 inline-block"></span> Unanswered</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Interactive Simulator & Question Area -->
+        <section class="lg:w-3/4 flex flex-col gap-6">
+            
+            <!-- Terminal Wrapper -->
+            <div class="bg-slate-950 border border-slate-800 rounded-xl shadow-2xl overflow-hidden flex flex-col">
+                <!-- Terminal Window Bar -->
+                <div class="bg-slate-900 border-b border-slate-800 px-4 py-3 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                        <span class="text-xs text-slate-400 ml-2 font-mono">student@linux-academy:~</span>
+                    </div>
+                    <span class="text-xs font-mono text-slate-500" id="topic-tag">UNIT: INTRODUCTION TO LINUX</span>
+                </div>
+
+                <!-- Classroom Dialog Panel -->
+                <div class="p-6 border-b border-slate-800 bg-slate-900/20">
+                    <div class="flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center text-white shrink-0 font-extrabold text-base border border-purple-500">
+                            👨‍🏫
+                        </div>
+                        <div>
+                            <span class="text-xs text-purple-400 font-bold tracking-wider uppercase block">Instructor Prompt</span>
+                            <div id="classroom-dialogue" class="text-slate-200 mt-1 leading-relaxed text-sm sm:text-base font-medium">
+                                Loading scenario...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Practical Question Description -->
+                <div class="p-6 flex-grow flex flex-col">
+                    <div class="flex gap-3 items-center mb-4">
+                        <span class="bg-cyan-500/10 text-cyan-400 px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider" id="q-number-badge">
+                            Question 01
+                        </span>
+                        <h4 class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Practical Task Details</h4>
+                    </div>
+
+                    <p id="question-text" class="text-slate-100 font-bold text-base sm:text-lg mb-6 leading-relaxed">
+                        Loading question details...
+                    </p>
+
+                    <!-- Answer Container -->
+                    <div class="space-y-3.5 mb-6" id="options-container">
+                        <!-- Options populated dynamically -->
+                    </div>
+
+                    <!-- Feedback Pane -->
+                    <div id="feedback-pane" class="hidden rounded-lg p-5 border transition-all duration-300">
+                        <div class="flex gap-3 mb-3 items-center">
+                            <span id="feedback-icon" class="text-xl"></span>
+                            <h5 id="feedback-title" class="font-bold text-base"></h5>
+                        </div>
+                        <div id="feedback-explanation" class="text-sm leading-relaxed space-y-3">
+                            <!-- Populated with explanations -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Navigation inside Terminal Card -->
+                <div class="bg-slate-900/60 border-t border-slate-800 px-6 py-4 flex justify-between items-center">
+                    <button id="prev-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-md font-semibold text-sm transition disabled:opacity-40 disabled:hover:bg-slate-800">
+                        &larr; Prev
+                    </button>
+                    <span class="text-xs text-slate-500 font-mono" id="footer-count">Question 1 of 50</span>
+                    <button id="next-btn" class="bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2 rounded-md font-semibold text-sm transition">
+                        Next &rarr;
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Detailed Explanation Modal for Completed States / Recap -->
+    <div id="recap-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl max-w-2xl w-full p-6 shadow-2xl flex flex-col max-h-[85vh]">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <h3 class="text-xl font-extrabold text-white">Quiz Performance Summary</h3>
+                    <p class="text-xs text-slate-400 mt-1">Check out your overall performance scorecard!</p>
+                </div>
+                <button id="close-modal" class="text-slate-400 hover:text-white transition text-xl font-bold">&times;</button>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-4 my-6 text-center">
+                <div class="bg-slate-800/40 p-4 rounded-lg border border-slate-800">
+                    <div class="text-3xl font-extrabold text-cyan-400" id="modal-correct">0</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest mt-1">Correct Answers</div>
+                </div>
+                <div class="bg-slate-800/40 p-4 rounded-lg border border-slate-800">
+                    <div class="text-3xl font-extrabold text-rose-400" id="modal-incorrect">0</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest mt-1">Incorrect Answers</div>
+                </div>
+                <div class="bg-slate-800/40 p-4 rounded-lg border border-slate-800">
+                    <div class="text-3xl font-extrabold text-purple-400" id="modal-accuracy">0%</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest mt-1">Accuracy</div>
+                </div>
+            </div>
+
+            <div class="overflow-y-auto pr-1 text-sm text-slate-300 space-y-4 flex-grow mb-6">
+                <h4 class="font-bold text-white border-b border-slate-800 pb-2">Final Evaluation:</h4>
+                <p id="recap-commentary"></p>
+                <div id="topic-feedback" class="space-y-2"></div>
+            </div>
+
+            <div class="flex justify-end gap-3">
+                <button id="modal-reset" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-md font-semibold text-sm transition">Restart Quiz</button>
+                <button id="modal-close-btn" class="bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2 rounded-md font-semibold text-sm transition">Review Answers</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer of Page -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-6 text-center text-xs text-slate-500">
+        <p>Interactive Linux Basics I Sandbox Quiz. Designed for Pen-Testers, Administrators, and Security Analysts.</p>
+    </footer>
+
+    <!-- Quiz JS Logic -->
+    <script>
+        const quizData = [
+            // UNIT 1: INTRODUCTION TO LINUX (1 - 6)
+            {
+                id: 1,
+                topic: "INTRODUCTION TO LINUX",
+                dialogue: "Teacher: \"Let's start with basic kernel architecture. In our lesson, we highlighted two design types: microkernels and monolithic kernels. If we examine the Linux kernel specifically, which architecture does it deploy and how does it execute service calls?\"",
+                question: "Select the correct architectural explanation of the Linux kernel as discussed in your reading materials.",
+                options: [
+                    {
+                        text: "It uses a monolithic design where all services (memory, processes, device interaction) run as a single process in one shared kernel address space.",
+                        isCorrect: true,
+                        rationale: "The Linux kernel is a monolithic architecture running in a single address space, enabling services to invoke internal functions directly and run as a unified static binary file."
+                    },
+                    {
+                        text: "It employs a microkernel architecture where services are split into isolated servers, running separately in kernel-space and user-space.",
+                        isCorrect: false,
+                        rationale: "The microkernel layout is utilized by systems like Minix or Hurd, whereas Linus Torvalds specifically designed Linux with a monolithic architecture to deviate from Minix's structure."
+                    },
+                    {
+                        text: "It relies on GNU Hurd's design pattern where servers operate by exchanging messages through Inter-Process Communication (IPC).",
+                        isCorrect: false,
+                        rationale: "GNU Hurd utilizes a microkernel design; although the GNU project chose Linux, the Linux kernel itself does not deploy Hurd's microkernel message-passing IPC architecture."
+                    },
+                    {
+                        text: "It operates purely as a virtual machine kernel containing no built-in drivers or task scheduling systems.",
+                        isCorrect: false,
+                        rationale: "The Linux kernel manages peripheral devices, processor communication, scheduling, and interrupt requests. It is not a virtual machine skeleton."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                topic: "INTRODUCTION TO LINUX",
+                dialogue: "Teacher: \"Suppose a software developer approaches you and says, 'I run raw Linux as my desktop operating system.' In the context of our syllabus, why is this statement technically inaccurate?\"",
+                question: "Explain the functional difference between the 'Linux kernel' and a 'Linux distribution.'",
+                options: [
+                    {
+                        text: "Linux is merely a kernel that manages communication with hardware. A distribution is the complete, integrated operating system combining this kernel with system utilities, packages, and tools.",
+                        isCorrect: true,
+                        rationale: "The reading materials clarify that Linux is just a kernel (like an engine), while a distribution is the integrated car containing system packages, diagnostic utilities, and functional programs."
+                    },
+                    {
+                        text: "The kernel handles user command parsing exclusively, while a distribution contains the hardware drivers and memory modules.",
+                        isCorrect: false,
+                        rationale: "It is exactly the reverse. The kernel manages processor scheduling, RAM allocation, and device drivers, while the distribution supplies software applications and interpreters."
+                    },
+                    {
+                        text: "The term distribution refers only to non-commercial versions, whereas Linux refers to enterprise-grade server software.",
+                        isCorrect: false,
+                        rationale: "Distributions can be commercial (Red Hat/SUSE) or non-commercial (Debian/Kali). They exist in both capacities depending on design targets."
+                    },
+                    {
+                        text: "A distribution is a customized hypervisor layer, while Linux is the underlying physical hardware layer.",
+                        isCorrect: false,
+                        rationale: "Neither are hardware layers; both are operating system software components."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                topic: "INTRODUCTION TO LINUX",
+                dialogue: "Teacher: \"I want you to spin up a penetration testing assessment. OffSec publishes a specialized, highly acclaimed distribution for security assessments. What distribution is this, what base distribution is it derived from, and what makes it distinct?\"",
+                question: "Identify the distribution details for Kali Linux according to the course documentation.",
+                options: [
+                    {
+                        text: "It is a Debian-based distribution maintained by OffSec, customized with integrated, regularly updated software suites tailored for security assessments, forensic audits, and reverse engineering.",
+                        isCorrect: true,
+                        rationale: "Kali Linux is a Debian-based OS built by OffSec since early 2013, packed with specific penetration testing utility frameworks."
+                    },
+                    {
+                        text: "It is an Ubuntu-based system designed strictly for running basic corporate office suites.",
+                        isCorrect: false,
+                        rationale: "While Ubuntu is popular, Kali is Debian-based and optimized strictly for information security tasks, not general office tasks."
+                    },
+                    {
+                        text: "It is a non-commercial Gentoo distribution optimized for embedded firmware compiling.",
+                        isCorrect: false,
+                        rationale: "Kali Linux is derived from Debian rather than Gentoo, and focusing on firmware compiling is not its main security objective."
+                    },
+                    {
+                        text: "It is a proprietary distribution derived from Android to check wireless security only.",
+                        isCorrect: false,
+                        rationale: "Kali is open-source, derived from Debian, and designed for full-spectrum infosec disciplines, not just wireless auditing."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                topic: "INTRODUCTION TO LINUX",
+                dialogue: "Teacher: \"Let's review GNU history. When the GNU project was looking for a functional kernel to package alongside their compilers, editors, and shell utilities in the early 1990s, what was their original kernel design plan, and what choice did they make?\"",
+                question: "Select the historical outcome that resulted in the 'GNU/Linux' terminology.",
+                options: [
+                    {
+                        text: "They planned to use a microkernel named Hurd, but because Linux reached a stable, production-ready state much faster, they integrated the GNU software suites with Torvalds' kernel.",
+                        isCorrect: true,
+                        rationale: "GNU was designing Hurd on a microkernel base, but integrated Linux as the functional kernel when it became stable earlier than expected."
+                    },
+                    {
+                        text: "They decided to immediately write their own monolithic engine to mimic Windows NT.",
+                        isCorrect: false,
+                        rationale: "GNU did not design monolithic engines mimicking NT; they planned Hurd on a microkernel model, then adopted the monolithic Linux kernel instead."
+                    },
+                    {
+                        text: "They imported Minix directly without licensing terms, which led to a legal challenge.",
+                        isCorrect: false,
+                        rationale: "Linus Torvalds experimented with Minix, but wrote his own original code. GNU did not import Minix into their core system."
+                    },
+                    {
+                        text: "They integrated standard BSD kernels with the Linux API, removing Torvalds' system entirely.",
+                        isCorrect: false,
+                        rationale: "BSD is a separate family. GNU/Linux relies squarely on the integrated Linux kernel and GNU system utilities."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                topic: "INTRODUCTION TO LINUX",
+                dialogue: "Teacher: \"You are evaluating security dependencies. Why do penetration testing tools and professional security suites heavily target Linux platforms instead of other consumer desktop operating systems?\"",
+                question: "Identify the primary reason for Linux's dominance in penetration testing tool support.",
+                options: [
+                    {
+                        text: "Because Linux is open-source, highly customizable, stable, and permits deep networking/kernel control, saving analysts from porting issues and complex operating system dependencies.",
+                        isCorrect: true,
+                        rationale: "Pen-testers require precise direct control of operating system internals, raw sockets, and configurations. Linux's stability and open source nature accommodate this perfectly."
+                    },
+                    {
+                        text: "Because Windows systems are incapable of compiling open-source programs or running command line interfaces.",
+                        isCorrect: false,
+                        rationale: "Windows can run command-line shells and compile programs, but lacks native accessibility and integration for many custom low-level security tools."
+                    },
+                    {
+                        text: "Because Linux represents over 95% of the consumer household desktop market share.",
+                        isCorrect: false,
+                        rationale: "The reading material specifically states that Linux has a relatively small desktop market share compared to servers and other systems."
+                    },
+                    {
+                        text: "Because Linux prevents anyone from seeing its source code, making tools fully secret.",
+                        isCorrect: false,
+                        rationale: "This is incorrect. Linux is famous for being open-source, which explicitly allows developers to audit and alter kernel mechanisms."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                topic: "INTRODUCTION TO LINUX",
+                dialogue: "Teacher: \"If a critical server daemon fails on a microkernel operating system versus a monolithic operating system, what is the impact? Use the technical descriptions from our lesson to answer.\"",
+                question: "Compare the fault-tolerance models of microkernels and monolithic kernels.",
+                options: [
+                    {
+                        text: "In a microkernel, failing services running as independent user-space/kernel-space processes won't necessarily crash the whole system. In a monolithic system, since everything shares a single address space, a failure is more likely to crash the kernel.",
+                        isCorrect: true,
+                        rationale: "Because monolithic kernels run all services in a single static memory space, a failure in a driver or core system module can immediately crash the entire kernel."
+                    },
+                    {
+                        text: "Monolithic kernels never experience service crashes because they contain no dynamic code.",
+                        isCorrect: false,
+                        rationale: "Monolithic kernels execute millions of lines of dynamic operational code and are prone to bugs or system-wide crashes if severe faults occur."
+                    },
+                    {
+                        text: "Microkernels require full computer reboots for any minor software crash since IPC operations cannot recover.",
+                        isCorrect: false,
+                        rationale: "The opposite is true. Microkernel servers can crash and be restarted by the process manager independently without interrupting the system core."
+                    },
+                    {
+                        text: "Monolithic systems run entirely in isolated user-space sandbox threads to shield files.",
+                        isCorrect: false,
+                        rationale: "Monolithic systems run central system functions and drivers natively in the highly-privileged kernel address space, not user sandboxes."
+                    }
+                ]
+            },
+
+            // UNIT 2: COMMAND LINE BASICS (7 - 13)
+            {
+                id: 7,
+                topic: "COMMAND LINE BASICS",
+                dialogue: "Teacher: \"You are in the terminal. I want to check which directories and files are immediately inside the current path. I also want to verify my exact current directory location. What are the two commands I need to run?\"",
+                question: "Identify the fundamental commands used to list current items and output current working directory paths.",
+                options: [
+                    {
+                        text: "ls to list the contents; pwd to print the working directory path.",
+                        isCorrect: true,
+                        rationale: "The ls command prints out the directory's contents, and the pwd (print working directory) command prints the current absolute path of the directory."
+                    },
+                    {
+                        text: "list to display contents; cd to show the working directory.",
+                        isCorrect: false,
+                        rationale: "The word list is not a standard built-in command, and running cd without flags actually navigates paths rather than safely outputting the current location."
+                    },
+                    {
+                        text: "show to list contents; print to display paths.",
+                        isCorrect: false,
+                        rationale: "The commands show and print are not the standard POSIX tools used in the Linux shell terminal environment for these operations."
+                    },
+                    {
+                        text: "dir to output contents; locate to display the system directory.",
+                        isCorrect: false,
+                        rationale: "While dir works in some shells, ls is the canonical POSIX utility, and locate is used to find files in a database, not report the current directory."
+                    }
+                ]
+            },
+            {
+                id: 8,
+                topic: "COMMAND LINE BASICS",
+                dialogue: "Teacher: \"Let's check your path navigation. You are in `/home/kali/Documents` and want to enter a sub-folder inside `Documents` named `drafts`. You run `cd drafts`. From that directory, you want to return to `/home/kali` in a single command. What command do you execute?\"",
+                question: "Select the correct command to navigate up exactly two directories from your relative path.",
+                options: [
+                    {
+                        text: "cd ../..",
+                        isCorrect: true,
+                        rationale: "The symbol .. represents the parent directory. Combining them as ../.. instructs the shell to jump up two directories relative to your current path."
+                    },
+                    {
+                        text: "cd /..",
+                        isCorrect: false,
+                        rationale: "This navigates toward the absolute root path's parent, which evaluates back to the system root (/), not your target user folder."
+                    },
+                    {
+                        text: "cd ...",
+                        isCorrect: false,
+                        rationale: "The shell does not recognize ... as a valid directory mapping. You must divide directory traversal steps using forward slashes."
+                    },
+                    {
+                        text: "cd -",
+                        isCorrect: false,
+                        rationale: "This command navigates back to the previous working directory, which would take you back into Documents/drafts, not to /home/kali."
+                    }
+                ]
+            },
+            {
+                id: 9,
+                topic: "COMMAND LINE BASICS",
+                dialogue: "Teacher: \"You need to quickly return to your current user's home folder without typing out the absolute path `/home/kali`. Show me how to leverage the shell shorthand character for home directories using the `cd` command.\"",
+                question: "What character acts as the shorthand indicator for the user's home directory in modern shells?",
+                options: [
+                    {
+                        text: "The tilde symbol (~), run as: cd ~",
+                        isCorrect: true,
+                        rationale: "The tilde (~) symbol is universally resolved by modern command interpreters to represent the path stored in the HOME environment variable."
+                    },
+                    {
+                        text: "The percent symbol (%), run as: cd %",
+                        isCorrect: false,
+                        rationale: "The percent symbol is not a directory shortcut; it is commonly used in administrative contexts or job controls."
+                    },
+                    {
+                        text: "The forward slash (/), run as: cd /",
+                        isCorrect: false,
+                        rationale: "A single forward slash represents the absolute system root directory, not the individual user's home folder."
+                    },
+                    {
+                        text: "The caret symbol (^), run as: cd ^",
+                        isCorrect: false,
+                        rationale: "The caret symbol represents regular expression line-starts or command history modifiers, not system directories."
+                    }
+                ]
+            },
+            {
+                id: 10,
+                topic: "COMMAND LINE BASICS",
+                dialogue: "Teacher: \"I want you to show me a directory's hidden files (those starting with a dot `.`). In addition, I want to see details like permissions, ownership, and file size. What options should we pass to the `ls` command?\"",
+                question: "Which option string provides long-listing details for all files, including hidden ones?",
+                options: [
+                    {
+                        text: "ls -la",
+                        isCorrect: true,
+                        rationale: "The -l flag enables the long-listing format (size, permissions, owner), and the -a flag ensures that hidden dot files (including . and ..) are not ignored."
+                    },
+                    {
+                        text: "ls -1",
+                        isCorrect: false,
+                        rationale: "The -1 flag lists files in a single column format, which is useful for script parsing, but it does not reveal hidden files or long-listing details."
+                    },
+                    {
+                        text: "ls -h",
+                        isCorrect: false,
+                        rationale: "The -h flag makes sizes human-readable (K, M, G), but it must be paired with -l to be meaningful and does not show hidden files."
+                    },
+                    {
+                        text: "ls -d",
+                        isCorrect: false,
+                        rationale: "The -d flag forces ls to print directory names themselves rather than listing their contents, which is not what we want."
+                    }
+                ]
+            },
+            {
+                id: 11,
+                topic: "COMMAND LINE BASICS",
+                dialogue: "Teacher: \"We have several shells available in Linux, such as `sh`, `bash`, `ksh`, and `zsh`. If I tell you that Zsh is an extended Bourne shell, and that Bash is the default login shell for many Linux systems, what key functionality differences exist between them?\"",
+                question: "Select the statement that correctly distinguishes characteristics of various Linux shells.",
+                options: [
+                    {
+                        text: "Zsh builds upon Bash capabilities with advanced interactive features, and ksh generally handles loop structures more efficiently than Bash.",
+                        isCorrect: true,
+                        rationale: "According to the course text, Zsh is an extended Bourne shell with additional improvements, while ksh handles loop syntax better than Bash."
+                    },
+                    {
+                        text: "Bourne shell (sh) has more robust scripting and loop features than Zsh and Bash combined.",
+                        isCorrect: false,
+                        rationale: "The Bourne shell (sh) is the basic foundation; Zsh, ksh, and Bash were specifically developed to offer enhanced features and better scripting capabilities than sh."
+                    },
+                    {
+                        text: "Bash only runs compiled binary files, while Zsh can only interpret text files.",
+                        isCorrect: false,
+                        rationale: "All these shells run executable programs, compile scripts, parse variables, and perform operations in identical system contexts."
+                    },
+                    {
+                        text: "Korn shell (ksh) is exclusively used on Windows systems to emulate Unix.",
+                        isCorrect: false,
+                        rationale: "Korn shell is a native UNIX/Linux shell environment and is not a Windows-specific emulation framework."
+                    }
+                ]
+            },
+            {
+                id: 12,
+                topic: "COMMAND LINE BASICS",
+                dialogue: "Teacher: \"You are sitting at a Linux terminal. Explain the physical difference between an absolute path and a relative path when you try to examine a file like `/etc/passwd`.\"",
+                question: "Which of the following describes the difference in referencing files using absolute versus relative paths?",
+                options: [
+                    {
+                        text: "An absolute path begins at the system root directory (/) and remains identical regardless of your current directory. A relative path is based on your current working directory and changes as you change folders.",
+                        isCorrect: true,
+                        rationale: "Absolute paths explicitly trace the file starting from the root (/etc/passwd). Relative paths require knowing the current working directory to trace successfully (e.g., ../../etc/passwd)."
+                    },
+                    {
+                        text: "Absolute paths require using the tilde (~) symbol, while relative paths must start with a drive letter like C:.",
+                        isCorrect: false,
+                        rationale: "Drive letters are not used in Linux systems. Both absolute and relative paths trace through the unified root directory structure."
+                    },
+                    {
+                        text: "Relative paths are used to find remote files on the network, while absolute paths are used for local physical storage.",
+                        isCorrect: false,
+                        rationale: "Both path types refer to local directories. They differ only in their starting reference points for navigation."
+                    },
+                    {
+                        text: "An absolute path can only locate directories, while a relative path can only locate files.",
+                        isCorrect: false,
+                        rationale: "Both absolute and relative paths can point to either directories or files. This is a standard filesystem traversal mechanism."
+                    }
+                ]
+            },
+            {
+                id: 13,
+                topic: "COMMAND LINE BASICS",
+                dialogue: "Teacher: \"Let's review commands to output file content. You have a long configuration file, and you only want to see the last 15 lines of that file to check the latest logs. What utility should you use?\"",
+                question: "Identify the commands that print specific sections of a file.",
+                options: [
+                    {
+                        text: "tail with the parameter -n 15",
+                        isCorrect: true,
+                        rationale: "The tail command is designed to print the last N lines of a target file. The -n flag specifies the line count."
+                    },
+                    {
+                        text: "head with the parameter -n 15",
+                        isCorrect: false,
+                        rationale: "The head command prints the top (first) N lines of a file, which is the exact opposite of what the scenario requires."
+                    },
+                    {
+                        text: "cat with the parameter -n 15",
+                        isCorrect: false,
+                        rationale: "The cat -n command outputs the entire file's content with line numbers, rather than filtering to just the end of the file."
+                    },
+                    {
+                        text: "more with the parameter -F",
+                        isCorrect: false,
+                        rationale: "The more utility paginates files from the beginning, and the +F flag is an option for less to monitor files dynamically, not tail lines."
+                    }
+                ]
+            },
+
+            // UNIT 3: MANUALS AND HELP (14 - 19)
+            {
+                id: 14,
+                topic: "MANUALS AND HELP",
+                dialogue: "Teacher: \"You are trying to find structural configuration information about the system's `/etc/passwd` file, but running `man passwd` only shows user account modification flags. How can you find the manual page for the password file format itself?\"",
+                question: "According to the manual organization standards, how do you locate the correct man section for configuration files?",
+                options: [
+                    {
+                        text: "Run man 5 passwd, because Section 5 contains file formats and configuration definitions.",
+                        isCorrect: true,
+                        rationale: "Section 5 of the manual pages is designated for file formats. Section 1 covers user commands, which is why man passwd default loads Section 1."
+                    },
+                    {
+                        text: "Run man 1 passwd, because Section 1 details all root-level user properties.",
+                        isCorrect: false,
+                        rationale: "Section 1 contains user-executable commands, which describes how the command passwd changes passwords, not the format of /etc/passwd."
+                    },
+                    {
+                        text: "Run man -k format, because file formats are exclusively kept in a separate index called formats.",
+                        isCorrect: false,
+                        rationale: "While man -k can find keyword matches, it does not directly load the specific Section 5 page of the passwd file format itself."
+                    },
+                    {
+                        text: "Run man 8 passwd, because Section 8 contains the administration commands.",
+                        isCorrect: false,
+                        rationale: "Section 8 contains administrative system binaries and commands, not file formats."
+                    }
+                ]
+            },
+            {
+                id: 15,
+                topic: "MANUALS AND HELP",
+                dialogue: "Teacher: \"You want to search the manual pages database to find any command related to passwords. You do not remember the exact command name. What keyword search command can you run to scan the manual index?\"",
+                question: "Identify the correct manual keyword search syntax.",
+                options: [
+                    {
+                        text: "man -k passwd",
+                        isCorrect: true,
+                        rationale: "The -k option allows users to search the short descriptions and manual names for the specified keyword."
+                    },
+                    {
+                        text: "man --find passwd",
+                        isCorrect: false,
+                        rationale: "The --find option is not a standard portable POSIX option for finding manual matches inside the man database."
+                    },
+                    {
+                        text: "man -s passwd",
+                        isCorrect: false,
+                        rationale: "The -s flag is typically used to specify a particular section number, not to perform a keyword search across all sections."
+                    },
+                    {
+                        text: "help -k passwd",
+                        isCorrect: false,
+                        rationale: "The help command is a shell built-in or utility that does not contain a -k parameter to search man pages."
+                    }
+                ]
+            },
+            {
+                id: 16,
+                topic: "MANUALS AND HELP",
+                dialogue: "Teacher: \"You want to perform a keyword search on the manual database, but you want to restrict the result to match the term exactly to prevent substring clutter. What regular expression syntax can we use with `man -k`?\"",
+                question: "How do you narrow down a keyword search using regular expressions in the man command?",
+                options: [
+                    {
+                        text: "Enclose the pattern in a caret and dollar sign, like man -k '^passwd$'.",
+                        isCorrect: true,
+                        rationale: "The caret (^) matches the beginning of the line, and the dollar sign ($) matches the end, forcing an exact match and avoiding substring matches."
+                    },
+                    {
+                        text: "Enclose the pattern in asterisks, like man -k '*passwd*'.",
+                        isCorrect: false,
+                        rationale: "Asterisks in regular expressions match the preceding element zero or more times. They do not force exact line matches."
+                    },
+                    {
+                        text: "Run man -k \\exact passwd",
+                        isCorrect: false,
+                        rationale: "The parameter \\exact is not a valid flag or regex delimiter for the man utility's search interface."
+                    },
+                    {
+                        text: "Run man -k [passwd]",
+                        isCorrect: false,
+                        rationale: "Square brackets define a character class, which would match any single character 'p', 'a', 's', 'w', or 'd', rather than the exact string."
+                    }
+                ]
+            },
+            {
+                id: 17,
+                topic: "MANUALS AND HELP",
+                dialogue: "Teacher: \"What manual section represents programming interfaces to the C library?\"",
+                question: "Identify the contents of Section 3 of the system manual.",
+                options: [
+                    {
+                        text: "Section 3: Library calls (C library functions).",
+                        isCorrect: true,
+                        rationale: "Section 3 is defined specifically for C library APIs, while Section 2 is designated for kernel system calls."
+                    },
+                    {
+                        text: "Section 3: Games and amusements.",
+                        isCorrect: false,
+                        rationale: "According to Table 1 of the reading materials, games and amusements are stored in Section 6."
+                    },
+                    {
+                        text: "Section 3: Device nodes and drivers.",
+                        isCorrect: false,
+                        rationale: "Special files such as device nodes and drivers are documented in Section 4 of the manual pages."
+                    },
+                    {
+                        text: "Section 3: User Commands.",
+                        isCorrect: false,
+                        rationale: "User commands reside in Section 1 of the manual pages, which is the default search section."
+                    }
+                ]
+            },
+            {
+                id: 18,
+                topic: "MANUALS AND HELP",
+                dialogue: "Teacher: \"If you are working with a system command like `more` and want a quick reference list of its command-line options without reading the entire manual, what flag should you use?\"",
+                question: "Identify the standard flag used to display quick usage/help information for Linux utilities.",
+                options: [
+                    {
+                        text: "-h or --help",
+                        isCorrect: true,
+                        rationale: "Many Linux commands support -h or --help to print a concise usage menu directly to standard output."
+                    },
+                    {
+                        text: "-q or --quick",
+                        isCorrect: false,
+                        rationale: "While -q sometimes denotes quiet modes in some programs, it is not a standard helper flag for showing command usage summaries."
+                    },
+                    {
+                        text: "/help",
+                        isCorrect: false,
+                        rationale: "The forward-slash flag notation is a Windows command line convention, not a standard Linux option pattern."
+                    },
+                    {
+                        text: "man --quick",
+                        isCorrect: false,
+                        rationale: "The man utility does not accept a --quick flag to print inline help for other system utilities."
+                    }
+                ]
+            },
+            {
+                id: 19,
+                topic: "MANUALS AND HELP",
+                dialogue: "Teacher: \"Let's review Section 2 of the manual. If you see a function listed in Section 2, what type of system interface does it document?\"",
+                question: "What contents are housed in Section 2 of the Linux man pages?",
+                options: [
+                    {
+                        text: "Programming interfaces for kernel system calls.",
+                        isCorrect: true,
+                        rationale: "Section 2 is specifically designated for system calls (direct functions implemented by the Linux kernel, such as open, read, write)."
+                    },
+                    {
+                        text: "Administrative utilities that only the root user can run.",
+                        isCorrect: false,
+                        rationale: "System administration commands are categorized under Section 8 of the manual pages."
+                    },
+                    {
+                        text: "File formats and structural system configurations.",
+                        isCorrect: false,
+                        rationale: "File formats and system configuration schemas reside in Section 5 of the manual."
+                    },
+                    {
+                        text: "Hardware drivers and kernel modules.",
+                        isCorrect: false,
+                        rationale: "Special files, drivers, and device nodes are documented in Section 4 of the manual."
+                    }
+                ]
+            },
+
+            // UNIT 4: THE LINUX FILESYSTEM (20 - 25)
+            {
+                id: 20,
+                topic: "THE LINUX FILESYSTEM",
+                dialogue: "Teacher: \"The Filesystem Hierarchy Standard (FHS) is essential for locating system assets. Where does Linux store primary system configuration files, such as network settings and user databases?\"",
+                question: "Identify the directory designed specifically for system configuration files under the FHS.",
+                options: [
+                    {
+                        text: "/etc/",
+                        isCorrect: true,
+                        rationale: "/etc/ is the standard directory designated for host-specific system configuration files, scripts, and user registries."
+                    },
+                    {
+                        text: "/var/",
+                        isCorrect: false,
+                        rationale: "/var/ contains variable data files such as log records, spools, and caches, not configuration files."
+                    },
+                    {
+                        text: "/bin/",
+                        isCorrect: false,
+                        rationale: "/bin/ contains basic executable programs essential for system operations, not configuration parameters."
+                    },
+                    {
+                        text: "/usr/",
+                        isCorrect: false,
+                        rationale: "/usr/ houses user applications, shared assets, libraries, and independent data, not system configurations."
+                    }
+                ]
+            },
+            {
+                id: 21,
+                topic: "THE LINUX FILESYSTEM",
+                dialogue: "Teacher: \"You are running an application that compiles temporary files, but you want to ensure these files do not persist across system reboots. Where should they be written?\"",
+                question: "Which FHS directory is intended for temporary files and is often cleared upon system boot?",
+                options: [
+                    {
+                        text: "/tmp/",
+                        isCorrect: true,
+                        rationale: "/tmp/ is the standard directory intended for temporary files, which is frequently emptied during the system boot process."
+                    },
+                    {
+                        text: "/var/",
+                        isCorrect: false,
+                        rationale: "/var/ stores persistent operational data, logs, and caches that must survive reboots."
+                    },
+                    {
+                        text: "/opt/",
+                        isCorrect: false,
+                        rationale: "/opt/ is designated for installing third-party applications, not temporary file operations."
+                    },
+                    {
+                        text: "/mnt/",
+                        isCorrect: false,
+                        rationale: "/mnt/ is a temporary mount point for storage devices, not a directory for temporary application files."
+                    }
+                ]
+            },
+            {
+                id: 22,
+                topic: "THE LINUX FILESYSTEM",
+                dialogue: "Teacher: \"If you mount an external device, like a USB thumb drive or CD-ROM, where should its mount point be located according to standard FHS guidelines?\"",
+                question: "Identify the standard FHS directory designated for removable media mount points.",
+                options: [
+                    {
+                        text: "/media/",
+                        isCorrect: true,
+                        rationale: "/media/ is the standard directory for automatically mounting removable devices (like CD-ROMs or USB keys)."
+                    },
+                    {
+                        text: "/dev/",
+                        isCorrect: false,
+                        rationale: "/dev/ contains system hardware device nodes and virtual files, not mount points."
+                    },
+                    {
+                        text: "/srv/",
+                        isCorrect: false,
+                        rationale: "/srv/ is designated for hosting data served by system services (like web or FTP data), not removable storage."
+                    },
+                    {
+                        text: "/sys/",
+                        isCorrect: false,
+                        rationale: "/sys/ is a kernel-specific pseudo-filesystem used to export driver configurations, not mount points."
+                    }
+                ]
+            },
+            {
+                id: 23,
+                topic: "THE LINUX FILESYSTEM",
+                dialogue: "Teacher: \"As a penetration tester, where would you locate system logs, print spools, and dynamic service queues?\"",
+                question: "Identify the FHS directory designed for variable data handled by services.",
+                options: [
+                    {
+                        text: "/var/",
+                        isCorrect: true,
+                        rationale: "/var/ contains data that constantly changes, including log files (/var/log), mail spools, and package manager caches."
+                    },
+                    {
+                        text: "/lib/",
+                        isCorrect: false,
+                        rationale: "/lib/ contains basic shared libraries and kernel modules required to boot the system, not logs."
+                    },
+                    {
+                        text: "/boot/",
+                        isCorrect: false,
+                        rationale: "/boot/ houses static files required to load the Linux kernel during system startup, not service queues."
+                    },
+                    {
+                        text: "/proc/",
+                        isCorrect: false,
+                        rationale: "/proc/ is a virtual directory exported by the kernel containing active processes and runtime parameters."
+                    }
+                ]
+            },
+            {
+                id: 24,
+                topic: "THE LINUX FILESYSTEM",
+                dialogue: "Teacher: \"Let's talk about the `/usr/local/` directory. Why does this directory exist separate from `/usr/bin/` or `/bin/`?\"",
+                question: "Explain the purpose of `/usr/local/` under the Filesystem Hierarchy Standard.",
+                options: [
+                    {
+                        text: "It is used by the system administrator to install custom software manually without overwriting files managed by the system package manager.",
+                        isCorrect: true,
+                        rationale: "/usr/local/ allows manual software installations (e.g., source compiles) to coexist safely alongside package-managed software."
+                    },
+                    {
+                        text: "It is specifically reserved for hosting localized translations of manual pages.",
+                        isCorrect: false,
+                        rationale: "Translational documentation is stored under /usr/share/man/, not /usr/local/."
+                    },
+                    {
+                        text: "It holds volatile runtime configurations that are wiped on every system restart.",
+                        isCorrect: false,
+                        rationale: "/usr/local/ contains permanent custom binaries, whereas /run/ holds volatile runtime data."
+                    },
+                    {
+                        text: "It is restricted to mounting network shares from local file servers.",
+                        isCorrect: false,
+                        rationale: "Network mounting directories are usually located in /mnt/ or /media/, not /usr/local/."
+                    }
+                ]
+            },
+            {
+                id: 25,
+                topic: "THE LINUX FILESYSTEM",
+                dialogue: "Teacher: \"If we look under a user's home directory (like `/home/kali`), application configurations are often organized in specific hidden directories. Name a common configuration folder mentioned in our lesson.\"",
+                question: "Identify the hidden user configuration folder explicitly mentioned in the reading material.",
+                options: [
+                    {
+                        text: "~/.ssh/",
+                        isCorrect: true,
+                        rationale: "~/.ssh/ is a standard hidden directory inside the home folder used to store SSH client and server configurations."
+                    },
+                    {
+                        text: "~/.config-system/",
+                        isCorrect: false,
+                        rationale: "~/.config-system/ is not a standard configuration directory mentioned in the lesson."
+                    },
+                    {
+                        text: "/etc/user-ssh/",
+                        isCorrect: false,
+                        rationale: "User SSH configurations are kept in their respective home directories (~/.ssh/), not in /etc/user-ssh/."
+                    },
+                    {
+                        text: "/var/ssh/",
+                        isCorrect: false,
+                        rationale: "/var/ssh/ is not a standard directory for individual user configurations."
+                    }
+                ]
+            },
+
+            // UNIT 5: THE ENVIRONMENT (26 - 31)
+            {
+                id: 26,
+                topic: "THE ENVIRONMENT",
+                dialogue: "Teacher: \"Let's verify how to read active environment variables. How do we check the preferred login shell stored by the system for our current user?\"",
+                question: "Which command correctly outputs the active shell variable?",
+                options: [
+                    {
+                        text: "echo $SHELL",
+                        isCorrect: true,
+                        rationale: "The dollar ($) sign instructs the shell to evaluate the variable named SHELL, and echo prints its value."
+                    },
+                    {
+                        text: "echo SHELL",
+                        isCorrect: false,
+                        rationale: "Without the prefix $, echo treats 'SHELL' as a literal text string and simply prints 'SHELL' to the terminal."
+                    },
+                    {
+                        text: "print SHELL",
+                        isCorrect: false,
+                        rationale: "The print command is not a standard portable shell utility for outputting environment variables."
+                    },
+                    {
+                        text: "cat $SHELL",
+                        isCorrect: false,
+                        rationale: "Running cat on $SHELL tries to read the shell binary (e.g., /usr/bin/zsh) as a plain text file, which will result in terminal output errors."
+                    }
+                ]
+            },
+            {
+                id: 27,
+                topic: "THE ENVIRONMENT",
+                dialogue: "Teacher: \"You run the command `offsec=123`. Then, you close your terminal window and open a new one. What will be the output when you run `echo $offsec` in the new terminal? Explain why.\"",
+                question: "Describe the behavior and lifetime of local shell variables.",
+                options: [
+                    {
+                        text: "It will print nothing because local variables are local to the current shell process and do not persist across new terminal sessions.",
+                        isCorrect: true,
+                        rationale: "Defining variables as offsec=123 makes them local shell variables. They are not saved to any persistent configuration or environment profiles automatically."
+                    },
+                    {
+                        text: "It will print 123 because all shell variables are automatically written to /etc/environment.",
+                        isCorrect: false,
+                        rationale: "Variables are never written to system-wide configuration files like /etc/environment unless explicitly edited by the administrator."
+                    },
+                    {
+                        text: "It will raise a syntax error because variables must be integers.",
+                        isCorrect: false,
+                        rationale: "Variables are treated as strings by default in POSIX shells, and referencing unset variables simply returns empty output without raising syntax errors."
+                    },
+                    {
+                        text: "It will print 123 because the variable was exported globally.",
+                        isCorrect: false,
+                        rationale: "To export a variable globally to child processes, you must run export offsec=123, but even then, it will not persist across entirely new terminal sessions."
+                    }
+                ]
+            },
+            {
+                id: 28,
+                topic: "THE ENVIRONMENT",
+                dialogue: "Teacher: \"You want to find the file where the Zsh shell stores the history of commands executed by your user. What variable holds this path?\"",
+                question: "Identify the environment variable that points to the command history file path.",
+                options: [
+                    {
+                        text: "$HISTFILE",
+                        isCorrect: true,
+                        rationale: "The $HISTFILE environment variable stores the path to the history file (~/.zsh_history for Zsh, or ~/.bash_history for Bash)."
+                    },
+                    {
+                        text: "$HISTORY",
+                        isCorrect: false,
+                        rationale: "$HISTORY is not the standard environment variable used by shells to define the history log file path."
+                    },
+                    {
+                        text: "$LOGPATH",
+                        isCorrect: false,
+                        rationale: "$LOGPATH is not a standard environment variable for tracking command execution logs."
+                    },
+                    {
+                        text: "$HISTSIZE",
+                        isCorrect: false,
+                        rationale: "$HISTSIZE defines the maximum number of commands to store in memory, not the file path where they are logged."
+                    }
+                ]
+            },
+            {
+                id: 29,
+                topic: "THE ENVIRONMENT",
+                dialogue: "Teacher: \"I want to define a persistent alias named `ll` that executes `ls -la` on every system startup. Where should I write this alias, and how do I apply it immediately?\"",
+                question: "Identify the correct configuration file and command to register a permanent alias in Zsh.",
+                options: [
+                    {
+                        text: "Add alias ll='ls -la' to ~/.zshrc, then run source ~/.zshrc.",
+                        isCorrect: true,
+                        rationale: "~/.zshrc is loaded every time a new Zsh session starts. The source command forces the shell to reload the file's settings in the current session."
+                    },
+                    {
+                        text: "Add alias ll='ls -la' to /etc/passwd, then restart the computer.",
+                        isCorrect: false,
+                        rationale: "/etc/passwd is a structured user registry file. Adding shell script logic like aliases here will break user authentication."
+                    },
+                    {
+                        text: "Add alias ll='ls -la' to ~/.zsh_history.",
+                        isCorrect: false,
+                        rationale: "~/.zsh_history is a plain log file of previously run commands. The shell does not parse it for aliases or active configurations."
+                    },
+                    {
+                        text: "Run alias ll='ls -la' in the command line; it will be saved permanently by default.",
+                        isCorrect: false,
+                        rationale: "Running alias directly in the terminal only creates a temporary alias that is lost when the current shell session is closed."
+                    }
+                ]
+            },
+            {
+                id: 30,
+                topic: "THE ENVIRONMENT",
+                dialogue: "Teacher: \"As a penetration tester who has just gained access to a target system, you need to conduct system enumeration. What command can you run to display the kernel name, kernel release, and hardware architecture in a single line?\"",
+                question: "Select the correct command-line tool and option to perform complete kernel and system architecture discovery.",
+                options: [
+                    {
+                        text: "uname -a",
+                        isCorrect: true,
+                        rationale: "The -a (all) flag for the uname utility prints all available system information, including kernel name, network node hostname, kernel release, and machine architecture."
+                    },
+                    {
+                        text: "uname -s",
+                        isCorrect: false,
+                        rationale: "The -s option only displays the kernel name (e.g., 'Linux'), which does not provide detailed system release info."
+                    },
+                    {
+                        text: "cat /etc/issue",
+                        isCorrect: false,
+                        rationale: "While /etc/issue contains the basic distribution version, it does not detail specific kernel releases or hardware architectures."
+                    },
+                    {
+                        text: "sysinfo",
+                        isCorrect: false,
+                        rationale: "The sysinfo command is not a standard built-in Linux utility for printing kernel release and version details."
+                    }
+                ]
+            },
+            {
+                id: 31,
+                topic: "THE ENVIRONMENT",
+                dialogue: "Teacher: \"You attempt to inspect the command history of another user named user2 on the system. You run `cat /home/user2/.zsh_history` but receive a 'Permission denied' error. Why?\"",
+                question: "Explain the security design behind user history isolation in Linux.",
+                options: [
+                    {
+                        text: "Linux restricts file permissions on sensitive history logs so that users can only read their own .zsh_history files unless granted explicit administrative privileges.",
+                        isCorrect: true,
+                        rationale: "Because command histories can contain sensitive arguments or keystrokes, standard permissions isolate .zsh_history files to prevent cross-user snooping."
+                    },
+                    {
+                        text: "Because user2 has active encryption flags set on their terminal session.",
+                        isCorrect: false,
+                        rationale: "The file is not encrypted; the standard access control list permissions simply prevent unauthorized reading of user files."
+                    },
+                    {
+                        text: "Because the .zsh_history file is locked while user2 is logged out of the system.",
+                        isCorrect: false,
+                        rationale: "History files are not physically locked when users are logged out. The access restriction is enforced by standard file permissions."
+                    },
+                    {
+                        text: "Because the cat utility is blocked from reading hidden files directly.",
+                        isCorrect: false,
+                        rationale: "The cat utility is perfectly capable of reading hidden files. The issue is due to user privilege boundaries, not file attributes."
+                    }
+                ]
+            },
+
+            // UNIT 6: LINUX FILE MANAGEMENT (32 - 38)
+            {
+                id: 32,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"You need to create a new, empty file named `newfile` in your current directory. What command should you use?\"",
+                question: "Identify the primary command used to create an empty file or update timestamps.",
+                options: [
+                    {
+                        text: "touch newfile",
+                        isCorrect: true,
+                        rationale: "The touch command creates an empty file if it does not exist, or updates its modification timestamp without modifying its contents if it does."
+                    },
+                    {
+                        text: "mkdir newfile",
+                        isCorrect: false,
+                        rationale: "The mkdir command is used to create a directory, not a plain file."
+                    },
+                    {
+                        text: "mv newfile",
+                        isCorrect: false,
+                        rationale: "The mv command requires both source and target arguments to move or rename files; it cannot create files from scratch."
+                    },
+                    {
+                        text: "new newfile",
+                        isCorrect: false,
+                        rationale: "The command new is not a standard POSIX shell utility for creating files."
+                    }
+                ]
+            },
+            {
+                id: 33,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"I want you to rename a file from `offsec.txt` to `offsec123.txt`. How would you accomplish this using standard file management commands?\"",
+                question: "Which command is used to rename files in the Linux command line?",
+                options: [
+                    {
+                        text: "mv offsec.txt offsec123.txt",
+                        isCorrect: true,
+                        rationale: "In Linux, renaming is done by moving a file within the same directory using the mv command."
+                    },
+                    {
+                        text: "rename -f offsec.txt offsec123.txt",
+                        isCorrect: false,
+                        rationale: "While some distributions have a rename command, it is used for batch renames using regular expressions, not for simple single-file renaming."
+                    },
+                    {
+                        text: "cp offsec.txt offsec123.txt",
+                        isCorrect: false,
+                        rationale: "The cp command creates a copy of the file under the new name, but leaves the original file intact instead of renaming it."
+                    },
+                    {
+                        text: "ln offsec.txt offsec123.txt",
+                        isCorrect: false,
+                        rationale: "The ln command creates a hard or soft link, resulting in two file pointers pointing to the same data, not a rename operation."
+                    }
+                ]
+            },
+            {
+                id: 34,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"If you delete a file using the command `rm newfile`, where does it go? Can you retrieve it from a trash folder?\"",
+                question: "Explain the deletion recovery behavior of the `rm` command.",
+                options: [
+                    {
+                        text: "It is permanently deleted from the filesystem immediately, with no built-in graphical recycling bin or undo option.",
+                        isCorrect: true,
+                        rationale: "The rm command directly unlinks files from the filesystem. There is no intermediate 'Recycle Bin' or 'Trash' when deleting files via the command line."
+                    },
+                    {
+                        text: "It is moved to /tmp/recycle/ for 30 days before being permanently deleted.",
+                        isCorrect: false,
+                        rationale: "Linux does not have a native background daemon that moves rm targets to /tmp/recycle/."
+                    },
+                    {
+                        text: "It is stored in the user's hidden ~/.trash/ folder.",
+                        isCorrect: false,
+                        rationale: "The terminal does not use a ~/.trash/ folder for command-line deletions; files are immediately unlinked."
+                    },
+                    {
+                        text: "It is marked as read-only and remains visible to all users.",
+                        isCorrect: false,
+                        rationale: "The file is deleted and its directory pointer is removed, making it inaccessible."
+                    }
+                ]
+            },
+            {
+                id: 35,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"You want to copy all the content from `hi.txt` into a new file named `bye.txt` while keeping `hi.txt` intact. Show me the command to do this.\"",
+                question: "Identify the correct copy command syntax.",
+                options: [
+                    {
+                        text: "cp hi.txt bye.txt",
+                        isCorrect: true,
+                        rationale: "The cp command duplicates the source file (first argument) into the target file (second argument)."
+                    },
+                    {
+                        text: "mv hi.txt bye.txt",
+                        isCorrect: false,
+                        rationale: "The mv command would rename hi.txt to bye.txt, which would remove the original hi.txt."
+                    },
+                    {
+                        text: "ln -s hi.txt bye.txt",
+                        isCorrect: false,
+                        rationale: "This command creates a symbolic link rather than a physical copy, meaning bye.txt would just be a pointer to hi.txt."
+                    },
+                    {
+                        text: "clone hi.txt bye.txt",
+                        isCorrect: false,
+                        rationale: "The command clone is not a standard Linux filesystem command."
+                    }
+                ]
+            },
+            {
+                id: 36,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"Let's dive into symbolic links. If you create a soft symbolic link using `ln -s original.txt symlink.txt`, and then you edit `original.txt`, what happens to the content of `symlink.txt`?\"",
+                question: "Explain the synchronization behavior of soft symbolic links.",
+                options: [
+                    {
+                        text: "The content of symlink.txt reflects the changes immediately, as it is just a shortcut pointing to original.txt.",
+                        isCorrect: true,
+                        rationale: "A soft link is a pointer to the original filename. Any access to the soft link is redirected to the original file."
+                    },
+                    {
+                        text: "The link breaks because symlink.txt only stores a static snapshot of the original file.",
+                        isCorrect: false,
+                        rationale: "Soft links do not store static snapshots; they resolve dynamically to the target path whenever accessed."
+                    },
+                    {
+                        text: "You must run the sync command to apply changes from the original file to the link.",
+                        isCorrect: false,
+                        rationale: "No manual synchronization is required; the link points directly to the original file path."
+                    },
+                    {
+                        text: "The original file is locked and cannot be edited while a symbolic link exists.",
+                        isCorrect: false,
+                        rationale: "The original file can be edited normally; creating symbolic links does not lock the target file."
+                    }
+                ]
+            },
+            {
+                id: 37,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"Now let's look at hard links. You create a hard link using `ln target.txt hardlink.txt` and then delete `target.txt`. What happens when you read `hardlink.txt`?\"",
+                question: "Explain the filesystem behavior of hard links upon deleting the original file.",
+                options: [
+                    {
+                        text: "You can still read the original contents from hardlink.txt because it points directly to the same data block (inode) as the original file.",
+                        isCorrect: true,
+                        rationale: "A hard link is an additional directory entry pointing to the same inode. The data is only deleted once all hard links to that inode are removed."
+                    },
+                    {
+                        text: "The link breaks and returns a 'No such file or directory' error.",
+                        isCorrect: false,
+                        rationale: "This is the behavior of soft links (which point to filenames). Hard links point to raw inodes and remain valid even if the original name is deleted."
+                    },
+                    {
+                        text: "The file's contents are replaced with empty null bytes.",
+                        isCorrect: false,
+                        rationale: "The data remains fully intact on disk because the inode link count is still greater than zero."
+                    },
+                    {
+                        text: "The hard link is automatically deleted by the filesystem.",
+                        isCorrect: false,
+                        rationale: "The hard link remains on disk as a normal file entry; the filesystem does not automatically delete it."
+                    }
+                ]
+            },
+            {
+                id: 38,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"You want to create a directory named `newdir` and then delete it. What commands should you run? Assume the directory is empty.\"",
+                question: "Identify the commands used to create and delete empty directories.",
+                options: [
+                    {
+                        text: "mkdir newdir to create; rmdir newdir to remove.",
+                        isCorrect: true,
+                        rationale: "The mkdir command creates a directory, and rmdir removes a directory as long as it contains no files or subfolders."
+                    },
+                    {
+                        text: "create newdir to create; delete newdir to remove.",
+                        isCorrect: false,
+                        rationale: "The commands create and delete are not standard POSIX utilities for directory management."
+                    },
+                    {
+                        text: "mkdir newdir to create; rm newdir to remove.",
+                        isCorrect: false,
+                        rationale: "By default, rm cannot remove directories unless you pass recursive flags like -r or -R."
+                    },
+                    {
+                        text: "touch newdir to create; rmdir newdir to remove.",
+                        isCorrect: false,
+                        rationale: "The touch command creates a empty flat file, not a directory folder."
+                    }
+                ]
+            },
+
+            // UNIT 7: WILDCARDS AND FINDING FILES (39 - 44)
+            {
+                id: 39,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"You want to list only the files in your current directory that start with the letter 'a'. How do we leverage the asterisk wildcard to achieve this?\"",
+                question: "Identify the correct wildcard syntax to filter files starting with 'a'.",
+                options: [
+                    {
+                        text: "ls -l a*",
+                        isCorrect: true,
+                        rationale: "The asterisk (*) represents zero or more characters. The expression a* matches any filename starting with 'a'."
+                    },
+                    {
+                        text: "ls -l *a",
+                        isCorrect: false,
+                        rationale: "The expression *a matches any filename that ends with the letter 'a', rather than starting with it."
+                    },
+                    {
+                        text: "ls -l a?",
+                        isCorrect: false,
+                        rationale: "The question mark (?) wildcard matches exactly one character, meaning a? would only match two-character filenames starting with 'a'."
+                    },
+                    {
+                        text: "ls -l [a]",
+                        isCorrect: false,
+                        rationale: "The brackets match only the exact single character 'a', rather than filenames of any length starting with 'a'."
+                    }
+                ]
+            },
+            {
+                id: 40,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"You need to find the location of an executable binary named `sbd`. You want to search only through the directories defined in your `$PATH` environment variable. What command should you use?\"",
+                question: "Which file locating utility searches the directories defined in the user's $PATH variable?",
+                options: [
+                    {
+                        text: "which sbd",
+                        isCorrect: true,
+                        rationale: "The which command searches the directories listed in the $PATH environment variable and returns the full path of the matching executable."
+                    },
+                    {
+                        text: "locate sbd",
+                        isCorrect: false,
+                        rationale: "The locate command searches a pre-built system database (locate.db) rather than limiting its search to the $PATH variable."
+                    },
+                    {
+                        text: "find sbd",
+                        isCorrect: false,
+                        rationale: "The find command performs a physical directory traversal search; it does not use the $PATH variable by default."
+                    },
+                    {
+                        text: "where sbd",
+                        isCorrect: false,
+                        rationale: "The command where is not a standard POSIX command for locating executables in the $PATH."
+                    }
+                ]
+            },
+            {
+                id: 41,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"You need to find a file named `whoami.exe` instantly. You want to avoid scanning the entire hard drive because it is too slow. What utility should you use that searches a pre-built index database?\"",
+                question: "Identify the command that searches a pre-built database index for file paths.",
+                options: [
+                    {
+                        text: "locate whoami.exe",
+                        isCorrect: true,
+                        rationale: "The locate command searches a local index database (locate.db) for fast results, rather than scanning the live filesystem."
+                    },
+                    {
+                        text: "find / -name whoami.exe",
+                        isCorrect: false,
+                        rationale: "While find works, it performs a live recursive scan of the entire disk, which is much slower than searching locate's indexed database."
+                    },
+                    {
+                        text: "which whoami.exe",
+                        isCorrect: false,
+                        rationale: "The which command only searches the directories listed in the $PATH variable, and would miss files stored in other directories."
+                    },
+                    {
+                        text: "query whoami.exe",
+                        isCorrect: false,
+                        rationale: "The query command is not a standard built-in Linux utility for locating files."
+                    }
+                ]
+            },
+            {
+                id: 42,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"You want to search for a file named `offsec.txt` recursively starting from the root directory `/`. You want to search by filename and ensure it is a file type. What is the correct `find` command?\"",
+                question: "Select the correct `find` command syntax for recursive name and type-based searches.",
+                options: [
+                    {
+                        text: "find / -name offsec.txt -type f",
+                        isCorrect: true,
+                        rationale: "The find command syntax specifies the starting path (/), followed by search criteria: -name to match the filename, and -type f to restrict results to files."
+                    },
+                    {
+                        text: "find -name offsec.txt / -type file",
+                        isCorrect: false,
+                        rationale: "The starting path must come immediately after the find command, and the option value for a file is f, not file."
+                    },
+                    {
+                        text: "find -f / offsec.txt",
+                        isCorrect: false,
+                        rationale: "The -f flag is not a valid criteria flag for the find utility's path initialization."
+                    },
+                    {
+                        text: "locate -path / -name offsec.txt",
+                        isCorrect: false,
+                        rationale: "The locate command does not use the -name or -type parameters in this format."
+                    }
+                ]
+            },
+            {
+                id: 43,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"You want to use `find` to find all files ending in `.jpg` inside the current directory and all of its sub-directories. What is the correct syntax?\"",
+                question: "Identify the correct recursive find command for wildcard extensions.",
+                options: [
+                    {
+                        text: "find . -name \"*.jpg\"",
+                        isCorrect: true,
+                        rationale: "The dot (.) represents the current directory, and the pattern must be quoted to prevent the shell from expanding the wildcard before find runs."
+                    },
+                    {
+                        text: "find -name *.jpg",
+                        isCorrect: false,
+                        rationale: "Without quotes around *.jpg, the shell may expand the wildcard in the current directory before passing it to find, causing syntax errors."
+                    },
+                    {
+                        text: "find / -type jpg",
+                        isCorrect: false,
+                        rationale: "The -type option only accepts single character codes (like f for file, d for directory), not file extensions like jpg."
+                    },
+                    {
+                        text: "locate . \"*.jpg\"",
+                        isCorrect: false,
+                        rationale: "The locate command does not accept directory targets and quoted pattern match parameters in this format."
+                    }
+                ]
+            },
+            {
+                id: 44,
+                topic: "LINUX FILE MANAGEMENT",
+                dialogue: "Teacher: \"You want to find all `.txt` files owned by the user `kali` that are larger than exactly 1MB in size. Show me the complete `find` command for this.\"",
+                question: "What is the correct find syntax to search by owner, size, and extension?",
+                options: [
+                    {
+                        text: "find / -user kali -size 1M -type f -name \"*.txt\"",
+                        isCorrect: true,
+                        rationale: "The find command allows combining search criteria: -user for owner, -size with 'M' for megabytes, -type f for files, and -name for the extension."
+                    },
+                    {
+                        text: "find / -owner kali -size 1MB -name *.txt",
+                        isCorrect: false,
+                        rationale: "The correct options are -user (not -owner) and -size 1M (not 1MB). Wildcard patterns should also be quoted."
+                    },
+                    {
+                        text: "find / -user kali -bytes 1000000 -name \"*.txt\"",
+                        isCorrect: false,
+                        rationale: "The find command does not use a -bytes option for size filtering; it uses the -size flag."
+                    },
+                    {
+                        text: "locate -user kali -size 1M -name \"*.txt\"",
+                        isCorrect: false,
+                        rationale: "The locate command does not support granular live metadata queries like -user or -size."
+                    }
+                ]
+            },
+
+            // UNIT 8: PIPING AND REDIRECTION (45 - 48)
+            {
+                id: 45,
+                topic: "PIPING AND REDIRECTION",
+                dialogue: "Teacher: \"Let's review the fundamental data streams. Every command running in Linux has three default data streams connected to it. What are they, and what are their file descriptor values?\"",
+                question: "Identify the three standard streams and their corresponding file descriptors.",
+                options: [
+                    {
+                        text: "STDIN (0), STDOUT (1), and STDERR (2).",
+                        isCorrect: true,
+                        rationale: "Standard input (STDIN) is mapped to descriptor 0, standard output (STDOUT) to 1, and standard error (STDERR) to 2."
+                    },
+                    {
+                        text: "INPUT (1), OUTPUT (2), and ERROR (3).",
+                        isCorrect: false,
+                        rationale: "File descriptors in POSIX systems are zero-indexed, starting with STDIN as 0."
+                    },
+                    {
+                        text: "STDIN (1), STDOUT (2), and STDERR (3).",
+                        isCorrect: false,
+                        rationale: "This is incorrect. STDIN is mapped to file descriptor 0, not 1."
+                    },
+                    {
+                        text: "READ (0), WRITE (1), and LOG (2).",
+                        isCorrect: false,
+                        rationale: "While these represent stream activities, the standard terms are STDIN, STDOUT, and STDERR."
+                    }
+                ]
+            },
+            {
+                id: 46,
+                topic: "PIPING AND REDIRECTION",
+                dialogue: "Teacher: \"You run `echo \"hello\" > file.txt`. Then, you run `echo \"world\" > file.txt`. What will be the final contents of `file.txt`?\"",
+                question: "Explain the overwrite behavior of the single redirection operator (>).",
+                options: [
+                    {
+                        text: "Only \"world\", because the > operator overwrites the existing file's contents.",
+                        isCorrect: true,
+                        rationale: "The single greater-than operator (>) redirects output and truncates (overwrites) the target file if it already exists."
+                    },
+                    {
+                        text: "Both \"hello\" and \"world\", because > automatically appends new lines to the end of files.",
+                        isCorrect: false,
+                        rationale: "The > operator overwrites existing file contents. To append text, you must use the double redirection operator (>>)."
+                    },
+                    {
+                        text: "An empty file because running > twice causes a file access conflict.",
+                        isCorrect: false,
+                        rationale: "The second write succeeds normally, overwriting the previous content without conflict."
+                    },
+                    {
+                        text: "Nothing, because the shell will block the command and raise a 'File exists' error.",
+                        isCorrect: false,
+                        rationale: "By default, the shell will overwrite the file without warning unless the 'noclobber' option is explicitly enabled."
+                    }
+                ]
+            },
+            {
+                id: 47,
+                topic: "PIPING AND REDIRECTION",
+                dialogue: "Teacher: \"You want to write standard output to a file, but you want to append the new data to the end of the file instead of overwriting it. What operator should you use?\"",
+                question: "Identify the correct append redirection operator.",
+                options: [
+                    {
+                        text: "The double greater-than operator (>>).",
+                        isCorrect: true,
+                        rationale: "The >> operator appends standard output to the end of the specified file, preserving its existing contents."
+                    },
+                    {
+                        text: "The single greater-than operator (>).",
+                        isCorrect: false,
+                        rationale: "The single > operator overwrites the file's contents instead of appending to them."
+                    },
+                    {
+                        text: "The pipe operator (|).",
+                        isCorrect: false,
+                        rationale: "The pipe operator redirects the output of one command to the input of another command, not to a file."
+                    },
+                    {
+                        text: "The less-than operator (<).",
+                        isCorrect: false,
+                        rationale: "The less-than operator (<) redirects a file's contents to a command's standard input."
+                    }
+                ]
+            },
+            {
+                id: 48,
+                topic: "PIPING AND REDIRECTION",
+                dialogue: "Teacher: \"You want to list a non-existent file using `ls -lah missing.txt` and redirect the resulting error message into a file named `errors.txt` so that it doesn't print to your terminal screen. What is the correct syntax?\"",
+                question: "What is the correct operator to redirect standard error (STDERR)?",
+                options: [
+                    {
+                        text: "ls -lah missing.txt 2> errors.txt",
+                        isCorrect: true,
+                        rationale: "Since the file descriptor for STDERR is 2, the 2> operator redirects standard error output to the specified file."
+                    },
+                    {
+                        text: "ls -lah missing.txt > errors.txt",
+                        isCorrect: false,
+                        rationale: "The single > operator only redirects standard output (descriptor 1), so error messages would still print to the terminal."
+                    },
+                    {
+                        text: "ls -lah missing.txt error> errors.txt",
+                        isCorrect: false,
+                        rationale: "The term 'error>' is not valid shell syntax. You must specify the file descriptor number 2."
+                    },
+                    {
+                        text: "ls -lah missing.txt 1> errors.txt",
+                        isCorrect: false,
+                        rationale: "The 1> operator is equivalent to >, which redirects standard output (STDOUT) rather than standard error (STDERR)."
+                    }
+                ]
+            },
+
+            // UNIT 8 CONTINUED: SEARCH AND TEXT MANIPULATION (49 - 50)
+            {
+                id: 49,
+                topic: "SEARCH AND TEXT MANIPULATION",
+                dialogue: "Teacher: \"You need to list all files in `/usr/bin` and filter the output to show only lines containing the string 'zip'. What pipeline command should you run?\"",
+                question: "Identify the correct command pipeline using list and search utilities.",
+                options: [
+                    {
+                        text: "ls -la /usr/bin | grep zip",
+                        isCorrect: true,
+                        rationale: "This pipeline redirects the standard output of ls -la to the standard input of grep, which filters and displays lines matching 'zip'."
+                    },
+                    {
+                        text: "grep zip > ls -la /usr/bin",
+                        isCorrect: false,
+                        rationale: "This syntax is invalid. The redirection operator > requires a file target on the right side, not a command."
+                    },
+                    {
+                        text: "ls -la /usr/bin < grep zip",
+                        isCorrect: false,
+                        rationale: "This is incorrect. The < operator redirects file contents to input, which is not how you build a command pipeline."
+                    },
+                    {
+                        text: "find /usr/bin -zip",
+                        isCorrect: false,
+                        rationale: "The find command does not have a -zip option for filtering results."
+                    }
+                ]
+            },
+            {
+                id: 50,
+                topic: "SEARCH AND TEXT MANIPULATION",
+                dialogue: "Teacher: \"You are parsing the `/etc/passwd` file and want to extract only the first field (usernames) from each line. The fields are delimited by colons (`:`). What command should you run?\"",
+                question: "Select the correct `cut` command syntax to extract fields using a delimiter.",
+                options: [
+                    {
+                        text: "cut -d \":\" -f 1 /etc/passwd",
+                        isCorrect: true,
+                        rationale: "The cut command uses the -d option to specify the delimiter (:) and the -f option to select the field number (1)."
+                    },
+                    {
+                        text: "cut -f \":\" -d 1 /etc/passwd",
+                        isCorrect: false,
+                        rationale: "The flags are reversed. The -d flag specifies the delimiter, and the -f flag specifies the field number."
+                    },
+                    {
+                        text: "grep \":\" -f 1 /etc/passwd",
+                        isCorrect: false,
+                        rationale: "The grep command is used to search for matching patterns, not to split and extract specific fields from lines of text."
+                    },
+                    {
+                        text: "split -f 1 -d \":\" /etc/passwd",
+                        isCorrect: false,
+                        rationale: "The split command is used to split a large file into smaller files, not to extract fields from lines of text."
+                    }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answeredQuestions = {}; // Format: { questionId: { selectedOptionIndex: X, isCorrect: true/false } }
+
+        // DOM elements
+        const classroomDialogueEl = document.getElementById('classroom-dialogue');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainerEl = document.getElementById('options-container');
+        const feedbackPaneEl = document.getElementById('feedback-pane');
+        const feedbackIconEl = document.getElementById('feedback-icon');
+        const feedbackTitleEl = document.getElementById('feedback-title');
+        const feedbackExplanationEl = document.getElementById('feedback-explanation');
+        const scoreDisplayEl = document.getElementById('score-display');
+        const accuracyDisplayEl = document.getElementById('accuracy-display');
+        const progressPercentEl = document.getElementById('completion-percent');
+        const answeredCountEl = document.getElementById('answered-count');
+        const progressBarEl = document.getElementById('progress-bar');
+        const topicTagEl = document.getElementById('topic-tag');
+        const qNumberBadgeEl = document.getElementById('q-number-badge');
+        const footerCountEl = document.getElementById('footer-count');
+        
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const questionMapEl = document.getElementById('question-map');
+
+        // Modal Elements
+        const recapModal = document.getElementById('recap-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const modalResetBtn = document.getElementById('modal-reset');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalCorrectEl = document.getElementById('modal-correct');
+        const modalIncorrectEl = document.getElementById('modal-incorrect');
+        const modalAccuracyEl = document.getElementById('modal-accuracy');
+        const recapCommentaryEl = document.getElementById('recap-commentary');
+        const topicFeedbackEl = document.getElementById('topic-feedback');
+
+        // Initialize App
+        function initApp() {
+            currentQuestionIndex = 0;
+            score = 0;
+            answeredQuestions = {};
+            buildQuestionMap();
+            loadQuestion(currentQuestionIndex);
+            updateStats();
+        }
+
+        // Build Navigation Map
+        function buildQuestionMap() {
+            questionMapEl.innerHTML = '';
+            for (let i = 0; i < quizData.length; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center border transition-all duration-150 ${getMapBtnClass(i)}`;
+                btn.textContent = i + 1;
+                btn.addEventListener('click', () => {
+                    saveCurrentStateBeforeJump();
+                    currentQuestionIndex = i;
+                    loadQuestion(currentQuestionIndex);
+                });
+                questionMapEl.appendChild(btn);
+            }
+        }
+
+        function getMapBtnClass(index) {
+            const answerState = answeredQuestions[quizData[index].id];
+            if (!answerState) {
+                if (index === currentQuestionIndex) {
+                    return 'border-cyan-400 bg-slate-800 text-cyan-400 ring-2 ring-cyan-500/20';
+                }
+                return 'border-slate-700 bg-slate-900/40 text-slate-400 hover:border-slate-500 hover:text-white';
+            }
+            if (answerState.isCorrect) {
+                return 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20';
+            } else {
+                return 'border-rose-500/30 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20';
+            }
+        }
+
+        function saveCurrentStateBeforeJump() {
+            // Can be used if text state input is saved. Not needed for multiple choice
+        }
+
+        // Load Question Data
+        function loadQuestion(index) {
+            const data = quizData[index];
+            
+            // Set topic and badge info
+            topicTagEl.textContent = `UNIT: ${data.topic}`;
+            qNumberBadgeEl.textContent = `Scenario ${String(index + 1).padStart(2, '0')}`;
+            footerCountEl.textContent = `Question ${index + 1} of ${quizData.length}`;
+            
+            // Render text
+            classroomDialogueEl.textContent = data.dialogue;
+            questionTextEl.textContent = data.question;
+
+            // Render options
+            optionsContainerEl.innerHTML = '';
+            const answeredState = answeredQuestions[data.id];
+
+            data.options.forEach((opt, optIdx) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = `w-full text-left p-4 rounded-lg border text-sm transition-all duration-150 flex items-start gap-3 relative overflow-hidden ${getOptionClass(optIdx, answeredState)}`;
+                
+                // Set inner element layout
+                const optionChar = String.fromCharCode(65 + optIdx); // A, B, C, D
+                button.innerHTML = `
+                    <span class="w-6 h-6 rounded-md bg-slate-800 text-slate-300 flex items-center justify-center font-bold shrink-0 border border-slate-700 text-xs">${optionChar}</span>
+                    <span class="flex-grow pt-0.5 leading-relaxed text-slate-100 font-medium">${opt.text}</span>
+                `;
+
+                // Add pointer if not already answered
+                if (!answeredState) {
+                    button.addEventListener('click', () => handleOptionSelection(optIdx));
+                } else {
+                    button.disabled = true;
+                }
+                
+                optionsContainerEl.appendChild(button);
+            });
+
+            // Update Map Highlights
+            const mapButtons = questionMapEl.querySelectorAll('button');
+            mapButtons.forEach((btn, bIdx) => {
+                btn.className = `w-10 h-10 rounded-lg text-sm font-bold flex items-center justify-center border transition-all duration-150 ${getMapBtnClass(bIdx)}`;
+            });
+
+            // Show or hide feedback pane
+            if (answeredState) {
+                renderFeedback(data, answeredState.selectedOptionIndex);
+            } else {
+                feedbackPaneEl.classList.add('hidden');
+            }
+
+            // Disable/Enable Nav Buttons
+            prevBtn.disabled = index === 0;
+            if (index === quizData.length - 1) {
+                nextBtn.textContent = "Finish Quiz";
+                nextBtn.className = "bg-purple-600 hover:bg-purple-500 text-white px-5 py-2 rounded-md font-semibold text-sm transition";
+            } else {
+                nextBtn.textContent = "Next →";
+                nextBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2 rounded-md font-semibold text-sm transition";
+            }
+        }
+
+        function getOptionClass(optIdx, answeredState) {
+            if (!answeredState) {
+                return 'border-slate-800 bg-slate-900/60 hover:bg-slate-800 hover:border-slate-700 text-slate-200 cursor-pointer';
+            }
+            const data = quizData[currentQuestionIndex];
+            const isOptCorrect = data.options[optIdx].isCorrect;
+            const isOptSelected = answeredState.selectedOptionIndex === optIdx;
+
+            if (isOptSelected) {
+                if (isOptCorrect) {
+                    return 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300 ring-1 ring-emerald-500/20';
+                } else {
+                    return 'border-rose-500/50 bg-rose-500/10 text-rose-300 ring-1 ring-rose-500/20';
+                }
+            } else if (isOptCorrect) {
+                // Show the correct answer if user got it wrong
+                return 'border-emerald-500/30 bg-emerald-500/5 text-emerald-400/80';
+            }
+            return 'border-slate-800 bg-slate-950/20 text-slate-500 opacity-60';
+        }
+
+        // Handle Choice Selection
+        function handleOptionSelection(optIdx) {
+            const data = quizData[currentQuestionIndex];
+            const isCorrect = data.options[optIdx].isCorrect;
+
+            answeredQuestions[data.id] = {
+                selectedOptionIndex: optIdx,
+                isCorrect: isCorrect
+            };
+
+            if (isCorrect) score++;
+
+            updateStats();
+            loadQuestion(currentQuestionIndex);
+        }
+
+        // Generate Feedback Text
+        function renderFeedback(question, selectedIdx) {
+            const opt = question.options[selectedIdx];
+            feedbackPaneEl.className = `rounded-lg p-5 border mt-6 transition-all duration-300 block ${
+                opt.isCorrect ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-300' : 'bg-rose-500/5 border-rose-500/20 text-rose-300'
+            }`;
+
+            feedbackIconEl.textContent = opt.isCorrect ? '✅' : '❌';
+            feedbackTitleEl.textContent = opt.isCorrect ? 'Correct Practice Execution!' : 'Command Error / Misconception Detected';
+            
+            // Build explanatory lists for why correct / why others incorrect
+            let explanationHTML = `
+                <div class="mb-4 text-slate-200">
+                    <strong class="text-white">Your Selection:</strong> ${opt.isCorrect ? 'Correct! ' : 'Incorrect. '} ${opt.rationale}
+                </div>
+                <div class="pt-3 border-t border-slate-800 space-y-3.5">
+                    <h6 class="text-xs uppercase tracking-wider text-slate-400 font-bold">Comprehensive Review of All Answers:</h6>
+            `;
+
+            question.options.forEach((item, index) => {
+                const char = String.fromCharCode(65 + index);
+                const isCorrect = item.isCorrect;
+                explanationHTML += `
+                    <div class="flex items-start gap-2.5 text-xs sm:text-sm">
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase shrink-0 ${
+                            isCorrect ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'
+                        }">${char}</span>
+                        <div>
+                            <span class="font-semibold ${isCorrect ? 'text-emerald-300' : 'text-slate-300'}">${item.text}</span>
+                            <p class="text-slate-400 mt-0.5 text-xs">${item.rationale}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            explanationHTML += `</div>`;
+            feedbackExplanationEl.innerHTML = explanationHTML;
+        }
+
+        // Update Stats displays
+        function updateStats() {
+            const answeredCount = Object.keys(answeredQuestions).length;
+            const progressPercent = Math.round((answeredCount / quizData.length) * 100);
+            
+            answeredCountEl.textContent = answeredCount;
+            progressPercentEl.textContent = `${progressPercent}% Done`;
+            progressBarEl.style.width = `${progressPercent}%`;
+
+            scoreDisplayEl.textContent = `${score}/${answeredCount || 0}`;
+            
+            const accuracy = answeredCount ? Math.round((score / answeredCount) * 100) : 0;
+            accuracyDisplayEl.textContent = `${accuracy}%`;
+        }
+
+        // Handle navigation clicks
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            } else {
+                triggerRecapSummary();
+            }
+        });
+
+        // Trigger performance evaluation
+        function triggerRecapSummary() {
+            const answeredCount = Object.keys(answeredQuestions).length;
+            const accuracy = answeredCount ? Math.round((score / answeredCount) * 100) : 0;
+            const incorrect = answeredCount - score;
+
+            modalCorrectEl.textContent = score;
+            modalIncorrectEl.textContent = incorrect + (quizData.length - answeredCount);
+            modalAccuracyEl.textContent = `${accuracy}%`;
+
+            // Setup custom feedback comments based on results
+            let comments = '';
+            if (accuracy >= 90) {
+                comments = "Excellent work! You have shown superb structural command of the Linux Basics material. You are fully capable of moving onto advanced file management, shell scripting, and penetration testing assessments. You didn't fall for the trick scenario questions!";
+            } else if (accuracy >= 70) {
+                comments = "Very solid grasp of Linux. You understand standard commands, file location mechanisms, and basic piping redirection structures. Re-read the manual pages section and variables local scopes to iron out minor misconceptions.";
+            } else {
+                comments = "You have completed the assessment, but you may need to study the core foundational mechanisms again. Pay close attention to standard streams (STDIN/OUT/ERR), soft vs hard links, and filesystem structural boundaries.";
+            }
+            recapCommentaryEl.textContent = comments;
+
+            // Generate diagnostic feedback per unit
+            const unitResults = {};
+            quizData.forEach(q => {
+                if (!unitResults[q.topic]) {
+                    unitResults[q.topic] = { total: 0, correct: 0 };
+                }
+                unitResults[q.topic].total++;
+                if (answeredQuestions[q.id] && answeredQuestions[q.id].isCorrect) {
+                    unitResults[q.topic].correct++;
+                }
+            });
+
+            let topicHTML = `<h5 class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">Detailed Diagnostics:</h5>`;
+            for (const topic in unitResults) {
+                const total = unitResults[topic].total;
+                const correct = unitResults[topic].correct;
+                const percent = Math.round((correct / total) * 100);
+                topicHTML += `
+                    <div class="flex justify-between items-center text-xs border-b border-slate-800 py-1.5">
+                        <span class="text-slate-300 font-medium">${topic}</span>
+                        <span class="font-bold ${percent >= 80 ? 'text-emerald-400' : 'text-amber-400'}">${correct}/${total} (${percent}%)</span>
+                    </div>
+                `;
+            }
+            topicFeedbackEl.innerHTML = topicHTML;
+
+            recapModal.classList.remove('hidden');
+        }
+
+        // Reset App logic
+        resetBtn.addEventListener('click', () => {
+            if (confirm("Are you sure you want to reset your quiz progress? This will clear all answered questions.")) {
+                initApp();
+            }
+        });
+
+        modalResetBtn.addEventListener('click', () => {
+            recapModal.classList.add('hidden');
+            initApp();
+        });
+
+        closeModalBtn.addEventListener('click', () => recapModal.classList.add('hidden'));
+        modalCloseBtn.addEventListener('click', () => recapModal.classList.add('hidden'));
+
+        // Start Quiz on load
+        window.onload = function() {
+            initApp();
+        };
+    </script>
+</body>
+</html>
